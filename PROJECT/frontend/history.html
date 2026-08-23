@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Past Videos | NoteSpark</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#dee5ff",
+                        "surface-container-highest": "#192540",
+                        "on-tertiary-fixed-variant": "#00695e",
+                        "inverse-primary": "#6e3bd7",
+                        "on-secondary-fixed-variant": "#7f3f00",
+                        "primary-fixed": "#ae8dff",
+                        "inverse-surface": "#faf8ff",
+                        "surface-container": "#0f1930",
+                        "secondary": "#fd933d",
+                        "tertiary-container": "#65fde6",
+                        "on-surface": "#dee5ff",
+                        "secondary-fixed": "#ffc69f",
+                        "on-primary-fixed": "#000000",
+                        "on-error": "#490013",
+                        "outline": "#6d758c",
+                        "background": "#060e20",
+                        "tertiary": "#c6fff3",
+                        "on-tertiary-fixed": "#004a41",
+                        "surface-bright": "#1f2b49",
+                        "on-secondary-container": "#fff6f2",
+                        "error-dim": "#d73357",
+                        "error-container": "#a70138",
+                        "surface-container-high": "#141f38",
+                        "primary": "#ba9eff",
+                        "inverse-on-surface": "#4d556b",
+                        "outline-variant": "#40485d",
+                        "on-secondary": "#4c2300",
+                        "tertiary-fixed": "#65fde6",
+                        "surface-container-lowest": "#000000",
+                        "primary-fixed-dim": "#a27cff",
+                        "primary-dim": "#8455ef",
+                        "on-primary-fixed-variant": "#370086",
+                        "surface": "#060e20",
+                        "surface-dim": "#060e20",
+                        "surface-tint": "#ba9eff",
+                        "secondary-dim": "#ec8731",
+                        "tertiary-dim": "#48e5d0",
+                        "secondary-container": "#944a00",
+                        "surface-container-low": "#091328",
+                        "tertiary-fixed-dim": "#54eed8",
+                        "primary-container": "#ae8dff",
+                        "on-tertiary-container": "#005e54",
+                        "on-tertiary": "#00685c",
+                        "on-primary": "#39008c",
+                        "error": "#ff6e84",
+                        "on-secondary-fixed": "#552800",
+                        "on-primary-container": "#2b006e",
+                        "on-surface-variant": "#a3aac4",
+                        "secondary-fixed-dim": "#ffb37c",
+                        "on-error-container": "#ffb2b9",
+                        "surface-variant": "#192540"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #060e20; color: #dee5ff; }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .plasma-gradient { background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%); }
+        .secondary-flare { background: linear-gradient(135deg, #fd933d 0%, #ff6e84 100%); }
+        .glass-panel { backdrop-filter: blur(24px); background-color: rgba(25, 37, 64, 0.6); }
+        .history-row:nth-child(even) { background-color: rgba(15, 25, 48, 0.4); }
+        .history-row:nth-child(odd) { background-color: rgba(9, 19, 40, 0.4); }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900/80 backdrop-blur-lg flex flex-col h-full p-4 space-y-6 z-40 hidden md:flex border-r border-outline-variant/15">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg plasma-gradient flex items-center justify-center shadow-[0_0_20px_rgba(186,158,255,0.3)]">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h2 class="font-space-grotesk font-bold text-orange-400 leading-none">SPARK</h2>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="library.html">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Library</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-violet-300 bg-violet-500/10 rounded-lg font-bold transition-all duration-300 translate-x-1 font-manrope medium text-sm" href="history.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span>AI Tutor</span>
+</a>
+</nav>
+<div class="p-4 bg-surface-container-highest/50 rounded-xl border border-outline-variant/10">
+<p class="text-[10px] font-bold text-primary mb-2 tracking-tighter uppercase">Current Mode</p>
+<button class="w-full py-2 plasma-gradient text-on-primary-container text-xs font-extrabold rounded-md shadow-lg shadow-primary/20">
+            STUDY SMART
+        </button>
+</div>
+<div class="pt-6 border-t border-outline-variant/15 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-white transition-colors font-manrope text-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>My Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-white transition-colors font-manrope text-sm" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Get Help</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-6 py-4 md:left-64">
+<div class="flex items-center gap-8">
+<h1 class="text-3xl font-bold bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent font-space-grotesk tracking-tight">NoteSpark</h1>
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/10">
+<span class="material-symbols-outlined text-slate-400 text-sm mr-2">search</span>
+<input class="bg-transparent border-none text-sm focus:ring-0 text-on-surface placeholder:text-slate-500 w-64" placeholder="Find my notes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center text-violet-400 hover:text-violet-300 transition-colors">
+<span class="material-symbols-outlined">bolt</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-violet-400 hover:text-violet-300 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-violet-500/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a tech-savvy user in cool blue studio lighting, wearing modern glasses reflecting digital code" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBq13xy3fuSs79BkKCmg2BhmU_KcsdP3xp1lUwojDxHwYKFgtG_OIjBn8L71g9KsWDfCkEp9nVYptSuWgCgBHEN1d-1VXpe1mGFsfH-BYO_7remDBhF0dYLMbkW-Dw9uAWOnI2gleIRd_q1jzxhKOkYEwCZfILBL7F4dfLPXs4_4_XRcVcSZEX3XhzFWe914ea09EKUDle8vA1FIp8CsCnoORrlc_04TN5LC5Nhjl-AyJ3SnYAJ0pDdtafudDO16Z3N8bAHQ-LFzo-"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="md:pl-64 pt-24 min-h-screen pb-20">
+<div class="max-w-6xl mx-auto px-6 py-8">
+<!-- Page Header & Bulk Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h2 class="text-5xl font-bold font-headline tracking-tighter text-on-surface mb-2">Your Past <span class="text-secondary">Videos</span></h2>
+<p class="text-on-surface-variant max-w-md font-body">Check out all the cool animated notes you've made and watch them again anytime!</p>
+</div>
+<div class="flex items-center gap-3 p-1.5 bg-surface-container-low rounded-xl border border-outline-variant/15">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">check_box_outline_blank</span>
+                    Pick All
+                </button>
+<div class="w-px h-6 bg-outline-variant/30"></div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold text-error-dim hover:bg-error-container/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+                    Remove
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 secondary-flare rounded-lg text-sm font-bold text-on-primary-fixed shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+                    Watch Again
+                </button>
+</div>
+</div>
+<!-- History List Table -->
+<div class="rounded-2xl border border-outline-variant/15 overflow-hidden shadow-2xl bg-surface-container/30">
+<!-- Table Header -->
+<div class="grid grid-cols-[48px_140px_1fr_120px_140px_140px_60px] gap-4 px-6 py-4 bg-surface-container-high/80 border-b border-outline-variant/15 items-center">
+<div class="flex justify-center"><input class="rounded bg-slate-900 border-outline-variant text-primary focus:ring-primary" type="checkbox"/></div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-outline">Preview</div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-outline">Lesson Name</div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-outline">Progress</div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-outline">Clarity Level</div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-outline">Vibe Flow</div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-outline text-right">More</div>
+</div>
+<!-- List Entries -->
+<div class="flex flex-col">
+<!-- Entry 1 -->
+<div class="history-row grid grid-cols-[48px_140px_1fr_120px_140px_140px_60px] gap-4 px-6 py-6 items-center transition-colors group hover:bg-surface-container-highest/40">
+<div class="flex justify-center"><input class="rounded bg-slate-900 border-outline-variant text-primary focus:ring-primary" type="checkbox"/></div>
+<div class="relative aspect-video rounded-lg overflow-hidden border border-outline-variant/20 group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="High-contrast technical 3D schematic of a microchip with glowing violet data paths and neon highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd2ZsID6xjX5SYa6C5elkUNt6w-vxENDebiIeM4-vAJtItU7qtUvaKGo7QIluPI2VFM5Md20uo6R9fhUG1_u8RR2ObXWOxQ0YZpYQm3o8LV3dXJb0BXEXH_z0s60Mm4D5xb7Bzt8JUh9i4GXk4t4ZOv7akYeu2pkPJ8q8Qs_w3lb6T2uBUGUvgKq5qj8p-0MAb0TVuAiDASdoNnycjbJpQeXpg4Y9zk29t2SQhxuVXkkCT_pnIMgQ64iAZELlPeGdhja_DuWlQe3pJ"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface truncate">Biology: Neural Pathways</span>
+<span class="text-xs text-on-surface-variant font-mono">Today • 2:32 PM</span>
+</div>
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-tertiary/10 text-tertiary-dim border border-tertiary/20">
+<span class="w-1 h-1 rounded-full bg-tertiary-dim mr-1.5"></span>
+                            Finished
+                        </span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-secondary">A+ Grade</span>
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full secondary-flare" style="width: 94%"></div>
+</div>
+</div>
+<div class="relative h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-gradient-to-r from-primary via-secondary to-tertiary w-[88%] blur-[1px]"></div>
+</div>
+<div class="text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="history-row grid grid-cols-[48px_140px_1fr_120px_140px_140px_60px] gap-4 px-6 py-6 items-center transition-colors group hover:bg-surface-container-highest/40">
+<div class="flex justify-center"><input class="rounded bg-slate-900 border-outline-variant text-primary focus:ring-primary" type="checkbox"/></div>
+<div class="relative aspect-video rounded-lg overflow-hidden border border-outline-variant/20 group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="Abstract cyber security visualization with glowing locks and data stream matrices in electric orange and deep blue" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcfJ4DZx0cZ-BAQ1FY1W0r4z7-1Ssaed9JZwD7eG3yyf7QnMnLPFZxuF2gPfn2R28PIQpVFsYpQ2yVOkkLedR03zHjlkXz4X-u2kYLRIQQpI6-tHnGlpCoG58MrvukLctB3QHBaRF-NCd-i4bydc8iXce25QNmOR_6O2mNStf2V4QYzWDkVW1AN75x_W3mXJd1vYhfqll0eXgmKcBqpK1y56I5MvsiKcOsAXTqUC7KJ2nwDFH5_-hF6m5-apQPK710CaTJsN-X6XPC"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface truncate">CompSci: Core Logic</span>
+<span class="text-xs text-on-surface-variant font-mono">Yesterday • 9:15 AM</span>
+</div>
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary-fixed border border-primary/20">
+<span class="w-1 h-1 rounded-full bg-primary-fixed mr-1.5"></span>
+                            Working...
+                        </span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-secondary">Level 4</span>
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full secondary-flare" style="width: 42%"></div>
+</div>
+</div>
+<div class="relative h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-secondary w-[30%] blur-[1px]"></div>
+</div>
+<div class="text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="history-row grid grid-cols-[48px_140px_1fr_120px_140px_140px_60px] gap-4 px-6 py-6 items-center transition-colors group hover:bg-surface-container-highest/40">
+<div class="flex justify-center"><input class="rounded bg-slate-900 border-outline-variant text-primary focus:ring-primary" type="checkbox"/></div>
+<div class="relative aspect-video rounded-lg overflow-hidden border border-outline-variant/20 group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="Dense server farm infrastructure with intricate cable management illuminated by soft purple LED lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9PAZwnUchuuJio31TypRdaPITRVt2DZ3Guq8-XLswvrT2cgEezUl4BUZ7sFfCYOCFmu64siR1FftqlWPo--XDecg7-1gn8yseUgtww-THa4ZN6eoxULwkA0_VMXR3bvtCYX71ZV7-j5MpEKGZ2yUIX33EaqKr4BRduD1vphE72XYusmWQhHt4jNkhefc4QOdRQ3mm01bI3nkJ65S1Uk9iiTEnQ2pHMMs2tPTbKv-qiuEDvfmdf9DVkOeRtBH6PLpnKFPCBbFVnTgl"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface truncate">IT: Network Setup</span>
+<span class="text-xs text-on-surface-variant font-mono">Oct 21 • 10:01 PM</span>
+</div>
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-tertiary/10 text-tertiary-dim border border-tertiary/20">
+<span class="w-1 h-1 rounded-full bg-tertiary-dim mr-1.5"></span>
+                            Finished
+                        </span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-secondary">Pro Level</span>
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full secondary-flare" style="width: 78%"></div>
+</div>
+</div>
+<div class="relative h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-gradient-to-r from-primary via-secondary to-tertiary w-[65%] blur-[1px]"></div>
+</div>
+<div class="text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Entry 4 -->
+<div class="history-row grid grid-cols-[48px_140px_1fr_120px_140px_140px_60px] gap-4 px-6 py-6 items-center transition-colors group hover:bg-surface-container-highest/40">
+<div class="flex justify-center"><input class="rounded bg-slate-900 border-outline-variant text-primary focus:ring-primary" type="checkbox"/></div>
+<div class="relative aspect-video rounded-lg overflow-hidden border border-outline-variant/20 group-hover:scale-105 transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="Smooth flowing topographical lines in neon teal and violet against a deep obsidian background, editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6a-tsA2prVjIAZh70ZHA3k1KsGkLe1-q93mM1cDysCHuDSqcmJF6FzD0FzUf-l2ANJ6ddufwL-Xb82SaTh4JMelqijb4gI3IrPRgaQiSv175LyQDDiDiXjqfYAa5y-2tXJxVR_NNYZOnu3mZvMl0hBGCrJS7lhDnDl35a17xXLMUmtwvwHgtbfWlpesd3MDhP0jTdeVeNULH3bly4uyxsfDPrkgwvYxnHT4Vru7y4fQmyhUPH98hu4rxJqo98tx4CswPF_enXx9d3"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface truncate">Geo: Terrain Flow</span>
+<span class="text-xs text-on-surface-variant font-mono">Oct 19 • 6:44 PM</span>
+</div>
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-tertiary/10 text-tertiary-dim border border-tertiary/20">
+<span class="w-1 h-1 rounded-full bg-tertiary-dim mr-1.5"></span>
+                            Finished
+                        </span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-secondary">Perfect</span>
+<div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full secondary-flare" style="width: 99%"></div>
+</div>
+</div>
+<div class="relative h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-gradient-to-r from-primary via-secondary to-tertiary w-[95%] blur-[1px]"></div>
+</div>
+<div class="text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination/Footer -->
+<div class="mt-8 flex items-center justify-between">
+<p class="text-xs text-on-surface-variant font-medium">Showing 1-4 of 48 videos you made</p>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-sm font-bold border border-primary/30">1</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center text-sm font-bold hover:bg-surface-container transition-colors">2</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center text-sm font-bold hover:bg-surface-container transition-colors">3</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="fixed bottom-0 left-0 w-full bg-slate-950/80 backdrop-blur-xl flex justify-around items-center py-3 md:hidden z-50">
+<button class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] mt-1 font-bold">HOME</span>
+</button>
+<button class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[10px] mt-1 font-bold">PACK</span>
+</button>
+<button class="flex flex-col items-center text-violet-400">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="text-[10px] mt-1 font-bold">VIDS</span>
+</button>
+<button class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-[10px] mt-1 font-bold">TUTOR</span>
+</button>
+</nav>
+<!-- Background Decoration -->
+<div class="fixed top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 left-0 w-[300px] h-[300px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<script src="page-transition.js"></script>
+</body></html>

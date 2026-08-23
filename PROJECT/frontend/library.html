@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NoteSpark | Explore Lessons</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-background": "#dee5ff",
+                "surface-container-highest": "#192540",
+                "on-tertiary-fixed-variant": "#00695e",
+                "inverse-primary": "#6e3bd7",
+                "on-secondary-fixed-variant": "#7f3f00",
+                "primary-fixed": "#ae8dff",
+                "inverse-surface": "#faf8ff",
+                "surface-container": "#0f1930",
+                "secondary": "#fd933d",
+                "tertiary-container": "#65fde6",
+                "on-surface": "#dee5ff",
+                "secondary-fixed": "#ffc69f",
+                "on-primary-fixed": "#000000",
+                "on-error": "#490013",
+                "outline": "#6d758c",
+                "background": "#060e20",
+                "tertiary": "#c6fff3",
+                "on-tertiary-fixed": "#004a41",
+                "surface-bright": "#1f2b49",
+                "on-secondary-container": "#fff6f2",
+                "error-dim": "#d73357",
+                "error-container": "#a70138",
+                "surface-container-high": "#141f38",
+                "primary": "#ba9eff",
+                "inverse-on-surface": "#4d556b",
+                "outline-variant": "#40485d",
+                "on-secondary": "#4c2300",
+                "tertiary-fixed": "#65fde6",
+                "surface-container-lowest": "#000000",
+                "primary-fixed-dim": "#a27cff",
+                "primary-dim": "#8455ef",
+                "on-primary-fixed-variant": "#370086",
+                "surface": "#060e20",
+                "surface-dim": "#060e20",
+                "surface-tint": "#ba9eff",
+                "secondary-dim": "#ec8731",
+                "tertiary-dim": "#48e5d0",
+                "secondary-container": "#944a00",
+                "surface-container-low": "#091328",
+                "tertiary-fixed-dim": "#54eed8",
+                "primary-container": "#ae8dff",
+                "on-tertiary-container": "#005e54",
+                "on-tertiary": "#00685c",
+                "on-primary": "#39008c",
+                "error": "#ff6e84",
+                "on-secondary-fixed": "#552800",
+                "on-primary-container": "#2b006e",
+                "on-surface-variant": "#a3aac4",
+                "secondary-fixed-dim": "#ffb37c",
+                "on-error-container": "#ffb2b9",
+                "surface-variant": "#192540"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Space Grotesk"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #060e20; color: #dee5ff; overflow-x: hidden; }
+        .font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { backdrop-filter: blur(24px); }
+        .plasma-gradient { background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%); }
+        .plasma-glow { filter: blur(80px); opacity: 0.15; position: absolute; border-radius: 9999px; }
+    </style>
+</head>
+<body class="bg-background min-h-screen">
+<!-- Background Plasma Blobs -->
+<div class="fixed inset-0 overflow-hidden -z-10 pointer-events-none">
+<div class="plasma-glow bg-primary w-[500px] h-[500px] -top-48 -left-24"></div>
+<div class="plasma-glow bg-secondary w-[400px] h-[400px] bottom-24 -right-24"></div>
+<div class="plasma-glow bg-tertiary w-[300px] h-[300px] top-1/2 left-1/3"></div>
+</div>
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900/80 backdrop-blur-lg flex flex-col h-full p-4 space-y-6 z-40 hidden md:flex border-r border-outline-variant/15">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg plasma-gradient flex items-center justify-center shadow-[0_0_20px_rgba(186,158,255,0.3)]">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h2 class="font-space-grotesk font-bold text-orange-400 leading-none">SPARK</h2>
+</div>
+</div>
+<nav class="flex-grow space-y-2">
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all group" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-manrope medium text-sm">My Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-violet-300 bg-violet-500/10 rounded-lg font-bold" href="library.html">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-manrope medium text-sm">Library</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" href="history.html">
+<span class="material-symbols-outlined">history</span>
+<span class="font-manrope medium text-sm">History</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-manrope medium text-sm">Study AI</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-white/5 space-y-2">
+<button class="w-full py-3 px-4 bg-gradient-to-r from-primary to-primary-dim text-on-primary-container rounded-md font-bold text-xs tracking-tighter flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined text-sm">bolt</span>
+<span>BOOST STUDYING</span>
+</button>
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-manrope medium text-sm">Settings</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-manrope medium text-sm">Help Center</span>
+</a>
+</div>
+</aside>
+<!-- Top App Bar Shell -->
+<header class="fixed top-0 left-0 w-full md:left-64 md:w-[calc(100%-16rem)] z-50 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-6 py-4">
+<div class="flex items-center space-x-8">
+<span class="text-2xl font-bold bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent font-space-grotesk tracking-tight">NoteSpark</span>
+<div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+<a class="text-slate-400 hover:text-violet-300 transition-colors" href="#">Browse</a>
+<a class="text-slate-400 hover:text-violet-300 transition-colors" href="#">Study Groups</a>
+<a class="text-violet-400 border-b-2 border-violet-500 pb-1" href="#">Lessons</a>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<!-- <button class="p-2 text-slate-400 hover:text-violet-300 transition-colors">
+<span class="material-symbols-outlined">bolt</span>
+</button> -->
+<button class="p-2 text-slate-400 hover:text-violet-300 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<img alt="User profile" class="w-10 h-10 rounded-full border border-primary/20 object-cover" data-alt="Close up portrait of a young creative engineer with thoughtful expression in a neon lit studio environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0gSUAQzoRFGNZdsrag9mWJXD9B_gpC0SbfYHpkT3_az3_7kCG14pslSXn9lmt9BlOuMzns4z62wTs34hKiPZcmIpI8kvvjPk5W1X4mtDzXgU9DB0Bt6famf-fMQmGztQqol1uZPpRu_DnYleXIfYUJjjI4obW-jGIg-axsxc0VJ-x54t9ZyKdkdmT0DcpfswDWEzJumT9AyNeOayL-3tV8dpxfmADAcJsvD-tprG9JRM_40IMnGvoonVH6qiJ4voeJpqcp1jb1819"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 md:ml-64 min-h-screen px-6 pb-12">
+<!-- Search & Header Section -->
+<section class="max-w-7xl mx-auto mt-8 mb-12">
+<div class="mb-10 text-left">
+<h1 class="text-5xl md:text-7xl font-space-grotesk font-bold tracking-tighter text-on-surface mb-4 leading-tight">
+                Explore <span class="text-primary italic">Lessons</span>
+</h1>
+<p class="text-on-surface-variant max-w-2xl font-body text-lg">
+                Discover easy-to-follow guides for all your subjects. Learn faster with clear visuals and smart summaries.
+            </p>
+</div>
+<!-- Glowing Search Bar -->
+<div class="relative max-w-3xl group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-xl blur opacity-75 group-focus-within:opacity-100 transition duration-500"></div>
+<div class="relative flex items-center bg-surface-container-highest rounded-xl p-2 shadow-2xl">
+<span class="material-symbols-outlined ml-4 text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full px-4 py-4 text-on-surface placeholder:text-on-surface-variant/50 font-body" placeholder="Search lessons, topics, or teachers..." type="text"/>
+<button class="hidden sm:block px-6 py-3 bg-primary/10 text-primary rounded-lg font-bold text-sm mr-2 hover:bg-primary/20 transition-all uppercase tracking-widest">Search</button>
+</div>
+</div>
+<!-- Interactive Filter Chips -->
+<div class="flex flex-wrap gap-4 mt-12">
+<button class="px-6 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all duration-300 font-medium text-sm flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-on-surface-variant group-hover:bg-on-primary"></span>
+<span>Everything</span>
+</button>
+<button class="px-6 py-2 rounded-full border border-primary-dim/30 bg-primary/5 text-primary hover:bg-primary hover:text-on-primary transition-all duration-300 font-bold text-sm flex items-center space-x-2">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Circuit Theory</span>
+</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-tertiary hover:text-on-tertiary transition-all duration-300 font-medium text-sm">
+                Control Systems
+            </button>
+<button class="px-6 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-secondary hover:text-on-secondary transition-all duration-300 font-medium text-sm">
+                Physical Electronics
+            </button>
+<button class="px-6 py-2 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-error hover:text-on-error transition-all duration-300 font-medium text-sm">
+                Thermodynamics
+            </button>
+</div>
+</section>
+<!-- Video Grid: The Living Schematic -->
+<section class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1: Circuit Theory (Purple) -->
+<div class="group relative bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-highest transition-all duration-500">
+<div class="relative h-56 overflow-hidden">
+<img alt="Circuit Board" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Close up macro shot of a complex printed circuit board with glowing purple traces and futuristic electronic components" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR1Xhknt0tya_Rhv4QQXfh9wGoSpeOIek0O4I9mj81cQboHk4uz7hHvr4CgMf5UtxLHQUJfLs0UiRbcuU4whjCzVQhjStV-rxGcWywQ6emPzXxfsiOLyESFynqpCaXOh0q4Od1DerkgeokNRlk0LoswC5UjPtWBmWrWiwXe9_gSdzdeGnGgrATCBVibzK7FpP02WGSLrxrUtdPDUmVM-DI52R66RFEsZ_lnLZyHtqkv0ICblZmmzI0ryZuKZ2KD2pkm3WPBjPHLxeF"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute top-4 left-4 bg-primary px-3 py-1 rounded text-[10px] font-bold text-on-primary tracking-widest uppercase">Circuits</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="w-16 h-16 rounded-full bg-primary/90 flex items-center justify-center text-white shadow-2xl scale-75 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="p-6 relative">
+<div class="absolute -top-10 right-6 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<h3 class="text-xl font-space-grotesk font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Circuit Analysis Made Easy</h3>
+<p class="text-sm text-on-surface-variant mb-6 line-clamp-2">Learn how to solve complex circuits step-by-step using simple methods.</p>
+<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-1">schedule</span> 45 MINS</span>
+<span class="text-primary">Lesson 04</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Control Systems (Teal) -->
+<div class="group relative bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-highest transition-all duration-500">
+<div class="relative h-56 overflow-hidden">
+<img alt="Robotics" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="High tech robotic arm in a sterile factory setting with neon teal light highlights and mechanical details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuadX6S7gjMSNIxvlD3ddfRnuNWzbgwPTTliVocRgBQgp5TLOP0dVbjFj2uSVbgZJ6XvA9EJZbiFpZFOO9COpOO0EGxxjVzLepGK8vP7Ode6IWHkgYCoEoAwHyOMpq7nfl2edOSYhf1mojn8MEyIRD1iG-l1_Nmp3A3yygMcnWZN_SclRjNz55eGmm3D7u95IDITk_nFzl3vTA0UwCC1bxBHPBtLwm1y05W1Hydvp2QyePRzSc1NGK-QIH8hHJshBhxgt5NWFjp8bj"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute top-4 left-4 bg-tertiary px-3 py-1 rounded text-[10px] font-bold text-on-tertiary tracking-widest uppercase">Controls</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="w-16 h-16 rounded-full bg-tertiary/90 flex items-center justify-center text-on-tertiary shadow-2xl scale-75 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="p-6 relative">
+<div class="absolute -top-10 right-6 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary">precision_manufacturing</span>
+</div>
+<h3 class="text-xl font-space-grotesk font-bold text-on-surface mb-2 group-hover:text-tertiary transition-colors">Understanding System Stability</h3>
+<p class="text-sm text-on-surface-variant mb-6 line-clamp-2">Visualize how systems stay balanced with interactive 3D models.</p>
+<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-1">schedule</span> 1 HOUR</span>
+<span class="text-tertiary">Lesson 07</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Thermodynamics (Orange) -->
+<div class="group relative bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-highest transition-all duration-500">
+<div class="relative h-56 overflow-hidden">
+<img alt="Energy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Abstract visualization of heat waves and energy particles in vibrant orange and red tones with dark contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAraaFbzKAZWHVr_I5kI1cTZOjWPLGOhSk35980GHLpVfk98lBc0313Bt5jeNJjaQ7h8XyjX7iOfld3ld8S0voATn-Iy3U_2Be0IJtnGgdLM01P7ZNBNColpiJYfspJ15D0tvFtm-pnmR8a4Ty3Lq27hffqCwCg51aY2w_hwl1KjpRK0QqgBw25tuOUx8SX-LWdEVzFYtPUIKc5EfRJgkUanU4Kg1NioeaPJwj9__rnw4cQ7CpdRVitWvdDMBoX2ZRhdrya8T60VuHb"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute top-4 left-4 bg-secondary px-3 py-1 rounded text-[10px] font-bold text-on-secondary tracking-widest uppercase">Thermo</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="w-16 h-16 rounded-full bg-secondary/90 flex items-center justify-center text-on-secondary shadow-2xl scale-75 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="p-6 relative">
+<div class="absolute -top-10 right-6 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-secondary/20">
+<span class="material-symbols-outlined text-secondary">mode_heat</span>
+</div>
+<h3 class="text-xl font-space-grotesk font-bold text-on-surface mb-2 group-hover:text-secondary transition-colors">Heat &amp; Energy Flows</h3>
+<p class="text-sm text-on-surface-variant mb-6 line-clamp-2">The laws of heat explained through cool particle simulations.</p>
+<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-1">schedule</span> 32 MINS</span>
+<span class="text-secondary">Lesson 01</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Physical Electronics (Blue/Indigo) -->
+<div class="group relative bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-highest transition-all duration-500">
+<div class="relative h-56 overflow-hidden">
+<img alt="Silicon" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Microscopic view of a silicon wafer with intricate geometric patterns and iridescent metallic reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtX0pvfJWWmA4LWXf3_HgfDy1Q1hT2tnZpnf_Dp6VB7iQE_N21m1rvqdDLDTsTWWDfLmi0fKzC8Uyym560ayIrGgNeeo1EmTMJjFMrQLzNeSd1w_EH1RIifj5MDR-3KUxa2BCLr2OZ_dhRqWM6V89jndNZs11TIKiHU0xFdDB9c2zJo7I98BjKpsFm5_1Zbo1rLZ63Nz7zicJTUdVMFAowClYOiuyFMqYQt29yUrPJM17ZnBKkL3yZpVrRYTl6B9JZkAv2StsAsf0r"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute top-4 left-4 bg-primary-fixed-dim px-3 py-1 rounded text-[10px] font-bold text-on-primary-fixed-variant tracking-widest uppercase">Physics</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="w-16 h-16 rounded-full bg-primary-fixed-dim/90 flex items-center justify-center text-on-primary-fixed-variant shadow-2xl scale-75 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="p-6 relative">
+<div class="absolute -top-10 right-6 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-primary-fixed-dim/20">
+<span class="material-symbols-outlined text-primary-fixed-dim">texture</span>
+</div>
+<h3 class="text-xl font-space-grotesk font-bold text-on-surface mb-2 group-hover:text-primary-fixed-dim transition-colors">How Chips Work</h3>
+<p class="text-sm text-on-surface-variant mb-6 line-clamp-2">A deep dive into how electronics move and control electricity.</p>
+<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-1">schedule</span> 58 MINS</span>
+<span class="text-primary-fixed-dim">Lesson 12</span>
+</div>
+</div>
+</div>
+<!-- Card 5: Control Systems (Teal Variant) -->
+<div class="group relative bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-highest transition-all duration-500">
+<div class="relative h-56 overflow-hidden">
+<img alt="Hardware" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Close up of a motherboard with intricate gold and teal components under blue theatrical lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnh-UqSmoErtzEmK-qI72_dzWaUuw_F4DW-hUj6mA78qVzBqKA9SmR3kSNIsDWXH-OL9Yd5-pDd3iJIZIRT-OLUIsTkzSJNypi5dnGjgSp-9L7_bsJXfQ8diNHZScBknI938B7unsBAcyht-EHWeLq3DmvfPR9HeuaELZW_BAuBrXc-kc4LGh8dRgsYAYai9-ZpqDuRqvRWWQlzdMmzMfHw07Cot-YUl42bfmfcxSzBDdQ6TX8p8Wg3AHo7PslXVVUPWRzprucTqhZ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute top-4 left-4 bg-tertiary px-3 py-1 rounded text-[10px] font-bold text-on-tertiary tracking-widest uppercase">Controls</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="w-16 h-16 rounded-full bg-tertiary/90 flex items-center justify-center text-on-tertiary shadow-2xl scale-75 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="p-6 relative">
+<div class="absolute -top-10 right-6 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary">settings_input_component</span>
+</div>
+<h3 class="text-xl font-space-grotesk font-bold text-on-surface mb-2 group-hover:text-tertiary transition-colors">Tuning Your Projects</h3>
+<p class="text-sm text-on-surface-variant mb-6 line-clamp-2">Practical tips for making your mechanical projects work perfectly.</p>
+<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-1">schedule</span> 1 HOUR</span>
+<span class="text-tertiary">Lesson 09</span>
+</div>
+</div>
+</div>
+<!-- Card 6: Circuit Theory (Purple Variant) -->
+<div class="group relative bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-highest transition-all duration-500">
+<div class="relative h-56 overflow-hidden">
+<img alt="Abstract Math" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Abstract 3D rendering of digital data strings and mathematical equations floating in a purple deep space environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2QSVUVphOTVP8bFRyzeY4G8iNpnpfywi-K5B24WljvmM71aI0zkTEpvmzYsX2mHUS9oJ42n6B2iJqhJZSz3jT0gqgcvxzHXaW170LkHWMfVklTT7jZ9RsnVDN_EqbzaAdvi1n6qpbedS7GIicpIKNyQd6QWasyiSDIyoYRmoHz26-NFByEe1NbBlPWMYZ05GanA8Jj3mLdLD3cHjxXZelhD4Kdkfvk91ksfs1krkGhoxdZaOs42QNG5YXakommcY_B3ruy6FPuf7Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent opacity-60"></div>
+<div class="absolute top-4 left-4 bg-primary px-3 py-1 rounded text-[10px] font-bold text-on-primary tracking-widest uppercase">Circuits</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="w-16 h-16 rounded-full bg-primary/90 flex items-center justify-center text-on-primary shadow-2xl scale-75 group-hover:scale-100 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="p-6 relative">
+<div class="absolute -top-10 right-6 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary">function</span>
+</div>
+<h3 class="text-xl font-space-grotesk font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Math for Electronics</h3>
+<p class="text-sm text-on-surface-variant mb-6 line-clamp-2">Learn the essential math needed to design your own gadgets.</p>
+<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-1">schedule</span> 52 MINS</span>
+<span class="text-primary">Lesson 02</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pagination / Footer Actions -->
+<section class="max-w-7xl mx-auto mt-20 flex flex-col sm:flex-row items-center justify-between gap-6">
+<div class="flex items-center space-x-2">
+<button class="w-10 h-10 rounded-md border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-md bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 rounded-md border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors">2</button>
+<button class="w-10 h-10 rounded-md border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors">3</button>
+<button class="w-10 h-10 rounded-md border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<p class="text-on-surface-variant font-body text-sm italic">Showing 6 of 142 lessons</p>
+</section>
+</main>
+<!-- Mobile Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 w-full bg-slate-950/80 backdrop-blur-xl border-t border-white/5 flex justify-around items-center py-4 z-50">
+<a class="flex flex-col items-center text-slate-400" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Feed</span>
+</a>
+<a class="flex flex-col items-center text-violet-400" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Library</span>
+</a>
+<a class="flex flex-col items-center text-slate-400" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Study AI</span>
+</a>
+<a class="flex flex-col items-center text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Me</span>
+</a>
+</nav>
+<script src="page-transition.js"></script>
+</body></html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NoteSpark - Sparking...</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#0c4941",
+                    "inverse-primary": "#684ea8",
+                    "on-error": "#690005",
+                    "inverse-on-surface": "#283044",
+                    "outline-variant": "#494551",
+                    "outline": "#948e9c",
+                    "surface-container-highest": "#2d3448",
+                    "secondary-gradient-end": "#ff6e84",
+                    "surface-container-high": "#222a3d",
+                    "primary": "#d3bfff",
+                    "on-primary-fixed-variant": "#50358f",
+                    "primary-container": "#ba9eff",
+                    "primary-gradient-end": "#8455ef",
+                    "on-tertiary-fixed": "#00201c",
+                    "on-error-container": "#ffdad6",
+                    "on-primary": "#391b77",
+                    "glass-border": "rgba(109, 117, 140, 0.15)",
+                    "on-secondary-fixed": "#301400",
+                    "tertiary-container": "#81b8ad",
+                    "error": "#ffb4ab",
+                    "secondary-fixed": "#ffdcc5",
+                    "surface-dim": "#0b1325",
+                    "on-primary-container": "#4b2f89",
+                    "on-primary-fixed": "#23005c",
+                    "surface-tint": "#d0bcff",
+                    "surface": "#0f1930",
+                    "surface-container": "#171f32",
+                    "surface-bright": "#31394d",
+                    "background": "#0b1325",
+                    "secondary-fixed-dim": "#ffb784",
+                    "secondary": "#ffb784",
+                    "surface-container-low": "#131b2e",
+                    "on-background": "#dee5ff",
+                    "error-container": "#93000a",
+                    "tertiary": "#9cd4c8",
+                    "tertiary-fixed-dim": "#9ad1c6",
+                    "on-tertiary-fixed-variant": "#154f47",
+                    "surface-variant": "#2d3448",
+                    "on-secondary": "#4f2500",
+                    "secondary-container": "#d97722",
+                    "surface-container-lowest": "#060e20",
+                    "on-surface": "#dae2fc",
+                    "on-secondary-container": "#451f00",
+                    "on-secondary-fixed-variant": "#713700",
+                    "inverse-surface": "#dae2fc",
+                    "on-tertiary": "#003731",
+                    "tertiary-fixed": "#b5eee2",
+                    "primary-fixed-dim": "#d0bcff",
+                    "primary-fixed": "#e9ddff",
+                    "on-surface-variant": "#cbc4d3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xs": "4px",
+                    "3xl": "64px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "2xl": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg": [
+                            "Space Grotesk"
+                    ],
+                    "body-md": [
+                            "Manrope"
+                    ],
+                    "headline-xl-mobile": [
+                            "Space Grotesk"
+                    ],
+                    "body-lg": [
+                            "Manrope"
+                    ],
+                    "label-caps": [
+                            "Manrope"
+                    ],
+                    "headline-md": [
+                            "Space Grotesk"
+                    ],
+                    "headline-xl": [
+                            "Space Grotesk"
+                    ],
+                    "body-sm": [
+                            "Manrope"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "38px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-xl-mobile": [
+                            "36px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "30px",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "52px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .spark-text-gradient {
+            background: linear-gradient(90deg, #ba9eff, #fd933d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(186, 158, 255, 0.4);
+        }
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #ba9eff, #fd933d);
+            animation: fillProgress 3s ease-in-out infinite;
+        }
+        @keyframes fillProgress {
+            0% { width: 0%; }
+            50% { width: 100%; }
+            100% { width: 0%; transform-origin: right; transform: scaleX(-1); }
+        }
+        .fade-in-out {
+            animation: fadeText 6s infinite;
+        }
+        @keyframes fadeText {
+            0%, 100% { opacity: 0; }
+            10%, 90% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen relative overflow-hidden flex flex-col justify-between">
+<!-- WebGL Background -->
+<!-- Branding Top Left -->
+<header class="relative z-10 w-full px-lg py-lg flex justify-start items-center max-w-7xl mx-auto h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">NoteSpark</span>
+</div>
+</header>
+<!-- Main Content Center -->
+<main class="relative z-10 flex-1 flex flex-col items-center justify-center px-lg w-full max-w-2xl mx-auto -translate-y-6">
+<!-- 3D Animation Container -->
+<div class="w-full max-w-[400px] aspect-square relative mb-xl">
+<div class="absolute inset-0 w-full h-full pointer-events-none" id="threejs-container-ANIMATION_7"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_7');
+  const width = container.clientWidth || window.innerWidth;
+  const height = container.clientHeight || window.innerHeight;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+  camera.position.z = 5;
+
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(window.devicePixelRatio || 1);
+  container.appendChild(renderer.domElement);
+
+  // Lighting
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+  scene.add(ambientLight);
+  const pointLight = new THREE.PointLight(0xba9eff, 2);
+  pointLight.position.set(5, 5, 5);
+  scene.add(pointLight);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const letters = [];
+  const letterMaterial = new THREE.MeshPhongMaterial({ 
+      color: 0xba9eff, 
+      emissive: 0x39008c,
+      shininess: 100 
+  });
+
+  const boxGeom = new THREE.BoxGeometry(0.12, 0.12, 0.12);
+
+  function createLetter(char, pos) {
+    const patterns = {
+      'S': [[0,1], [-1,1], [-1,0], [0,0], [1,0], [1,-1], [0,-1]],
+      'P': [[-1,1], [-1,0], [-1,-1], [0,1], [1,1], [1,0.5], [0,0]],
+      'A': [[-1,-1], [-1,0], [0,1], [1,0], [1,-1], [0,0]],
+      'R': [[-1,-1], [-1,0], [-1,1], [0,1], [1,1], [1,0.5], [0,0], [1,-1]],
+      'K': [[-1,-1], [-1,0], [-1,1], [0,0], [1,1], [1,-1]]
+    };
+
+    const pattern = patterns[char] || [[0,0]];
+    pattern.forEach(([px, py]) => {
+      const p = new THREE.Mesh(boxGeom, letterMaterial);
+      p.position.set(pos.x + px * 0.18, pos.y + py * 0.25, (Math.random() - 0.5) * 0.2);
+      p.userData.origin = p.position.clone();
+      p.userData.target = new THREE.Vector3();
+      group.add(p);
+      letters.push(p);
+    });
+  }
+
+  const chars = ['S', 'P', 'A', 'R', 'K'];
+  chars.forEach((c, i) => createLetter(c, { x: (i - 2) * 1.1, y: 0 }));
+
+  const boltPoints = [
+      new THREE.Vector3(0, 1.8, 0),
+      new THREE.Vector3(-0.6, 0.3, 0),
+      new THREE.Vector3(0.6, 0.6, 0),
+      new THREE.Vector3(0, -1.8, 0)
+  ];
+
+  letters.forEach((p, i) => {
+      const segmentT = (i / letters.length) * (boltPoints.length - 1);
+      const segmentIndex = Math.min(Math.floor(segmentT), boltPoints.length - 2);
+      const t = segmentT - segmentIndex;
+      p.userData.target.lerpVectors(boltPoints[segmentIndex], boltPoints[segmentIndex + 1], t);
+      p.userData.target.x += (Math.random() - 0.5) * 0.3;
+      p.userData.target.y += (Math.random() - 0.5) * 0.3;
+      p.userData.target.z += (Math.random() - 0.5) * 0.2;
+  });
+
+  let clock = new THREE.Clock();
+
+  function animate() {
+      requestAnimationFrame(animate);
+      const time = clock.getElapsedTime();
+      // Cycle every 6 seconds: 0-1 (morph to bolt), 1-0 (morph back to letters)
+      const cycle = (time % 6) / 6; 
+      const morphFactor = Math.abs(Math.sin(cycle * Math.PI));
+
+      letters.forEach((p) => {
+          p.position.lerpVectors(p.userData.origin, p.userData.target, morphFactor);
+          p.rotation.x += 0.02;
+          p.rotation.y += 0.03;
+      });
+
+      group.rotation.y = Math.sin(time * 0.3) * 0.3;
+      renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener('resize', () => {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+  });
+})();
+</script>
+</div>
+<!-- Text Overlay -->
+<h1 class="font-headline-xl text-headline-xl text-center mb-xl spark-text-gradient tracking-tight">
+            SPARKING...
+        </h1>
+<!-- Progress Bar -->
+<div class="w-full max-w-md h-3 bg-surface border border-glass-border rounded-full overflow-hidden shadow-[0_0_15px_rgba(186,158,255,0.2)]">
+<div class="h-full rounded-full progress-bar-fill w-0"></div>
+</div>
+</main>
+<!-- Footer Tips -->
+<footer class="relative z-10 w-full py-xl px-lg flex justify-center text-center">
+<div class="bg-surface/50 backdrop-blur-md border border-glass-border px-lg py-sm rounded-full max-w-3xl">
+<p class="font-label-caps text-label-caps text-primary uppercase tracking-widest fade-in-out" id="tip-text">
+                TIP: CHARGING THE SPARK CAPACITORS...
+            </p>
+</div>
+</footer>
+<script>
+        // Simple script to cycle through tips
+        const tips = [
+            "TIP: CHARGING THE SPARK CAPACITORS...",
+            "TIP: BREWING SOME DIGITAL COFFEE...",
+            "TIP: CONNECTING THE NEURAL DOTS..."
+        ];
+        
+        let currentTipIndex = 0;
+        const tipElement = document.getElementById('tip-text');
+
+        setInterval(() => {
+            currentTipIndex = (currentTipIndex + 1) % tips.length;
+            
+            // Wait for fade out to change text
+            setTimeout(() => {
+                tipElement.textContent = tips[currentTipIndex];
+            }, 3000); // Change text midway through the 6s animation loop
+            
+        }, 6000); // Matches the animation duration
+        </script>
+<script src="page-transition.js"></script>
+<script type="module">
+        const query = new URLSearchParams(window.location.search);
+
+        if (query.get("verify") === "auth") {
+                const { initializeApp } = await import("https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js");
+                const { getAuth, onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js");
+
+                const app = initializeApp({
+                        apiKey: "AIzaSyBL53l6q8iLenPMR1I52GEfLgODOVYXS80",
+                        authDomain: "notespark-968cc.firebaseapp.com",
+                        projectId: "notespark-968cc",
+                        storageBucket: "notespark-968cc.firebasestorage.app",
+                        messagingSenderId: "956755787523",
+                        appId: "1:956755787523:web:8ca8aee0e6a69630b87336",
+                        measurementId: "G-R9TNEXXQ78"
+                });
+
+                onAuthStateChanged(getAuth(app), (user) => {
+                        const destination = user ? "dashboard.html?verified=1" : "index-login.html";
+                        window.location.replace(destination);
+                });
+        }
+</script>
+</body></html>
