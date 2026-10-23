@@ -196,13 +196,6 @@
             50% { width: 100%; }
             100% { width: 0%; transform-origin: right; transform: scaleX(-1); }
         }
-        .fade-in-out {
-            animation: fadeText 6s infinite;
-        }
-        @keyframes fadeText {
-            0%, 100% { opacity: 0; }
-            10%, 90% { opacity: 1; }
-        }
     </style>
 </head>
 <body class="bg-background text-on-background min-h-screen relative overflow-hidden flex flex-col justify-between">
@@ -333,35 +326,6 @@
 <div class="h-full rounded-full progress-bar-fill w-0"></div>
 </div>
 </main>
-<!-- Footer Tips -->
-<footer class="relative z-10 w-full py-xl px-lg flex justify-center text-center">
-<div class="bg-surface/50 backdrop-blur-md border border-glass-border px-lg py-sm rounded-full max-w-3xl">
-<p class="font-label-caps text-label-caps text-primary uppercase tracking-widest fade-in-out" id="tip-text">
-                TIP: CHARGING THE SPARK CAPACITORS...
-            </p>
-</div>
-</footer>
-<script>
-        // Simple script to cycle through tips
-        const tips = [
-            "TIP: CHARGING THE SPARK CAPACITORS...",
-            "TIP: BREWING SOME DIGITAL COFFEE...",
-            "TIP: CONNECTING THE NEURAL DOTS..."
-        ];
-        
-        let currentTipIndex = 0;
-        const tipElement = document.getElementById('tip-text');
-
-        setInterval(() => {
-            currentTipIndex = (currentTipIndex + 1) % tips.length;
-            
-            // Wait for fade out to change text
-            setTimeout(() => {
-                tipElement.textContent = tips[currentTipIndex];
-            }, 3000); // Change text midway through the 6s animation loop
-            
-        }, 6000); // Matches the animation duration
-        </script>
 <script src="page-transition.js"></script>
 <script type="module">
         const query = new URLSearchParams(window.location.search);
