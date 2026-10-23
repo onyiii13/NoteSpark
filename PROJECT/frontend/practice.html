@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NoteSpark | Practice</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: {
+    colors: {
+      "on-background":"#dee5ff","surface-container-highest":"#192540","surface-container":"#0f1930",
+      "surface-container-high":"#141f38","surface-container-low":"#091328","surface-container-lowest":"#000000",
+      "secondary":"#fd933d","tertiary":"#c6fff3","tertiary-dim":"#48e5d0","on-surface":"#dee5ff",
+      "on-primary-fixed":"#000000","outline":"#6d758c","background":"#060e20","primary":"#ba9eff",
+      "primary-dim":"#8455ef","on-primary":"#39008c","on-secondary":"#4c2300","on-tertiary":"#00685c",
+      "outline-variant":"#40485d","error":"#ff6e84","error-dim":"#d73357","error-container":"#a70138",
+      "on-surface-variant":"#a3aac4","surface-variant":"#192540"
+    },
+    borderRadius: { DEFAULT:"0.25rem", lg:"0.5rem", xl:"0.75rem", full:"9999px" },
+    fontFamily: { headline:["Space Grotesk"], body:["Manrope"], label:["Manrope"] }
+  }}
+}
+</script>
+<style>
+  body { font-family:'Manrope',sans-serif; background-color:#060e20; color:#dee5ff; }
+  h1,h2,h3,h4 { font-family:'Space Grotesk',sans-serif; }
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+  .plasma-gradient { background:linear-gradient(135deg,#ba9eff 0%,#8455ef 100%); }
+  .kinetic-gradient { background:linear-gradient(135deg,#fd933d 0%,#ff6e84 100%); }
+  .opt { transition:all .2s; }
+  .opt.correct { border-color:#48e5d0; background:rgba(72,229,208,.10); }
+  .opt.wrong { border-color:#ff6e84; background:rgba(255,110,132,.10); }
+  .opt.dim { opacity:.45; }
+  .view-in { animation:viewIn .35s ease-out; }
+  @keyframes viewIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  @media (prefers-reduced-motion:reduce){ .view-in{animation:none} }
+</style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary/30">
+
+<div id="app-content" class="hidden">
+<!-- Side nav -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900/80 backdrop-blur-lg flex-col p-4 space-y-6 z-40 hidden md:flex border-r border-outline-variant/15">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-lg plasma-gradient flex items-center justify-center shadow-[0_0_20px_rgba(186,158,255,0.3)]">
+      <span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings:'FILL' 1;">bolt</span>
+    </div>
+    <h2 class="font-bold text-orange-400 leading-none">SPARK</h2>
+  </div>
+  <nav class="flex-1 space-y-2">
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="text-sm font-medium">My Dashboard</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="library.html"><span class="material-symbols-outlined">menu_book</span><span class="text-sm font-medium">Library</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="history.html"><span class="material-symbols-outlined">history</span><span class="text-sm font-medium">History</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 text-violet-300 bg-violet-500/10 rounded-lg font-bold" href="practice.html"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">quiz</span><span class="text-sm font-medium">Practice</span></a>
+  </nav>
+  <div class="pt-4 border-t border-outline-variant/10 space-y-2">
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#"><span class="material-symbols-outlined">settings</span><span class="text-sm font-medium">Settings</span></a>
+    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#"><span class="material-symbols-outlined">help</span><span class="text-sm font-medium">Get Help</span></a>
+  </div>
+</aside>
+
+<!-- Top bar -->
+<header class="fixed top-0 right-0 left-0 md:left-64 z-40 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-6 md:px-8 py-4">
+  <a href="landing.html"><h1 class="text-2xl font-bold bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent tracking-tight">NOTESPARK</h1></a>
+  <div class="flex items-center gap-4">
+    <div class="relative">
+      <button id="notification-button" type="button" class="text-slate-400 hover:text-violet-300 transition-colors relative"><span class="material-symbols-outlined">notifications</span><span id="notification-dot" class="hidden absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span></button>
+      <div id="notification-dropdown" class="hidden absolute right-0 mt-3 w-80 max-w-[90vw] bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-50"></div>
+    </div>
+    <div class="relative">
+      <button id="profile-button" type="button" class="w-8 h-8 rounded-full overflow-hidden border border-primary/20 hover:border-primary transition-all">
+        <span class="material-symbols-outlined text-primary text-lg">person</span>
+      </button>
+      <div id="profile-dropdown" class="hidden absolute right-0 mt-3 w-40 bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-50">
+        <a id="sign-out-item" href="#" class="block px-4 py-3 text-sm text-on-surface hover:bg-surface-container-high transition-colors">Sign Out</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="md:ml-64 min-h-screen pt-24 px-6 md:px-10 pb-28 md:pb-12">
+<div class="max-w-4xl mx-auto">
+
+  <!-- VIEW 1: choose a topic -->
+  <section id="view-select" class="view-in">
+    <h2 class="text-5xl font-bold tracking-tighter mb-3">Test <span class="text-secondary">Yourself</span></h2>
+    <p class="text-on-surface-variant max-w-xl mb-10">Pick a lesson and answer a few quick questions. We'll show you which ideas to watch again.</p>
+    <div id="course-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+    <div class="flex items-center gap-4 mt-14 mb-6">
+      <h3 class="text-2xl font-bold">Your recent scores</h3>
+      <div class="h-[2px] flex-1 bg-surface-container-highest relative"><div class="absolute left-0 top-0 h-full w-24 plasma-gradient"></div></div>
+    </div>
+    <div id="recent-list" class="space-y-3"></div>
+
+    <div class="flex items-center gap-4 mt-14 mb-6">
+      <h3 class="text-2xl font-bold">How practice works</h3>
+      <div class="h-[2px] flex-1 bg-surface-container-highest relative"><div class="absolute left-0 top-0 h-full w-24 plasma-gradient"></div></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-surface-container p-6 rounded-xl border border-outline-variant/10">
+        <span class="material-symbols-outlined text-primary mb-3">edit_note</span>
+        <h4 class="font-bold mb-1">Answer a few questions</h4>
+        <p class="text-sm text-on-surface-variant">Each quiz covers the main ideas from one lesson.</p>
+      </div>
+      <div class="bg-surface-container p-6 rounded-xl border border-outline-variant/10">
+        <span class="material-symbols-outlined text-tertiary-dim mb-3">lightbulb</span>
+        <h4 class="font-bold mb-1">Get instant feedback</h4>
+        <p class="text-sm text-on-surface-variant">See the right answer and a short explanation after every question.</p>
+      </div>
+      <div class="bg-surface-container p-6 rounded-xl border border-outline-variant/10">
+        <span class="material-symbols-outlined text-secondary mb-3">replay</span>
+        <h4 class="font-bold mb-1">See what to review</h4>
+        <p class="text-sm text-on-surface-variant">Ideas you missed are flagged, so you know what to revisit in the Library.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: quiz -->
+  <section id="view-quiz" class="hidden">
+    <div class="flex items-center justify-between mb-6">
+      <button id="quit-btn" class="flex items-center gap-1 text-sm font-bold text-on-surface-variant hover:text-white transition-colors"><span class="material-symbols-outlined text-lg">arrow_back</span>Back to lessons</button>
+      <span id="quiz-course" class="text-xs font-bold text-primary"></span>
+    </div>
+    <div class="flex items-center gap-4 mb-8">
+      <div class="flex-1 h-2 bg-surface-container-highest rounded-full overflow-hidden"><div id="progress-fill" class="h-full kinetic-gradient rounded-full transition-all duration-500" style="width:0%"></div></div>
+      <span id="progress-text" class="text-xs font-bold text-secondary whitespace-nowrap"></span>
+    </div>
+    <div class="relative p-[2px] rounded-xl bg-gradient-to-r from-primary via-secondary to-tertiary">
+      <div class="bg-surface-container rounded-[10px] p-6 md:p-10">
+        <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold mb-5"><span class="material-symbols-outlined text-sm">lightbulb</span><span id="q-concept"></span></div>
+        <h3 id="q-text" class="text-2xl md:text-3xl font-bold leading-snug mb-8"></h3>
+        <div id="q-options" class="space-y-3"></div>
+        <div id="q-feedback" class="hidden mt-6 p-4 rounded-xl border text-sm leading-relaxed"></div>
+        <div class="flex justify-end mt-8">
+          <button id="next-btn" class="hidden plasma-gradient px-8 py-3 rounded-lg font-bold text-on-primary shadow-lg shadow-primary/20 hover:scale-105 transition-transform items-center gap-2"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: results -->
+  <section id="view-results" class="hidden">
+    <div class="bg-surface-container rounded-2xl border border-outline-variant/15 p-8 md:p-10 flex flex-col md:flex-row items-center gap-8 mb-8">
+      <div class="relative w-36 h-36 shrink-0">
+        <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90">
+          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#192540" stroke-width="3"></circle>
+          <circle id="score-ring" cx="18" cy="18" r="15.9" fill="none" stroke="#fd933d" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 100" style="transition:stroke-dasharray 1s ease-out"></circle>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center"><span id="score-big" class="text-4xl font-bold font-headline"></span><span class="text-xs text-on-surface-variant">correct</span></div>
+      </div>
+      <div class="text-center md:text-left">
+        <h2 id="result-title" class="text-4xl font-bold tracking-tight mb-2"></h2>
+        <p id="result-sub" class="text-on-surface-variant mb-5"></p>
+        <div class="flex flex-wrap gap-3 justify-center md:justify-start">
+          <button id="retake-btn" class="plasma-gradient px-6 py-3 rounded-lg font-bold text-on-primary text-sm hover:scale-105 transition-transform flex items-center gap-2"><span class="material-symbols-outlined text-lg">replay</span>Retake quiz</button>
+          <button id="other-btn" class="px-6 py-3 rounded-lg border border-outline-variant/30 text-slate-300 hover:bg-slate-800 transition-colors font-bold text-sm">Choose another lesson</button>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 mb-6">
+      <h3 class="text-2xl font-bold">How you did on each idea</h3>
+      <div class="h-[2px] flex-1 bg-surface-container-highest relative"><div class="absolute left-0 top-0 h-full w-24 plasma-gradient"></div></div>
+    </div>
+    <div id="breakdown" class="space-y-3"></div>
+    <p id="save-status" class="text-xs text-tertiary-dim mt-6 text-center"></p>
+  </section>
+
+</div>
+</main>
+
+<!-- Mobile nav -->
+<nav class="md:hidden fixed bottom-0 w-full bg-slate-950/80 backdrop-blur-xl border-t border-white/5 flex justify-around items-center py-3 z-50">
+  <a class="flex flex-col items-center text-slate-400" href="dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="text-[10px] font-bold mt-1">HOME</span></a>
+  <a class="flex flex-col items-center text-slate-400" href="library.html"><span class="material-symbols-outlined">menu_book</span><span class="text-[10px] font-bold mt-1">LIBRARY</span></a>
+  <a class="flex flex-col items-center text-slate-400" href="history.html"><span class="material-symbols-outlined">history</span><span class="text-[10px] font-bold mt-1">VIDS</span></a>
+  <a class="flex flex-col items-center text-violet-400" href="practice.html"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">quiz</span><span class="text-[10px] font-bold mt-1">PRACTICE</span></a>
+</nav>
+
+<div class="fixed top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 left-0 w-[300px] h-[300px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+</div>
+
+<script src="notifications.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+import { getFirestore, addDoc, getDocs, query, where, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyBL53l6q8iLenPMR1I52GEfLgODOVYXS80",
+  authDomain: "notespark-968cc.firebaseapp.com",
+  projectId: "notespark-968cc",
+  storageBucket: "notespark-968cc.firebasestorage.app",
+  messagingSenderId: "956755787523",
+  appId: "1:956755787523:web:8ca8aee0e6a69630b87336",
+  measurementId: "G-R9TNEXXQ78"
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const profileButton = document.getElementById("profile-button");
+const profileDropdown = document.getElementById("profile-dropdown");
+const signOutItem = document.getElementById("sign-out-item");
+const notificationDropdown = document.getElementById("notification-dropdown");
+
+profileButton.addEventListener("click", (event) => {
+  event.stopPropagation();
+  notificationDropdown.classList.add("hidden");
+  profileDropdown.classList.toggle("hidden");
+});
+
+document.addEventListener("click", () => profileDropdown.classList.add("hidden"));
+
+signOutItem.addEventListener("click", async (event) => {
+  event.preventDefault();
+  try {
+    await signOut(auth);
+    window.location.href = "index-login.html";
+  } catch (error) {
+    console.error("Sign out failed:", error);
+  }
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    document.getElementById("app-content").classList.remove("hidden");
+    window.initNotifications(user.uid);
+    renderRecent();
+  }
+  else window.location.href = "index-login.html";
+});
+
+// ---------- Quiz data ----------
+// Same shape the FastAPI /quiz/{course_id} endpoint should return.
+// Each question belongs to a concept so results can point to the right video.
+const BACKEND_URL = "http://localhost:8000"; // change when FastAPI is running
+const COURSES = [
+  { id:"circuit-theory", title:"Circuit Theory", desc:"Ohm's law, Thevenin and circuit analysis.", icon:"electric_bolt", color:"tertiary-dim" },
+  { id:"physical-electronics", title:"Physical Electronics", desc:"Semiconductors, diodes and how chips work.", icon:"memory", color:"secondary" },
+  { id:"digital-electronics", title:"Digital Electronics", desc:"Logic gates, binary and Boolean algebra.", icon:"developer_board", color:"primary" }
+];
+const SAMPLE = {
+  "circuit-theory": [
+    { concept:"Ohm's Law", q:"A 12 V source drives a 4 Ω resistor. What current flows?", options:["0.33 A","3 A","48 A","8 A"], answer:1, explain:"I = V / R = 12 / 4 = 3 A." },
+    { concept:"Ohm's Law", q:"If voltage stays the same and resistance doubles, the current...", options:["Doubles","Stays the same","Halves","Quadruples"], answer:2, explain:"Current is inversely proportional to resistance, so doubling R halves I." },
+    { concept:"Thevenin's Theorem", q:"A Thevenin equivalent circuit is made of...", options:["A current source and a capacitor","A voltage source in series with a resistor","Two parallel resistors","An inductor and a switch"], answer:1, explain:"Any linear network can be replaced by V_th in series with R_th." },
+    { concept:"Thevenin's Theorem", q:"To find R_th, you normally...", options:["Short the load and add all voltages","Turn off independent sources and find resistance at the terminals","Double the load resistance","Open every resistor"], answer:1, explain:"Independent sources are turned off (voltage sources shorted, current sources opened), then you measure the resistance seen from the terminals." },
+    { concept:"Kirchhoff's Laws", q:"Kirchhoff's Current Law says the currents entering a node...", options:["Always equal 1 A","Sum to zero with the currents leaving","Equal the node voltage","Are always equal in each branch"], answer:1, explain:"Charge cannot pile up at a node, so total current in equals total current out." }
+  ],
+  "physical-electronics": [
+    { concept:"Semiconductors", q:"Which material is most widely used for making chips?", options:["Copper","Silicon","Aluminium","Iron"], answer:1, explain:"Silicon is abundant and its conductivity can be tuned by doping." },
+    { concept:"Semiconductors", q:"Doping silicon with phosphorus creates...", options:["A p-type material","An insulator","An n-type material","A superconductor"], answer:2, explain:"Phosphorus adds extra free electrons, which makes n-type silicon." },
+    { concept:"PN Junction Diode", q:"A diode in forward bias...", options:["Blocks current","Allows current to flow","Stores charge only","Doubles the voltage"], answer:1, explain:"Forward bias lowers the barrier at the junction, so current flows." },
+    { concept:"PN Junction Diode", q:"Roughly what forward voltage does a silicon diode need to conduct?", options:["0.7 V","7 V","0.07 V","70 V"], answer:0, explain:"Silicon diodes start conducting at about 0.7 V." },
+    { concept:"Transistors", q:"A transistor can act as...", options:["Only a resistor","A switch or an amplifier","Only a battery","A wire"], answer:1, explain:"Small input signals control a larger current, which gives switching and amplification." }
+  ],
+  "digital-electronics": [
+    { concept:"Logic Gates", q:"The output of an AND gate is 1 only when...", options:["Any input is 1","All inputs are 1","All inputs are 0","Inputs differ"], answer:1, explain:"AND outputs 1 only if every input is 1." },
+    { concept:"Logic Gates", q:"What does a NOT gate do?", options:["Adds two bits","Inverts its input","Stores a bit","Multiplies bits"], answer:1, explain:"NOT flips 0 to 1 and 1 to 0." },
+    { concept:"Binary Numbers", q:"What is binary 1011 in decimal?", options:["9","10","11","13"], answer:2, explain:"8 + 0 + 2 + 1 = 11." },
+    { concept:"Boolean Algebra", q:"A + A·B simplifies to...", options:["B","A + B","A","A·B"], answer:2, explain:"Absorption law: A + A·B = A(1 + B) = A." },
+    { concept:"Boolean Algebra", q:"De Morgan's law says NOT(A AND B) equals...", options:["NOT A AND NOT B","NOT A OR NOT B","A OR B","A AND B"], answer:1, explain:"The complement of an AND is the OR of the complements." }
+  ]
+};
+
+async function loadQuiz(courseId) {
+  try {
+    const res = await fetch(`${BACKEND_URL}/quiz/${courseId}`);
+    if (!res.ok) throw new Error("no backend");
+    return await res.json();
+  } catch { return SAMPLE[courseId]; }
+}
+
+// ---------- State & helpers ----------
+const $ = (id) => document.getElementById(id);
+const views = ["select","quiz","results"];
+let course, questions, idx, score, answers;
+
+function show(name) {
+  views.forEach(v => $("view-"+v).classList.toggle("hidden", v !== name));
+  $("view-"+name).classList.add("view-in");
+  if (name === "select" && auth.currentUser) renderRecent();
+  window.scrollTo(0,0);
+}
+
+// ---------- Course grid ----------
+$("course-grid").innerHTML = COURSES.map(c => `
+  <button data-id="${c.id}" class="course-card text-left group relative bg-surface-container p-6 rounded-xl overflow-hidden hover:bg-primary/5 transition-colors border border-outline-variant/10">
+    <div class="absolute top-0 right-0 w-32 h-32 bg-${c.color}/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-${c.color}/10 transition-colors"></div>
+    <span class="material-symbols-outlined text-${c.color} mb-4">${c.icon}</span>
+    <h4 class="text-xl font-bold mb-2">${c.title}</h4>
+    <p class="text-on-surface-variant text-sm mb-6">${c.desc}</p>
+    <span class="inline-flex items-center gap-1 text-sm font-bold text-primary group-hover:translate-x-1 transition-transform">Start quiz<span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+  </button>`).join("");
+document.querySelectorAll(".course-card").forEach(b => b.addEventListener("click", () => start(b.dataset.id)));
+
+// ---------- Quiz flow ----------
+async function start(courseId) {
+  course = COURSES.find(c => c.id === courseId);
+  questions = await loadQuiz(courseId);
+  idx = 0; score = 0; answers = [];
+  $("quiz-course").textContent = course.title;
+  show("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[idx];
+  $("progress-text").textContent = `Question ${idx+1} of ${questions.length}`;
+  $("progress-fill").style.width = `${(idx/questions.length)*100}%`;
+  $("q-concept").textContent = q.concept;
+  $("q-text").textContent = q.q;
+  $("q-feedback").classList.add("hidden");
+  $("next-btn").classList.add("hidden");
+  $("next-btn").classList.remove("flex");
+  $("q-options").innerHTML = q.options.map((o,i) => `
+    <button data-i="${i}" class="opt w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container-highest border border-outline-variant/20 hover:border-primary/40 hover:bg-primary/5 text-left">
+      <span class="w-8 h-8 shrink-0 rounded-full bg-surface-container flex items-center justify-center text-xs font-bold text-primary">${"ABCD"[i]}</span>
+      <span class="font-medium">${o}</span>
+    </button>`).join("");
+  document.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => choose(+b.dataset.i)));
+}
+
+function choose(i) {
+  const q = questions[idx];
+  const ok = i === q.answer;
+  if (ok) score++;
+  answers.push({ concept:q.concept, ok });
+  document.querySelectorAll(".opt").forEach((b,n) => {
+    b.disabled = true;
+    b.classList.remove("hover:border-primary/40","hover:bg-primary/5");
+    if (n === q.answer) b.classList.add("correct");
+    else if (n === i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const fb = $("q-feedback");
+  fb.className = `mt-6 p-4 rounded-xl border text-sm leading-relaxed ${ok ? "border-tertiary-dim/40 bg-tertiary-dim/5 text-tertiary" : "border-error/40 bg-error-container/10 text-on-surface"}`;
+  fb.innerHTML = `<strong class="${ok ? "" : "text-error"}">${ok ? "Correct!" : "Not quite."}</strong> ${q.explain}`;
+  const last = idx === questions.length - 1;
+  $("next-btn").innerHTML = last ? `See my results<span class="material-symbols-outlined text-lg">check_circle</span>` : `Next question<span class="material-symbols-outlined text-lg">arrow_forward</span>`;
+  $("next-btn").classList.remove("hidden");
+  $("next-btn").classList.add("flex");
+}
+
+$("next-btn").addEventListener("click", () => {
+  if (idx < questions.length - 1) { idx++; renderQuestion(); }
+  else finish();
+});
+
+// ---------- Results ----------
+function finish() {
+  const total = questions.length, pct = Math.round(score/total*100);
+  if (auth.currentUser) {
+    const courseTitle = COURSES.find(item => item.id === course.id)?.title || course.id;
+    window.addNotification(auth.currentUser.uid, {
+      title: "Quiz complete",
+      message: `${courseTitle} - ${score}/${total}`
+    });
+  }
+  $("score-big").textContent = `${score}/${total}`;
+  $("result-title").textContent = pct >= 80 ? "Great work!" : pct >= 50 ? "Good start" : "Keep going";
+  $("result-sub").textContent = pct >= 80 ? "You've got a solid grasp of this lesson." : "Review the flagged ideas below in the Library, then retake the quiz.";
+  show("results");
+  setTimeout(() => $("score-ring").setAttribute("stroke-dasharray", `${pct} 100`), 100);
+
+  const byConcept = {};
+  answers.forEach(a => { (byConcept[a.concept] ??= {r:0,t:0}); byConcept[a.concept].t++; if (a.ok) byConcept[a.concept].r++; });
+  $("breakdown").innerHTML = Object.entries(byConcept).map(([name,s]) => {
+    const weak = s.r / s.t < 0.7;
+    return `<div class="flex items-center gap-4 p-4 bg-surface-container rounded-xl border border-outline-variant/10">
+      <span class="material-symbols-outlined ${weak ? "text-secondary" : "text-tertiary-dim"}">${weak ? "flag" : "check_circle"}</span>
+      <div class="flex-1 min-w-0">
+        <p class="font-bold truncate">${name}</p>
+        <div class="h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-2"><div class="h-full ${weak ? "kinetic-gradient" : "bg-tertiary-dim"} rounded-full" style="width:${s.r/s.t*100}%"></div></div>
+      </div>
+      <span class="text-sm font-bold ${weak ? "text-secondary" : "text-tertiary-dim"}">${s.r}/${s.t}</span>
+      ${weak ? `<span class="text-xs font-bold text-secondary whitespace-nowrap">Review in Library</span>` : ""}
+    </div>`;
+  }).join("");
+  saveResult(byConcept);
+}
+
+async function saveResult(byConcept) {
+  const status = $("save-status");
+  status.textContent = "";
+  const payload = { courseId:course.id, score, total:questions.length, concepts:byConcept };
+  try {
+    const uid = auth.currentUser.uid;
+    const key = `quizScores_${uid}`;
+    const quizScores = JSON.parse(localStorage.getItem(key) || "{}");
+    const total = questions.length;
+    quizScores[course.id] = { score, total, pct:Math.round(score/total*100), at:Date.now() };
+    localStorage.setItem(key, JSON.stringify(quizScores));
+  } catch (error) {
+    console.error("Unable to save local quiz score:", error);
+  }
+  try {
+    await addDoc(collection(db, "quizResults"), { ...payload, uid:auth.currentUser.uid, createdAt:serverTimestamp() });
+    status.textContent = "Result saved to your progress.";
+  } catch (e) {
+    console.error("Save failed:", e);
+    const local = JSON.parse(localStorage.getItem("quizResults") || "[]");
+    local.push({ ...payload, createdAt:Date.now() });
+    localStorage.setItem("quizResults", JSON.stringify(local));
+    status.textContent = "Saved on this device only. Enable Firestore to sync your progress.";
+  }
+}
+
+// ---------- Recent scores ----------
+function paintRecent(rows) {
+  const box = $("recent-list");
+  rows = rows.slice().sort((a,b) => b.createdAt - a.createdAt).slice(0,5);
+  if (!rows.length) {
+    box.innerHTML = `<div class="flex items-center gap-4 p-6 rounded-xl border border-dashed border-outline-variant/40 bg-surface-container-low">
+      <span class="material-symbols-outlined text-primary text-3xl">quiz</span>
+      <div><p class="font-bold">No scores yet</p><p class="text-sm text-on-surface-variant">Take your first quiz above and your results will show up here.</p></div></div>`;
+    return;
+  }
+  box.innerHTML = rows.map(r => {
+    const pct = Math.round(r.score / r.total * 100);
+    const title = COURSES.find(c => c.id === r.courseId)?.title || r.courseId;
+    const date = new Date(r.createdAt).toLocaleDateString(undefined, { month:"short", day:"numeric" });
+    return `<div class="flex items-center gap-4 p-4 bg-surface-container rounded-xl border border-outline-variant/10">
+      <span class="material-symbols-outlined text-primary">quiz</span>
+      <div class="flex-1 min-w-0">
+        <p class="font-bold truncate">${title}</p>
+        <div class="h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-2"><div class="h-full kinetic-gradient rounded-full" style="width:${pct}%"></div></div>
+      </div>
+      <span class="text-sm font-bold text-secondary">${r.score}/${r.total}</span>
+      <span class="text-xs text-on-surface-variant w-14 text-right">${date}</span>
+    </div>`;
+  }).join("");
+}
+
+function drawRecent(rows) {
+  const box = $("recent-list");
+  rows = rows.slice().sort((a,b) => b.createdAt - a.createdAt).slice(0,5);
+  if (!rows.length) {
+    box.innerHTML = `<div class="flex items-center gap-4 p-6 rounded-xl border border-dashed border-outline-variant/40 bg-surface-container-low">
+      <span class="material-symbols-outlined text-primary text-3xl">quiz</span>
+      <div><p class="font-bold">No scores yet</p><p class="text-sm text-on-surface-variant">Take your first quiz above and your results will show up here.</p></div></div>`;
+    return;
+  }
+  box.innerHTML = rows.map(r => {
+    const pct = Math.round(r.score / r.total * 100);
+    const title = COURSES.find(c => c.id === r.courseId)?.title || r.courseId;
+    const date = new Date(r.createdAt).toLocaleDateString(undefined, { month:"short", day:"numeric" });
+    return `<div class="flex items-center gap-4 p-4 bg-surface-container rounded-xl border border-outline-variant/10">
+      <span class="material-symbols-outlined text-primary">quiz</span>
+      <div class="flex-1 min-w-0">
+        <p class="font-bold truncate">${title}</p>
+        <div class="h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-2"><div class="h-full kinetic-gradient rounded-full" style="width:${pct}%"></div></div>
+      </div>
+      <span class="text-sm font-bold text-secondary">${r.score}/${r.total}</span>
+      <span class="text-xs text-on-surface-variant w-14 text-right">${date}</span>
+    </div>`;
+  }).join("");
+}
+
+async function renderRecent() {
+  let rows = [];
+  try { rows = JSON.parse(localStorage.getItem("quizResults") || "[]"); } catch {}
+  drawRecent(rows); // show local results (or the empty state) straight away
+  try {
+    const snap = await Promise.race([
+      getDocs(query(collection(db, "quizResults"), where("uid", "==", auth.currentUser.uid))),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 4000))
+    ]);
+    if (snap.docs.length) {
+      snap.docs.forEach(d => { const x = d.data(); rows.push({ ...x, createdAt: x.createdAt?.toMillis ? x.createdAt.toMillis() : Date.now() }); });
+      drawRecent(rows);
+    }
+  } catch (e) { /* Firestore not enabled yet: local results only */ }
+}
+
+$("retake-btn").addEventListener("click", () => start(course.id));
+$("other-btn").addEventListener("click", () => show("select"));
+$("quit-btn").addEventListener("click", () => show("select"));
+</script>
+<script src="page-transition.js"></script>
+</body></html>
