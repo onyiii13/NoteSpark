@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<html class="dark overflow-x-hidden" lang="en"><head>
+<meta charset="utf-8"/>
+<link rel="icon" type="image/svg+xml" href="spark-favicon.svg"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>if(localStorage.getItem("notespark-theme")==="light"){document.documentElement.classList.add("light");document.documentElement.classList.remove("dark")}</script>
+<link href="theme.css" rel="stylesheet"/>
+<title>NoteSpark | Your Notes, Coming to Life</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#dee5ff",
+                        "surface-container-highest": "#192540",
+                        "on-tertiary-fixed-variant": "#00695e",
+                        "inverse-primary": "#6e3bd7",
+                        "on-secondary-fixed-variant": "#7f3f00",
+                        "primary-fixed": "#ae8dff",
+                        "inverse-surface": "#faf8ff",
+                        "surface-container": "#0f1930",
+                        "secondary": "#fd933d",
+                        "tertiary-container": "#65fde6",
+                        "on-surface": "#dee5ff",
+                        "secondary-fixed": "#ffc69f",
+                        "on-primary-fixed": "#000000",
+                        "on-error": "#490013",
+                        "outline": "#6d758c",
+                        "background": "#060e20",
+                        "tertiary": "#c6fff3",
+                        "on-tertiary-fixed": "#004a41",
+                        "surface-bright": "#1f2b49",
+                        "on-secondary-container": "#fff6f2",
+                        "error-dim": "#d73357",
+                        "error-container": "#a70138",
+                        "surface-container-high": "#141f38",
+                        "primary": "#ba9eff",
+                        "inverse-on-surface": "#4d556b",
+                        "outline-variant": "#40485d",
+                        "on-secondary": "#4c2300",
+                        "tertiary-fixed": "#65fde6",
+                        "surface-container-lowest": "#000000",
+                        "primary-fixed-dim": "#a27cff",
+                        "primary-dim": "#8455ef",
+                        "on-primary-fixed-variant": "#370086",
+                        "surface": "#060e20",
+                        "surface-dim": "#060e20",
+                        "surface-tint": "#ba9eff",
+                        "secondary-dim": "#ec8731",
+                        "tertiary-dim": "#48e5d0",
+                        "secondary-container": "#944a00",
+                        "surface-container-low": "#091328",
+                        "tertiary-fixed-dim": "#54eed8",
+                        "primary-container": "#ae8dff",
+                        "on-tertiary-container": "#005e54",
+                        "on-tertiary": "#00685c",
+                        "on-primary": "#39008c",
+                        "error": "#ff6e84",
+                        "on-secondary-fixed": "#552800",
+                        "on-primary-container": "#2b006e",
+                        "on-surface-variant": "#a3aac4",
+                        "secondary-fixed-dim": "#ffb37c",
+                        "on-error-container": "#ffb2b9",
+                        "surface-variant": "#192540"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+        }
+        .text-glow-primary {
+            text-shadow: 0 0 15px rgba(186, 158, 255, 0.4)
+        }
+        .bg-plasma-gradient {
+            background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%)
+        }
+        .bg-flare-gradient {
+            background: linear-gradient(135deg, #fd933d 0%, #ff6e84 100%)
+        }
+        .glass-panel {
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(109, 117, 140, 0.15)
+        }
+        .schematic-bg {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAgtxukbvY6Ue7Lc_GIGiIO-y3GDf1PaMUO--8u8XfVFx3G_Zbmjn03kiBbuPmn_wFtoWYXSaag7XxqVZJ61FGeFY5vOjNh-RLsfC4Wn2Yt38yP5BSSsNGJVWsalYLo8F-WbVFURgyJEWvhRXVDwCbXEewf0LY71RpOAHqUEMC2hxhZYY25ZH1JPp-DQAAkJkNVNt1YBcWEvR-CtTo0L7aOW9BhUEErCKWKDiGUqkfoKIMWg_eRgI9CT87OYBCUJBI8gl07FHi9he4K);
+            background-blend-mode: overlay
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-3 sm:px-6 py-4">
+<div class="flex items-center gap-8">
+<a class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent font-headline tracking-tight" href="landing.html">NoteSpark</a>
+<!-- <nav class="hidden md:flex gap-6 items-center">
+<a class="text-violet-400 border-b-2 border-violet-500 font-medium py-1 px-1 transition-colors" href="#">Dashboard</a>
+<a class="text-slate-400 hover:text-violet-300 transition-colors py-1 px-1" href="#">My Files</a>
+<a class="text-slate-400 hover:text-violet-300 transition-colors py-1 px-1" href="#">History</a>
+<a class="text-slate-400 hover:text-violet-300 transition-colors py-1 px-1" href="#">Brainstorm</a>
+</nav> -->
+</div>
+<div class="flex items-center gap-2 sm:gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-low rounded-full px-4 py-1.5 border border-outline-variant/20">
+<span class="material-symbols-outlined text-outline text-sm mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface placeholder:text-outline" placeholder="Search your notes..." type="text"/>
+</div>
+<!-- Header Actions -->
+<div class="flex items-center gap-2 sm:gap-4">
+
+    <!-- Notifications -->
+    <div class="relative">
+
+        <button
+            id="notification-button"
+            aria-label="Notifications"
+            class="text-violet-400 hover:scale-95 duration-200 transition-all relative"
+            type="button"
+        >
+            <span class="material-symbols-outlined">notifications</span>
+            <span id="notification-dot" aria-hidden="true" class="hidden absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+        </button>
+
+        <!-- Notification Dropdown -->
+        <div id="notification-dropdown" class="hidden absolute right-0 mt-3 w-80 max-w-[90vw] bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-50"></div>
+
+    </div>
+
+
+    <!-- Profile -->
+    <div class="relative">
+
+        <button
+            id="profile-button"
+            class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant border border-primary/20 hover:border-primary transition-all"
+            type="button"
+        >
+            <img
+                alt="User profile"
+                class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbTEDjoUKXNFC2Veak9aqmRUhI79lOo3XdJ-WihZ724w0glNcKlXB4qQfC9VBVDafBD4tlKX9bNQzWyjjCDa4KVOOd5CZA-Sb3X9d90YFBm1OVngNEuuT4lNko5ryNeMPaB2o_eGhaKaD_oTreBRsLu2Hr9ZU3D-F6u54Pxl-z_LB2WiuNgIo0lXb2NyN2jayXNGm5KRKxbiucL9P8Hq4RQgpaS96_6wuouakm2skzMMH1qfenerDUS-rgm3NcTsNhimOfZpieLlD3"/>
+            />
+        </button>
+
+        <!-- Profile Dropdown -->
+        <div
+            id="profile-dropdown"
+            class="hidden absolute right-0 mt-3 w-40 bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-50"
+        >
+            <p id="auth-error" class="hidden px-4 pt-3 text-xs text-error"></p>
+            <a
+                id="auth-menu-item"
+                href="index-login.html"
+                class="block px-4 py-3 text-sm text-on-surface hover:bg-surface-container-high transition-colors"
+            >
+                Login
+            </a>
+        </div>
+
+    </div>
+
+</div>
+</div>
+</header>
+<main class="relative">
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col items-center justify-center pt-24 px-6 relative overflow-hidden">
+<!-- Background Elements -->
+<div class="absolute inset-0 z-0 opacity-20 schematic-bg"></div>
+<div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-secondary/10 rounded-full blur-[100px]"></div>
+<div class="container mx-auto text-center relative z-10">
+<h1 class="text-7xl md:text-9xl font-headline font-bold tracking-tighter mb-8 flex flex-col md:flex-row justify-center items-center gap-0 md:gap-4 leading-none">
+<span class="text-outline-variant opacity-90">Note</span>
+<span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(186,158,255,0.3)]">Spark</span>
+</h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                    Turn your static notes into <span class="text-tertiary">living, interactive study guides</span>. We make even the toughest textbooks feel like a conversation.
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+<a href="loading.html?next=dashboard.html&amp;verify=auth" class="bg-plasma-gradient text-on-primary font-bold px-10 py-5 rounded-md text-lg shadow-lg shadow-primary/20 hover:scale-105 transition-transform flex items-center gap-3">
+                        Get Started
+                        <span class="material-symbols-outlined">trending_flat</span>
+</a>
+<button class="group relative px-10 py-5 font-bold text-primary flex items-center gap-2 transition-all">
+<span class="relative z-10">See How It Works</span>
+<div class="absolute inset-0 border border-primary/40 rounded-md group-hover:border-primary transition-colors"></div>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- Visual Teasers -->
+<div class="container mx-auto mt-24 grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+<div class="h-64 rounded-xl glass-panel bg-surface-container-low flex items-center justify-center overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover opacity-30 grayscale group-hover:grayscale-0 group-hover:opacity-60 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwQk7RtKAi_Bs__EoXWNxsktSbYOCt3GfwSq1OUn7GPEdJ3y6rDt7ZrZfwjAiF45bG5ZUDrDsfDxSHds46ij0VckyStlHIzP5hUuKmlI3swq58yatob4LAZHz250eCytvtRNTk3iDcRUH1OxocH7cFeHZxROeYuKh00i19JkxRyOfOupxavW5gEp6mjT3wlS9fXRltYEXpVc8jBYEhpHhzMmrXf9XVD-_uNaY0Ebi7Ftlzq5ou5_sV0_cY9NlVIVLJb8qyvPQ3EOO7"/>
+<div class="relative text-center p-6">
+<span class="material-symbols-outlined text-4xl text-primary mb-2">auto_awesome</span>
+<h3 class="font-headline font-bold text-lg">Smart Reading</h3>
+</div>
+</div>
+<div class="h-64 rounded-xl glass-panel bg-surface-container-low flex items-center justify-center overflow-hidden group border-t-2 border-secondary/50">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK9_XUaGp6Ez2vuGFf0ISoXwdVPWFy_kki-OXml-Zo6DXHMyObWWqltsAnunfOTaC_fBDtyvugxyX2Dnp6ualy-4r9hf2SgM56mFHYwFQDPNgTGYp9caXgP7xxJi-oHBs1Ulr3fTr5kG6fmJzWgZ3FThkm5Hp0BiliFKlqJsbCtUl0AxK5k8eYgIU-T8p26P8wvGQ_1Gt96rnyjab54bipJqWgtOSEsdt1FsyTB6qA172v5g8cHmhlYdfI1Le0fIMzPwLy_GukgLKm"/>
+<div class="relative text-center p-6">
+<span class="material-symbols-outlined text-4xl text-secondary mb-2" style="font-variation-settings: 'FILL' 1;">mood</span>
+<h3 class="font-headline font-bold text-lg">Easy Explanations</h3>
+</div>
+</div>
+<div class="h-64 rounded-xl glass-panel bg-surface-container-low flex items-center justify-center overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover opacity-30 grayscale group-hover:grayscale-0 group-hover:opacity-60 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1ju1hCwtqHfUKECZRBCn3L6DGo34Wz-LKNt5cHO4vl-CNVrMWf44P8JQ5t7DBJVjuykkt5FLohV4CGQVAdZ-7YdGNtBnchLoGLlN-_ku1HOktJ2190v9qTuLgQ11W4POOeikgWgArWbP1xZ2P1-zZXZFT-u0yKuHgrzQTxv-snODKMwX3U-4sBHB_gxG_KZ3-ug3KaBP2T87WgRXxvLqLh3dsPuZcUAV2R1Cck9nKtnbLt6E1Q7PWUQbhjKse_K9puv1GFhcD9LLJ"/>
+<div class="relative text-center p-6">
+<span class="material-symbols-outlined text-4xl text-tertiary mb-2">movie</span>
+<h3 class="font-headline font-bold text-lg">Your Learning Videos</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Upload Section -->
+<section class="py-32 px-6 bg-surface-container-low">
+<div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="order-2 lg:order-1">
+<div class="relative">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl"></div>
+<div class="bg-surface-container-highest rounded-xl p-8 border border-outline-variant/30 shadow-2xl">
+<div class="mb-8 border-2 border-dashed border-outline-variant/50 rounded-lg p-6 sm:p-8 md:p-12 text-center group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl sm:text-6xl text-outline-variant mb-4 group-hover:text-primary transition-colors">upload_file</span>
+<h4 class="text-xl font-bold font-headline mb-2">Drop your notes here!</h4>
+<p class="text-on-surface-variant text-sm">PDFs, snapshots, or sketches work great</p>
+</div>
+<div class="space-y-4">
+<div class="flex min-w-0 items-center justify-between gap-2 p-3 sm:p-4 bg-surface-container rounded-lg">
+<div class="flex min-w-0 items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<span class="min-w-0 truncate text-sm font-medium">Science_Homework.pdf</span>
+</div>
+<span class="shrink-0 text-[10px] sm:text-xs text-secondary font-bold">SPARKING...</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-2/3 shadow-[0_0_10px_#fd933d]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<span class="text-primary font-bold tracking-[0.3em] text-sm mb-4 block uppercase">Step 1: Upload</span>
+<h2 class="text-5xl md:text-6xl font-headline font-bold mb-8 leading-tight">Send us your <span class="text-primary">stuff</span></h2>
+<p class="text-on-surface-variant text-lg mb-8 leading-relaxed">
+                        Just upload whatever you're working on. Our friendly AI reads through it all and turns it into something you can actually play with and learn from.
+                    </p>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-1">
+<span class="material-symbols-outlined text-primary text-sm">check</span>
+</div>
+<div>
+<h5 class="font-bold text-on-surface">Check Your Notes</h5>
+<p class="text-sm text-on-surface-variant">We'll clean up the messy parts and make everything clear.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-1">
+<span class="material-symbols-outlined text-primary text-sm">check</span>
+</div>
+<div>
+<h5 class="font-bold text-on-surface">Interactive Diagrams</h5>
+<p class="text-sm text-on-surface-variant">Click, zoom, and explore every little detail.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Bento Grid -->
+<section class="py-32 px-6">
+<div class="container mx-auto">
+<div class="text-center mb-20">
+<h2 class="text-5xl font-headline font-bold mb-4">Study <span class="text-secondary">Your Way</span></h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">We take the boring parts out of studying so you can focus on the "A".</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[240px]">
+<!-- Large Feature -->
+<div class="md:col-span-8 md:row-span-2 bg-surface-container rounded-xl overflow-hidden relative group">
+<img class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCtFKUE41LN4z0cKMqtlltQOgsHhLjycEVVp-SPf__E13UHKOoPw_dmwwhw0s7bqXavwiGEJ7S-m1yoVFbZJ4WoywOyKzUcgtQ9BPqKrbt4WBe3488AQhc29mzz-LbhRzUeCfATgfHj-ugD0DWzUkkFybzLz2mGhnjDLYNL8IjTy2boUwJOTs-i--LwiUKFan6QNn-F1wiXWOf0CBIDRZAdTpEVkZSc85iSTnC7hQC2PlZvgBBM_2Q7ZBqIOd04SPYNMJDW-74SNNW"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="relative h-full flex flex-col justify-end p-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="text-primary font-bold tracking-widest text-xs uppercase">Fun Learning</span>
+</div>
+<h3 class="text-4xl font-headline font-bold mb-4">See Deep Inside</h3>
+<p class="text-on-surface-variant max-w-lg">Click any part of your diagram to see exactly how it works. No more guessing!</p>
+</div>
+</div>
+<!-- Small Feature 1 -->
+<div class="md:col-span-4 md:row-span-1 bg-surface-container rounded-xl p-8 border border-outline-variant/10 flex flex-col justify-between group">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary text-3xl">psychology</span>
+<span class="text-[10px] text-outline px-2 py-1 rounded border border-outline/30 uppercase">Just for you</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-xl mb-2">Quick Explainer</h4>
+<p class="text-sm text-on-surface-variant">Stuck on a concept? We'll break it down in simple words.</p>
+</div>
+</div>
+<!-- Small Feature 2 -->
+<div class="md:col-span-4 md:row-span-1 bg-flare-gradient rounded-xl p-8 flex flex-col justify-between text-on-primary">
+<span class="material-symbols-outlined text-3xl">video_library</span>
+<div>
+<h4 class="font-headline font-bold text-xl mb-2">Create Your Video</h4>
+<p class="text-sm opacity-90">Turn any page into a fun video that explains everything clearly.</p>
+</div>
+</div>
+<!-- Medium Feature -->
+<div class="md:col-span-4 md:row-span-1 bg-surface-container-highest rounded-xl p-8 border-l-4 border-tertiary flex flex-col justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">edit_note</span>
+<span class="text-xs font-bold text-tertiary tracking-widest uppercase">Add more explanation</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-xl mb-2">Digital Sandbox</h4>
+<p class="text-sm text-on-surface-variant">Change things around and see what happens. It's safe to experiment!</p>
+</div>
+</div>
+<!-- Medium Feature 2 -->
+<div class="md:col-span-8 md:row-span-1 bg-surface-container flex items-center gap-10 p-8 rounded-xl relative overflow-hidden">
+<div class="relative z-10 w-2/3">
+<h4 class="font-headline font-bold text-2xl mb-4">Connect All Your Notes</h4>
+<p class="text-sm text-on-surface-variant">Everything you've learned, all in one happy place. Easily find what you need.</p>
+</div>
+<div class="relative z-10 w-1/3 flex justify-end">
+<div class="grid grid-cols-2 gap-2">
+<div class="w-12 h-12 bg-primary/20 rounded flex items-center justify-center"><span class="material-symbols-outlined text-primary">favorite</span></div>
+<div class="w-12 h-12 bg-secondary/20 rounded flex items-center justify-center"><span class="material-symbols-outlined text-secondary">groups</span></div>
+<div class="w-12 h-12 bg-tertiary/20 rounded flex items-center justify-center"><span class="material-symbols-outlined text-tertiary">rocket_launch</span></div>
+<div class="w-12 h-12 bg-outline-variant/20 rounded flex items-center justify-center"><span class="material-symbols-outlined text-on-surface">auto_stories</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32 px-6">
+<div class="container mx-auto bg-surface-container-highest rounded-3xl p-16 text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/20 blur-[120px] -mr-48 -mt-48"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/10 blur-[100px] -ml-32 -mb-32"></div>
+<h2 class="text-5xl md:text-6xl font-headline font-bold mb-8 relative z-10">Ready to <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Spark</span> Your Studying?</h2>
+<p class="text-xl text-on-surface-variant max-w-2xl mx-auto mb-12 relative z-10">Join thousands of students who are making learning feel easy and fun.</p>
+<div class="flex flex-col sm:flex-row justify-center items-center gap-6 relative z-10">
+<button class="bg-flare-gradient text-white px-12 py-5 rounded-md font-bold text-lg hover:shadow-[0_0_30px_rgba(253,147,61,0.4)] transition-all">Go</button>
+<button class="text-on-surface-variant hover:text-white font-bold transition-colors">Ask us anything</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface py-20 px-6 border-t border-outline-variant/10">
+<div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="md:col-span-1">
+<span class="font-headline font-bold text-2xl text-orange-400 block mb-4 uppercase">NoteSpark</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">Making school a little easier and a lot more fun with some AI magic. You've got this!</p>
+</div>
+<div>
+<h6 class="font-bold mb-6 text-sm tracking-widest uppercase">Explore</h6>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Brainstorm Lab</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">My Notebook</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Video Creator</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Get Help</a></li>
+</ul>
+</div>
+<div>
+<h6 class="font-bold mb-6 text-sm tracking-widest uppercase">Friends</h6>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Get Help</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Safety First</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Community</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">What's New?</a></li>
+</ul>
+</div>
+<div>
+<h6 class="font-bold mb-6 text-sm tracking-widest uppercase">Spark it up</h6>
+<button class="w-full bg-surface-container-high text-primary border border-primary/30 py-3 rounded-md font-bold text-sm hover:bg-primary/10 transition-colors uppercase">
+                    Add more explanation
+                </button>
+<div class="mt-8 flex gap-4">
+<a class="text-outline hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">settings</span></a>
+<a class="text-outline hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">help</span></a>
+</div>
+</div>
+</div>
+<div class="container mx-auto mt-20 pt-8 border-t border-outline-variant/5 text-center text-[10px] text-outline tracking-[0.4em] uppercase">
+            © 2024 NOTESPARK // YOUR NOTES, COMING TO LIFE
+        </div>
+</footer>
+<script src="notifications.js"></script>
+<script>
+    const profileButton = document.getElementById("profile-button");
+    const profileDropdown = document.getElementById("profile-dropdown");
+    const notificationDropdown = document.getElementById("notification-dropdown");
+    profileButton.addEventListener("click", function (event) {
+        event.stopPropagation();
+        notificationDropdown.classList.add("hidden");
+        profileDropdown.classList.toggle("hidden");
+    });
+
+    profileDropdown.addEventListener("click", function (event) {
+        event.stopPropagation();
+    });
+    document.addEventListener("click", function () {
+        profileDropdown.classList.add("hidden");
+    });
+</script>
+
+<!-- Firebase Authentication state -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBL53l6q8iLenPMR1I52GEfLgODOVYXS80",
+        authDomain: "notespark-968cc.firebaseapp.com",
+        projectId: "notespark-968cc",
+        storageBucket: "notespark-968cc.firebasestorage.app",
+        messagingSenderId: "956755787523",
+        appId: "1:956755787523:web:8ca8aee0e6a69630b87336",
+        measurementId: "G-R9TNEXXQ78"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const authMenuItem = document.getElementById("auth-menu-item");
+
+    // Reflect the current sign-in state in the dropdown item
+    onAuthStateChanged(auth, (user) => {
+        window.initNotifications(user?.uid ?? null);
+        if (user) {
+            authMenuItem.textContent = "Sign Out";
+            authMenuItem.setAttribute("href", "#");
+        } else {
+            authMenuItem.textContent = "Login";
+            authMenuItem.setAttribute("href", "index-login.html");
+        }
+    });
+
+    // Handle clicks on the menu item: sign out if logged in, otherwise let the link navigate normally
+    authMenuItem.addEventListener("click", async (event) => {
+        if (auth.currentUser) {
+            event.preventDefault();
+            const authError = document.getElementById("auth-error");
+            authError.classList.add("hidden");
+            try {
+                await signOut(auth);
+                window.navigateWithLoading("index-login.html");
+            } catch (error) {
+                authError.textContent = "Could not sign out. Please try again.";
+                authError.classList.remove("hidden");
+                console.error("Sign out failed:", error);
+            }
+        }
+        // If not logged in, this is a normal link to index-login.html — no need to intercept
+    });
+</script>
+
+<script src="page-transition.js"></script>
+<script src="theme.js"></script>
+</body></html>

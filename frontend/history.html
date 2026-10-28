@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html class="dark overflow-x-hidden" lang="en"><head>
+<meta charset="utf-8"/>
+<link rel="icon" type="image/svg+xml" href="spark-favicon.svg"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>if(localStorage.getItem("notespark-theme")==="light"){document.documentElement.classList.add("light");document.documentElement.classList.remove("dark")}</script>
+<link href="theme.css" rel="stylesheet"/>
+<title>Your Past Videos | NoteSpark</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#dee5ff",
+                        "surface-container-highest": "#192540",
+                        "on-tertiary-fixed-variant": "#00695e",
+                        "inverse-primary": "#6e3bd7",
+                        "on-secondary-fixed-variant": "#7f3f00",
+                        "primary-fixed": "#ae8dff",
+                        "inverse-surface": "#faf8ff",
+                        "surface-container": "#0f1930",
+                        "secondary": "#fd933d",
+                        "tertiary-container": "#65fde6",
+                        "on-surface": "#dee5ff",
+                        "secondary-fixed": "#ffc69f",
+                        "on-primary-fixed": "#000000",
+                        "on-error": "#490013",
+                        "outline": "#6d758c",
+                        "background": "#060e20",
+                        "tertiary": "#c6fff3",
+                        "on-tertiary-fixed": "#004a41",
+                        "surface-bright": "#1f2b49",
+                        "on-secondary-container": "#fff6f2",
+                        "error-dim": "#d73357",
+                        "error-container": "#a70138",
+                        "surface-container-high": "#141f38",
+                        "primary": "#ba9eff",
+                        "inverse-on-surface": "#4d556b",
+                        "outline-variant": "#40485d",
+                        "on-secondary": "#4c2300",
+                        "tertiary-fixed": "#65fde6",
+                        "surface-container-lowest": "#000000",
+                        "primary-fixed-dim": "#a27cff",
+                        "primary-dim": "#8455ef",
+                        "on-primary-fixed-variant": "#370086",
+                        "surface": "#060e20",
+                        "surface-dim": "#060e20",
+                        "surface-tint": "#ba9eff",
+                        "secondary-dim": "#ec8731",
+                        "tertiary-dim": "#48e5d0",
+                        "secondary-container": "#944a00",
+                        "surface-container-low": "#091328",
+                        "tertiary-fixed-dim": "#54eed8",
+                        "primary-container": "#ae8dff",
+                        "on-tertiary-container": "#005e54",
+                        "on-tertiary": "#00685c",
+                        "on-primary": "#39008c",
+                        "error": "#ff6e84",
+                        "on-secondary-fixed": "#552800",
+                        "on-primary-container": "#2b006e",
+                        "on-surface-variant": "#a3aac4",
+                        "secondary-fixed-dim": "#ffb37c",
+                        "on-error-container": "#ffb2b9",
+                        "surface-variant": "#192540"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #060e20; color: #dee5ff; }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .plasma-gradient { background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%); }
+        .secondary-flare { background: linear-gradient(135deg, #fd933d 0%, #ff6e84 100%); }
+        .glass-panel { backdrop-filter: blur(24px); background-color: rgba(25, 37, 64, 0.6); }
+        .history-row:nth-child(even) { background-color: rgba(15, 25, 48, 0.4); }
+        .history-row:nth-child(odd) { background-color: rgba(9, 19, 40, 0.4); }
+        html.light #history-card {
+            background: transparent;
+            box-shadow: none;
+        }
+        html.light #history-header > div {
+            background-color: rgb(255 255 255 / 45%);
+        }
+        html.light .history-row:nth-child(even),
+        html.light .history-row:nth-child(odd) {
+            background-color: transparent;
+        }
+        html.light .history-row:hover {
+            background-color: rgb(203 213 225 / 25%);
+        }
+        @media (max-width: 1023px) {
+            #history-header { display: none; }
+            .history-row {
+                grid-template-columns: 36px 76px minmax(0, 1fr) !important;
+                gap: 0.75rem !important;
+                padding: 1rem !important;
+            }
+            .history-row > :nth-child(1) { grid-column: 1; grid-row: 1 / span 3; }
+            .history-row > :nth-child(2) { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+            .history-row > :nth-child(3) { grid-column: 3; grid-row: 1; min-width: 0; }
+            .history-row > :nth-child(4) { grid-column: 3; grid-row: 2; }
+            .history-row > :nth-child(5) { grid-column: 3; grid-row: 3; }
+            #history-footer { flex-wrap: wrap; gap: 0.75rem; }
+            #history-pagination { max-width: 100%; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900/80 backdrop-blur-lg flex flex-col h-full p-4 space-y-6 z-40 hidden md:flex border-r border-outline-variant/15">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg plasma-gradient flex items-center justify-center shadow-[0_0_20px_rgba(186,158,255,0.3)]">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h2 class="font-space-grotesk font-bold text-orange-400 leading-none">SPARK</h2>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="library.html">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Library</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-violet-300 bg-violet-500/10 rounded-lg font-bold transition-all duration-300 translate-x-1 font-manrope medium text-sm" href="history.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="practice.html">
+<span class="material-symbols-outlined">quiz</span>
+<span>Practice</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-outline-variant/10 space-y-2">
+<a data-theme-settings-trigger class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-sm font-medium">Get Help</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-4 sm:px-6 py-4 md:left-64">
+<div class="flex items-center gap-8">
+<a href="landing.html"><h1 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent font-space-grotesk tracking-tight">NoteSpark</h1></a>
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/10">
+<span class="material-symbols-outlined text-slate-400 text-sm mr-2">search</span>
+<input class="bg-transparent border-none text-sm focus:ring-0 text-on-surface placeholder:text-slate-500 w-64" placeholder="Find my notes..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+ <button id="notification-button" type="button" class="text-slate-400 hover:text-violet-300 transition-colors relative"><span class="material-symbols-outlined">notifications</span><span id="notification-dot" class="hidden absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span></button>
+ <div id="notification-dropdown" class="hidden absolute right-0 mt-3 w-80 max-w-[90vw] bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-50"></div>
+</div>
+<div class="relative">
+<button id="profile-button" type="button" class="w-8 h-8 rounded-full overflow-hidden border border-primary/20 hover:border-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a tech-savvy user in cool blue studio lighting, wearing modern glasses reflecting digital code" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBq13xy3fuSs79BkKCmg2BhmU_KcsdP3xp1lUwojDxHwYKFgtG_OIjBn8L71g9KsWDfCkEp9nVYptSuWgCgBHEN1d-1VXpe1mGFsfH-BYO_7remDBhF0dYLMbkW-Dw9uAWOnI2gleIRd_q1jzxhKOkYEwCZfILBL7F4dfLPXs4_4_XRcVcSZEX3XhzFWe914ea09EKUDle8vA1FIp8CsCnoORrlc_04TN5LC5Nhjl-AyJ3SnYAJ0pDdtafudDO16Z3N8bAHQ-LFzo-"/>
+</button>
+<div id="profile-dropdown" class="hidden absolute right-0 mt-3 w-40 bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-50">
+<a id="sign-out-item" href="#" class="block px-4 py-3 text-sm text-on-surface hover:bg-surface-container-high transition-colors">Sign Out</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="md:pl-64 pt-24 min-h-screen pb-20">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+<!-- Page Header & Bulk Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h2 class="text-4xl sm:text-5xl font-bold font-headline tracking-tighter text-on-surface mb-2">Your Past <span class="text-secondary">Videos</span></h2>
+<p class="text-on-surface-variant max-w-md font-body">Check out all the cool animated notes you've made and watch them again anytime!</p>
+</div>
+<div class="flex flex-wrap items-center gap-2 sm:gap-3 p-1.5 bg-surface-container-low rounded-xl border border-outline-variant/15">
+<button id="pick-all-button" class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">check_box_outline_blank</span>
+                    Pick All
+                </button>
+<div class="w-px h-6 bg-outline-variant/30"></div>
+<button id="remove-button" class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold text-error-dim hover:bg-error-container/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+                    Remove
+                </button>
+<button id="watch-again-button" class="flex items-center gap-2 px-4 py-2 secondary-flare rounded-lg text-sm font-bold text-on-primary-fixed shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+                    Watch Again
+                </button>
+</div>
+<p id="history-message" class="text-xs text-secondary" aria-live="polite"></p>
+</div>
+<!-- History List Table -->
+<div id="history-card" class="rounded-2xl border border-outline-variant/15 overflow-hidden shadow-2xl bg-surface-container/30">
+<!-- Table Header -->
+<div id="history-header">
+<div class="hidden lg:grid grid-cols-[48px_140px_1fr_120px_140px] gap-4 px-6 py-4 bg-surface-container-high/80 border-b border-outline-variant/15 items-center">
+<div class="flex justify-center"><input id="select-all-checkbox" class="rounded bg-slate-900 border-outline-variant text-primary focus:ring-primary" type="checkbox"/></div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-outline">Preview</div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-outline">Lesson Name</div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-outline">Progress</div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-outline">Clarity Level</div>
+</div>
+</div>
+<div id="history-list" class="flex flex-col"></div>
+<div id="history-empty"></div>
+</div>
+<!-- Pagination/Footer -->
+<div id="history-footer" class="mt-8 flex items-center justify-between">
+<p id="history-count" class="text-xs text-on-surface-variant font-medium"></p>
+<div id="history-pagination" class="flex items-center gap-2"></div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-slate-950/80 backdrop-blur-xl flex justify-around items-center py-3 md:hidden z-50">
+<button class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] mt-1 font-bold">HOME</span>
+</button>
+<button class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[10px] mt-1 font-bold">PACK</span>
+</button>
+<button class="flex flex-col items-center text-violet-400">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="text-[10px] mt-1 font-bold">VIDS</span>
+</button>
+<a class="flex flex-col items-center text-slate-400" href="practice.html">
+<span class="material-symbols-outlined">quiz</span>
+<span class="text-[10px] mt-1 font-bold">PRACTICE</span>
+</a>
+</nav>
+<!-- Background Decoration -->
+<div class="fixed top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 left-0 w-[300px] h-[300px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<script src="watch-history.js"></script>
+<script src="notifications.js"></script>
+<script src="theme.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBL53l6q8iLenPMR1I52GEfLgODOVYXS80",
+    authDomain: "notespark-968cc.firebaseapp.com",
+    projectId: "notespark-968cc",
+    storageBucket: "notespark-968cc.firebasestorage.app",
+    messagingSenderId: "956755787523",
+    appId: "1:956755787523:web:8ca8aee0e6a69630b87336",
+    measurementId: "G-R9TNEXXQ78"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const PAGE_SIZE = 8;
+let currentUid = null;
+let currentPage = 1;
+const selectedIds = new Set();
+
+const profileButton = document.getElementById("profile-button");
+const profileDropdown = document.getElementById("profile-dropdown");
+const signOutItem = document.getElementById("sign-out-item");
+const notificationDropdown = document.getElementById("notification-dropdown");
+
+profileButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    notificationDropdown.classList.add("hidden");
+    profileDropdown.classList.toggle("hidden");
+});
+
+document.addEventListener("click", () => {
+    profileDropdown.classList.add("hidden");
+    notificationDropdown.classList.add("hidden");
+});
+
+signOutItem.addEventListener("click", async (event) => {
+    event.preventDefault();
+    try {
+        await signOut(auth);
+        window.location.href = "index-login.html";
+    } catch (error) {
+        console.error("Sign out failed:", error);
+    }
+});
+
+function getClarityLabel(course, uid) {
+    try {
+        const scores = JSON.parse(localStorage.getItem(`quizScores_${uid}`) || "{}");
+        const result = scores[course];
+        if (!result) return "Not tested yet";
+        const pct = Number(result.pct);
+        if (pct >= 90) return "Mastered";
+        if (pct >= 70) return "Strong";
+        if (pct >= 50) return "Getting there";
+        return "Needs review";
+    } catch (error) {
+        console.error("Unable to read quiz scores:", error);
+        return "Not tested yet";
+    }
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    })[character]);
+}
+
+function renderHistory() {
+    const history = window.getHistory(currentUid);
+    const total = history.length;
+    const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    currentPage = Math.min(currentPage, pageCount);
+    const empty = total === 0;
+    const header = document.getElementById("history-header");
+    const footer = document.getElementById("history-footer");
+    const list = document.getElementById("history-list");
+    const emptyState = document.getElementById("history-empty");
+    const pageItems = history.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+    const pageIds = pageItems.map(item => String(item.id));
+    const allPageSelected = pageIds.length > 0 && pageIds.every(id => selectedIds.has(id));
+
+    header.classList.toggle("hidden", empty);
+    footer.classList.toggle("hidden", empty);
+    ["pick-all-button", "remove-button", "watch-again-button"].forEach((id) => {
+        const button = document.getElementById(id);
+        button.disabled = empty;
+        button.classList.toggle("opacity-40", empty);
+        button.classList.toggle("pointer-events-none", empty);
+    });
+    document.getElementById("pick-all-button").innerHTML = `<span class="material-symbols-outlined text-[20px]">${allPageSelected ? "check_box" : "check_box_outline_blank"}</span>${allPageSelected ? "Unpick All" : "Pick All"}`;
+    const selectAllCheckbox = document.getElementById("select-all-checkbox");
+    selectAllCheckbox.checked = allPageSelected;
+    selectAllCheckbox.indeterminate = !allPageSelected && pageIds.some(id => selectedIds.has(id));
+
+    if (empty) {
+        list.innerHTML = "";
+        selectedIds.clear();
+        emptyState.innerHTML = `<div class="flex flex-col items-center justify-center text-center py-20 px-6">
+  <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4"><span class="material-symbols-outlined text-primary text-3xl">history</span></div>
+  <h3 class="text-xl font-bold mb-1">Nothing watched yet</h3>
+  <p class="text-sm text-on-surface-variant max-w-sm mb-6">Videos you watch will show up here so you can find them again.</p>
+  <a href="library.html" class="plasma-gradient px-6 py-3 rounded-lg font-bold text-on-primary text-sm">Browse the Library</a>
+</div>`;
+        return;
+    }
+
+    emptyState.innerHTML = "";
+    const rows = pageItems.map((item) => {
+const id = String(item.id);
+const title = escapeHtml(item?.title ?? "");
+const thumbnail = escapeHtml(item?.thumbnail ?? "");
+const watchedAtDate = new Date(Number(item?.watchedAt));
+const watchedAt = Number.isNaN(watchedAtDate.getTime())
+    ? ""
+    : escapeHtml(watchedAtDate.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }));
+const progress = Math.max(0, Math.min(100, Number(item?.progress) || 0));
+const finished = progress >= 90;
+const status = finished ? "Finished" : "In progress";
+        const badgeClass = finished
+            ? "bg-tertiary/10 text-tertiary-dim border-tertiary/20"
+            : "bg-primary/10 text-primary-fixed border-primary/20";
+        const dotClass = finished ? "bg-tertiary-dim" : "bg-primary-fixed";
+const preview = thumbnail
+    ? `<img class="w-full h-full object-cover" alt="${title}" src="${thumbnail}"/>`
+    : `<div class="w-full h-full plasma-gradient flex items-center justify-center"><span class="material-symbols-outlined text-white text-3xl">play_circle</span></div>`;
+const clarityLabel = getClarityLabel(item.course, currentUid);
+const clarityDotClass = clarityLabel === "Mastered" || clarityLabel === "Strong"
+    ? "bg-tertiary-dim"
+    : clarityLabel === "Getting there"
+        ? "bg-secondary"
+        : clarityLabel === "Needs review"
+            ? "bg-error"
+            : "bg-outline";
+
+return `<div class="history-row grid grid-cols-[48px_140px_1fr_120px_140px] gap-4 px-6 py-6 items-center transition-colors group hover:bg-surface-container-highest/40">
+<div class="flex justify-center"><input class="history-checkbox rounded bg-slate-900 border-outline-variant text-primary focus:ring-primary" type="checkbox" data-id="${escapeHtml(id)}" ${selectedIds.has(id) ? "checked" : ""}/></div>
+<a class="relative aspect-video rounded-lg overflow-hidden border border-outline-variant/20 group-hover:scale-105 transition-transform duration-300" href="watch.html?id=${encodeURIComponent(id)}">
+${preview}
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</a>
+<div class="flex flex-col">
+<a class="font-bold text-on-surface truncate hover:text-primary transition-colors" href="watch.html?id=${encodeURIComponent(id)}">${title}</a>
+<span class="text-xs text-on-surface-variant font-mono">${watchedAt}</span>
+</div>
+<div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badgeClass}">
+<span class="w-1 h-1 rounded-full ${dotClass} mr-1.5"></span>
+${status}
+</span>
+<span class="block text-xs text-on-surface-variant mt-1">${Math.round(progress)}%</span>
+</div>
+<div class="flex items-center gap-2 text-sm font-bold text-secondary">
+<span class="w-2 h-2 rounded-full ${clarityDotClass}"></span>
+<span>${escapeHtml(clarityLabel)}</span>
+</div>
+</div>`;
+    });
+
+    list.innerHTML = rows.join("");
+    const start = (currentPage - 1) * PAGE_SIZE + 1;
+    const end = Math.min(currentPage * PAGE_SIZE, total);
+    document.getElementById("history-count").textContent = `Showing ${start}-${end} of ${total} videos`;
+
+    const pagination = document.getElementById("history-pagination");
+    pagination.innerHTML = "";
+    if (pageCount > 1) {
+        const previous = document.createElement("button");
+        previous.className = "w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-30";
+        previous.disabled = currentPage === 1;
+        previous.innerHTML = '<span class="material-symbols-outlined">chevron_left</span>';
+        previous.addEventListener("click", () => { currentPage--; renderHistory(); });
+        pagination.append(previous);
+    }
+    for (let page = 1; page <= pageCount; page++) {
+        const button = document.createElement("button");
+        button.className = page === currentPage
+            ? "w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-sm font-bold border border-primary/30"
+            : "w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center text-sm font-bold hover:bg-surface-container transition-colors";
+        button.textContent = String(page);
+        button.addEventListener("click", () => { currentPage = page; renderHistory(); });
+        pagination.append(button);
+    }
+    if (pageCount > 1) {
+        const next = document.createElement("button");
+        next.className = "w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center hover:bg-surface-container transition-colors disabled:opacity-30";
+        next.disabled = currentPage === pageCount;
+        next.innerHTML = '<span class="material-symbols-outlined">chevron_right</span>';
+        next.addEventListener("click", () => { currentPage++; renderHistory(); });
+        pagination.append(next);
+    }
+
+    list.querySelectorAll(".history-checkbox").forEach((checkbox) => {
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked) selectedIds.add(checkbox.dataset.id);
+            else selectedIds.delete(checkbox.dataset.id);
+            renderHistory();
+        });
+    });
+}
+
+function showHistoryMessage(message) {
+    const element = document.getElementById("history-message");
+    element.textContent = message;
+    window.setTimeout(() => { element.textContent = ""; }, 2500);
+}
+
+function togglePageSelection() {
+    const pageIds = window.getHistory(currentUid)
+        .slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+        .map(item => String(item.id));
+    const shouldSelect = !pageIds.length || !pageIds.every(id => selectedIds.has(id));
+    pageIds.forEach(id => shouldSelect ? selectedIds.add(id) : selectedIds.delete(id));
+    renderHistory();
+}
+
+document.getElementById("pick-all-button").addEventListener("click", togglePageSelection);
+document.getElementById("select-all-checkbox").addEventListener("change", togglePageSelection);
+document.getElementById("remove-button").addEventListener("click", () => {
+    const ids = [...selectedIds];
+    if (!ids.length) { showHistoryMessage("Pick a video first"); return; }
+    if (!window.confirm(`Remove ${ids.length} selected video${ids.length === 1 ? "" : "s"} from your history?`)) return;
+    window.removeFromHistory(currentUid, ids);
+    ids.forEach(id => selectedIds.delete(id));
+    renderHistory();
+});
+document.getElementById("watch-again-button").addEventListener("click", () => {
+    const id = [...selectedIds][0];
+    if (!id) { showHistoryMessage("Pick a video first"); return; }
+    window.location.href = `watch.html?id=${encodeURIComponent(id)}`;
+});
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.href = "index-login.html";
+        return;
+    }
+    currentUid = user.uid;
+    window.initNotifications(currentUid);
+    renderHistory();
+});
+</script>
+<script src="page-transition.js"></script>
+</body></html>

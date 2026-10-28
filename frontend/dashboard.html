@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+
+<html class="dark overflow-x-hidden" lang="en"><head>
+<meta charset="utf-8"/>
+<link rel="icon" type="image/svg+xml" href="spark-favicon.svg"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>if(localStorage.getItem("notespark-theme")==="light"){document.documentElement.classList.add("light");document.documentElement.classList.remove("dark")}</script>
+<link href="theme.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#dee5ff",
+                        "surface-container-highest": "#192540",
+                        "on-tertiary-fixed-variant": "#00695e",
+                        "inverse-primary": "#6e3bd7",
+                        "on-secondary-fixed-variant": "#7f3f00",
+                        "primary-fixed": "#ae8dff",
+                        "inverse-surface": "#faf8ff",
+                        "surface-container": "#0f1930",
+                        "secondary": "#fd933d",
+                        "tertiary-container": "#65fde6",
+                        "on-surface": "#dee5ff",
+                        "secondary-fixed": "#ffc69f",
+                        "on-primary-fixed": "#000000",
+                        "on-error": "#490013",
+                        "outline": "#6d758c",
+                        "background": "#060e20",
+                        "tertiary": "#c6fff3",
+                        "on-tertiary-fixed": "#004a41",
+                        "surface-bright": "#1f2b49",
+                        "on-secondary-container": "#fff6f2",
+                        "error-dim": "#d73357",
+                        "error-container": "#a70138",
+                        "surface-container-high": "#141f38",
+                        "primary": "#ba9eff",
+                        "inverse-on-surface": "#4d556b",
+                        "outline-variant": "#40485d",
+                        "on-secondary": "#4c2300",
+                        "tertiary-fixed": "#65fde6",
+                        "surface-container-lowest": "#000000",
+                        "primary-fixed-dim": "#a27cff",
+                        "primary-dim": "#8455ef",
+                        "on-primary-fixed-variant": "#370086",
+                        "surface": "#060e20",
+                        "surface-dim": "#060e20",
+                        "surface-tint": "#ba9eff",
+                        "secondary-dim": "#ec8731",
+                        "tertiary-dim": "#48e5d0",
+                        "secondary-container": "#944a00",
+                        "surface-container-low": "#091328",
+                        "tertiary-fixed-dim": "#54eed8",
+                        "primary-container": "#ae8dff",
+                        "on-tertiary-container": "#005e54",
+                        "on-tertiary": "#00685c",
+                        "on-primary": "#39008c",
+                        "error": "#ff6e84",
+                        "on-secondary-fixed": "#552800",
+                        "on-primary-container": "#2b006e",
+                        "on-surface-variant": "#a3aac4",
+                        "secondary-fixed-dim": "#ffb37c",
+                        "on-error-container": "#ffb2b9",
+                        "surface-variant": "#192540"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #060e20; color: #dee5ff; }
+        .font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { backdrop-filter: blur(24px); }
+        .plasma-gradient { background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%); }
+        .kinetic-gradient { background: linear-gradient(135deg, #fd933d 0%, #ff6e84 100%); }
+        .shader-background {
+            background:
+                radial-gradient(ellipse at 18% 12%, rgba(132, 85, 239, 0.18), transparent 42%),
+                radial-gradient(ellipse at 82% 34%, rgba(132, 85, 239, 0.10), transparent 38%),
+                radial-gradient(ellipse at 68% 90%, rgba(59, 92, 170, 0.07), transparent 42%),
+                #060e20;
+        }
+
+        .upload-drop-active {
+            border-color: #ba9eff !important;
+            box-shadow: 0 0 35px rgba(186,158,255,0.18);
+            background: rgba(186,158,255,0.05);
+        }
+        .modal-backdrop {
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary/30 overflow-x-hidden">
+<!-- App content: hidden until loading.html confirms a signed-in user -->
+<div id="app-content" class="hidden">
+<div aria-hidden="true" class="shader-background fixed inset-0 z-0 pointer-events-none">
+<canvas class="block h-full w-full" data-webgl-background></canvas>
+</div>
+<div aria-hidden="true" class="fixed inset-0 z-0 bg-[#060e20]/60 backdrop-blur-[2px] pointer-events-none"></div>
+<!-- SideNavBar Integration -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900/80 backdrop-blur-xl hidden md:flex flex-col h-full p-4 space-y-6 z-40 border-r border-outline-variant/15">
+<a class="flex items-center gap-3 mb-6" href="landing.html">
+<div class="w-10 h-10 rounded-lg plasma-gradient flex items-center justify-center shadow-[0_0_20px_rgba(186,158,255,0.3)]">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h2 class="font-space-grotesk font-bold text-orange-400 leading-none">SPARK</h2>
+</div>
+</a>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-violet-300 bg-violet-500/10 rounded-lg font-bold transition-all" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-manrope medium">My Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="library.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-sm font-manrope medium"> Library</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="history.html">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-sm font-manrope medium">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="practice.html">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-sm font-manrope medium">Practice</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-outline-variant/10 space-y-2">
+<a data-theme-settings-trigger class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm font-manrope medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-sm font-manrope medium">Get Help</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 min-h-screen relative pb-28 md:pb-0">
+<!-- TopNavBar Integration -->
+<header class="fixed top-0 right-0 left-0 md:left-64 z-40 bg-slate-950/70 backdrop-blur-xl flex justify-between items-center px-3 sm:px-6 md:px-8 py-4 border-b border-outline-variant/10">
+<div class="flex items-center gap-6">
+<a class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent font-space-grotesk tracking-tight" href="landing.html">
+                    NOTESPARK
+                </a>
+<div class="relative group hidden lg:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-surface-container-high border-none rounded-full py-2 pl-10 pr-4 text-sm w-64 focus:ring-2 focus:ring-primary/50 transition-all" placeholder="Find a lesson..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-4">
+<div class="relative">
+<button id="notification-button" aria-label="Notifications" type="button" class="p-2 text-slate-400 hover:text-violet-300 transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span id="notification-dot" aria-hidden="true" class="hidden absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<div id="notification-dropdown" class="hidden absolute right-0 mt-3 w-80 max-w-[90vw] bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-[60]"></div>
+</div>
+<div class="relative" data-account-menu>
+<button aria-expanded="false" aria-label="Profile menu" class="h-8 w-8 rounded-full overflow-hidden border border-primary/20" data-account-menu-button type="button">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional engineer in soft studio lighting with a focused expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNnSk-ASpgfW0vATQ5u7ssoZK2JUEEAK7s4lREcr8-wDOVtE3cJN4ng8sXu_iP9p0bL4jEGDlTkohVsCrloIMmMFom36S88A0LFI8ByJYJ-swlH-wFJEF0lGg0ApVdjgHx8DUmscd_aI5_TRA_6FPFQ4npr6wYSgxNVOHX7KWNGnW-Ia84mGYQrV4h1LxsUzxTEDils2JUx3AAjkwcsVi3tr7UWX54H3xCF13kq4La6nHKOENUI00X2z3XxwFoYN6Xj3EvPYUka6TZ"/>
+</button>
+<div class="hidden absolute right-0 mt-3 w-48 bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-[60]" data-account-menu-panel>
+<p class="hidden px-4 pt-3 text-xs text-error" data-auth-error></p>
+<a class="block px-4 py-3 text-sm text-on-surface hover:bg-surface-container-high transition-colors" data-auth-action href="index-login.html">Login</a>
+</div>
+</div>
+</div>
+</header>
+<div class="relative z-10 pt-24 px-4 sm:px-6 md:px-10 pb-12 space-y-8">
+<!-- Large Upload Panel -->
+<section class="relative max-w-5xl mx-auto w-full">
+<div class="absolute -top-20 -left-20 w-64 h-64 bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="absolute -bottom-20 -right-20 w-64 h-64 bg-secondary/10 rounded-full blur-[100px]"></div>
+<div class="relative p-[2px] rounded-xl bg-gradient-to-r from-primary via-secondary to-tertiary">
+<div id="upload-drop-zone" class="bg-[#070d1b]/95 backdrop-blur-xl rounded-[10px] p-6 md:p-8 flex flex-col items-center justify-center text-center border border-white/5 transition-all duration-200">
+<div class="w-14 h-14 rounded-full bg-surface-container-highest flex items-center justify-center mb-3 shadow-[0_0_40px_rgba(186,158,255,0.15)]">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h2 class="text-2xl md:text-3xl font-space-grotesk font-bold mb-2 tracking-tight">Turn Your Notes into Videos</h2>
+<p class="text-on-surface-variant max-w-lg mb-2 font-manrope">Drag &amp; Drop your PDFs, school documents, or photos of your handwritten notes. We'll turn them into fun interactive videos to help you study!</p>
+<div class="text-xs text-slate-500 mb-4 font-manrope">PDF, DOC, DOCX, JPG or PNG • Maximum 20 MB</div>
+<div class="flex items-center gap-6">
+<button id="upload-notes-btn" type="button" class="plasma-gradient px-8 py-3 rounded-lg font-bold text-on-primary shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+                                Upload Notes
+                            </button>
+                            <input id="document-file-input" type="file" class="hidden" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,image/png,image/jpeg,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+<!-- <div class="flex items-center gap-3 bg-surface-container-highest px-4 py-3 rounded-lg border border-outline-variant/20">
+<span class="text-xs font-bold text-tertiary">ADD MORE EXPLANATION</span> 
+<div class="w-12 h-6 bg-tertiary/20 rounded-full relative p-1 cursor-pointer">
+<div class="w-4 h-4 bg-tertiary rounded-full absolute right-1"></div>
+</div>
+</div> -->
+</div>
+</div>
+</div>
+</section>
+<!-- Recommended Bento Grid -->
+<section>
+<div class="flex justify-between items-end mb-8">
+<div>
+<span class="text-tertiary text-xs font-bold tracking-[0.2em] uppercase">Your Learning Journey</span>
+<h3 class="text-3xl md:text-4xl font-space-grotesk font-bold -mt-1">Ready to Learn?</h3>
+</div>
+<a href="library.html" class="text-primary text-sm font-bold flex items-center gap-2 hover:translate-x-1 transition-transform">
+                        See All Lessons <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Circuit Theory Card -->
+<div class="group relative bg-surface-container/85 backdrop-blur-md p-6 rounded-xl overflow-hidden hover:bg-surface-container border border-outline-variant/10 transition-colors">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-tertiary/10 transition-colors"></div>
+<span class="material-symbols-outlined text-tertiary mb-4" data-icon="electric_bolt">electric_bolt</span>
+<h4 class="text-xl font-bold mb-2">Electric Circuits</h4>
+<p class="text-on-surface-variant text-sm mb-6">Learn how electricity flows through circuits with simple interactive diagrams.</p>
+<div class="flex items-center gap-4">
+<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full kinetic-gradient w-[75%] rounded-full shadow-[0_0_10px_rgba(253,147,61,0.5)]"></div>
+</div>
+<span class="text-xs font-bold text-secondary">75% Done</span>
+</div>
+</div>
+<!-- Control Systems Card -->
+<div class="group relative bg-surface-container/85 backdrop-blur-md p-6 rounded-xl overflow-hidden hover:bg-surface-container border border-outline-variant/10 transition-colors">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+<span class="material-symbols-outlined text-primary mb-4" data-icon="settings_input_component">settings_input_component</span>
+<h4 class="text-xl font-bold mb-2">How Things Move</h4>
+<p class="text-on-surface-variant text-sm mb-6">Explore how robots and machines are controlled using easy math tools.</p>
+<div class="flex items-center gap-4">
+<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full kinetic-gradient w-[32%] rounded-full shadow-[0_0_10px_rgba(253,147,61,0.5)]"></div>
+</div>
+<span class="text-xs font-bold text-secondary">32% Done</span>
+</div>
+</div>
+<!-- Microelectronics Card -->
+<div class="group relative bg-surface-container/85 backdrop-blur-md p-6 rounded-xl overflow-hidden hover:bg-surface-container border border-outline-variant/10 transition-colors">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-secondary/10 transition-colors"></div>
+<span class="material-symbols-outlined text-secondary mb-4" data-icon="memory">memory</span>
+<h4 class="text-xl font-bold mb-2">Computer Chips</h4>
+<p class="text-on-surface-variant text-sm mb-6">Take a look inside your phone and see how tiny computer chips actually work.</p>
+<div class="flex items-center gap-4">
+<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full kinetic-gradient w-[12%] rounded-full shadow-[0_0_10px_rgba(253,147,61,0.5)]"></div>
+</div>
+<span class="text-xs font-bold text-secondary">12% Done</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Videos Section -->
+<section>
+<div class="flex items-center gap-4 mb-8">
+<h3 class="text-2xl font-space-grotesk font-bold">Your Recent Videos</h3>
+<div class="h-[2px] flex-1 bg-surface-container-highest relative">
+<div class="absolute left-0 top-0 h-full w-24 plasma-gradient"></div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Video Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-video rounded-xl overflow-hidden mb-3 border border-outline-variant/10 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="macro close-up of a high-tech circuit board with glowing cyan and orange trace lines in a futuristic style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDehyBZv1GZBWVFBuXlLLcnpcAtRHZmSJf9InFqtz6xFf6bUkAX-P9uXdOyPpqPeNyNoEMb8pqzOQQxCIrp6XM7aNyUEMEmvDBJ8QhjUap3HbUkuqrVWIn7CbPDMDgCDMtqg6yCpG1LKWGtlMzBAMIBkkk8O2NIQjU6kII0QFV8oVSTIWjhMDFAPpXfvF8vbjaSQVLTPP92XRMvLu5ffTychc8hHI8tT502gof-XEiprytuZDP9eC5xUjWkS95C0XK4OIJT3ajiQuGS"/>
+<div class="absolute inset-0 bg-background/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-5xl" data-icon="play_circle">play_circle</span>
+</div>
+<div class="absolute bottom-2 right-2 bg-surface-container-lowest/80 px-2 py-1 rounded text-[10px] font-bold">14:20</div>
+</div>
+<h5 class="font-bold text-sm group-hover:text-primary transition-colors">Intro to Circuit Boards</h5>
+<p class="text-xs text-on-surface-variant mt-1">Made 2h ago • Basic</p>
+</div>
+<!-- Video Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-video rounded-xl overflow-hidden mb-3 border border-outline-variant/10 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="a complex blue and purple digital blueprint of a robotic arm mechanical structure with technical annotations" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrSYOxR9IdDREVhVpVnH-YUlnCBmbLC2y3lmZEUtlTRasVbkHG--NB-1L4p-40wJEbWOoYoWiunaJONOHtW7WtzZ8Tpcwopz7NY_VAJ501fyQpQzK1v8kznRtM5redof1v5qTDfF2AGO6ySj4OH6yphuZRfPyVKahqcUlWSG8M0v65usLYn6sMMSgLRMi1KAQ04_OAYh8-lENqcL33rpodOwRR5LhS53aGWSBIntq-xzX3bw9Mw9GF3RjZ6msTFIk7EbyZERq90lha"/>
+<div class="absolute inset-0 bg-background/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-5xl" data-icon="play_circle">play_circle</span>
+</div>
+<div class="absolute bottom-2 right-2 bg-surface-container-lowest/80 px-2 py-1 rounded text-[10px] font-bold">08:45</div>
+</div>
+<h5 class="font-bold text-sm group-hover:text-primary transition-colors">Digital Signals: The Basics</h5>
+<p class="text-xs text-on-surface-variant mt-1">Made 5h ago • AI Explained</p>
+</div>
+<!-- Video Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-video rounded-xl overflow-hidden mb-3 border border-outline-variant/10 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="abstract visualization of data flow in neon green and white against a dark grid background representing server logic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAkUcpaJA58OQduFw5d9mrR8eUJ1XKG8N_2icYZMIHPjkrTCdJ22V76ApD0pU7RBA-DlfpY4mkVs93FapXumMNErUm4j9H-Ab4eXwue952NzjGwbvwdKxW8WnNCEoC23dsyfGtIw7UpX5tv9nQemfJ9eZfzPuTgUncOmhsSnjIE8zh9NbkTsU8LTlJ9UR1oQF6pFDBnB79DKNNIV14ctUquVeMkBBPYMNCYEXGYiJWYHZObp6Ib4D10CwDqmulQVQ00hKPW59vJ3n3"/>
+<div class="absolute inset-0 bg-background/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-5xl" data-icon="play_circle">play_circle</span>
+</div>
+<div class="absolute bottom-2 right-2 bg-surface-container-lowest/80 px-2 py-1 rounded text-[10px] font-bold">22:15</div>
+</div>
+<h5 class="font-bold text-sm group-hover:text-primary transition-colors">How Waves Travel</h5>
+<p class="text-xs text-on-surface-variant mt-1">Made 1d ago • Science</p>
+</div>
+<!-- Video Card 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-video rounded-xl overflow-hidden mb-3 border border-outline-variant/10 bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="conceptual engineering drawing of a turbine engine with orange energy flows highlighting combustion paths" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUQqNbMhgSpSMo7JV_gEbb-Lb83kB3StV0ZWLmfHfFJFRVUGExFde5TToaEY0XCBPdEG3kXxNDy0K7u2GoAiFOpZU_WM5Qsc1QYKntg1rDUo3pDbRP74mUG6CuTlvNxMSjLncyitEd4sgxADFLAl9ZRN3mUyMpxw64FVVLFa_r2aR3O7AyDX68glCnkrnPXAB4zpdQMisikaAOmqbmqOBfQjUd6QKiKcRWDupkGVp8ji2JwC3DnMXqpeOMK6FYHmDkA-EEvJT_zztI"/>
+<div class="absolute inset-0 bg-background/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-5xl" data-icon="play_circle">play_circle</span>
+</div>
+<div class="absolute bottom-2 right-2 bg-surface-container-lowest/80 px-2 py-1 rounded text-[10px] font-bold">12:30</div>
+</div>
+<h5 class="font-bold text-sm group-hover:text-primary transition-colors">Atoms and Energy</h5>
+<p class="text-xs text-on-surface-variant mt-1">Made 3d ago • Research</p>
+</div>
+</div>
+</section>
+</div>
+<nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/90 backdrop-blur-xl border-t border-white/5 flex justify-around items-center py-3 z-50">
+<a class="flex flex-col items-center text-violet-400" href="dashboard.html" aria-current="page"><span class="material-symbols-outlined">dashboard</span><span class="text-[10px] font-bold mt-1">HOME</span></a>
+<a class="flex flex-col items-center text-slate-400" href="library.html"><span class="material-symbols-outlined">menu_book</span><span class="text-[10px] font-bold mt-1">LIBRARY</span></a>
+<a class="flex flex-col items-center text-slate-400" href="history.html"><span class="material-symbols-outlined">history</span><span class="text-[10px] font-bold mt-1">HISTORY</span></a>
+<a class="flex flex-col items-center text-slate-400" href="practice.html"><span class="material-symbols-outlined">quiz</span><span class="text-[10px] font-bold mt-1">PRACTICE</span></a>
+</nav>
+<!-- Background Kinetic Decorative Shapes -->
+<div class="fixed bottom-0 right-0 w-[50vw] h-[512px] opacity-20 pointer-events-none">
+<svg class="w-full h-full fill-primary/30 blur-3xl" viewbox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+<path d="M414,334.5Q380,419,294,424Q208,429,148,375Q88,321,98,235.5Q108,150,183,115.5Q258,81,321,118.5Q384,156,416,243Q448,330,414,334.5Z"></path>
+</svg>
+</div>
+</main>
+</div>
+
+<!-- Document input modal -->
+<div id="document-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 modal-backdrop">
+    <div class="w-full max-w-md bg-surface-container-high rounded-2xl border border-outline-variant/30 shadow-2xl p-6 relative">
+        <button id="close-document-modal" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface-container-highest text-slate-400 hover:text-white hover:bg-slate-700 transition-colors flex items-center justify-center" aria-label="Close">
+            <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+
+        <div id="source-choice-view">
+            <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-primary text-3xl">upload_file</span>
+            </div>
+            <h3 class="text-2xl font-space-grotesk font-bold mb-2">Add your learning material</h3>
+            <p class="text-sm text-on-surface-variant mb-6">Choose how you want to provide your notes.</p>
+
+            <div class="space-y-3">
+                <button id="choose-upload-btn" type="button" class="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container-highest hover:bg-primary/10 border border-outline-variant/20 hover:border-primary/40 transition-colors text-left">
+                    <span class="material-symbols-outlined text-primary text-2xl">description</span>
+                    <span>
+                        <span class="block font-bold">Upload Document</span>
+                        <span class="block text-xs text-on-surface-variant mt-1">PDF, DOC, DOCX, JPG or PNG</span>
+                    </span>
+                </button>
+
+                <button id="choose-camera-btn" type="button" class="w-full flex items-center gap-4 p-4 rounded-xl bg-surface-container-highest hover:bg-tertiary/10 border border-outline-variant/20 hover:border-tertiary/40 transition-colors text-left">
+                    <span class="material-symbols-outlined text-tertiary text-2xl">photo_camera</span>
+                    <span>
+                        <span class="block font-bold">Scan with Camera</span>
+                        <span class="block text-xs text-on-surface-variant mt-1">Take a picture of your notes</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <div id="preview-view" class="hidden">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <span id="preview-icon" class="material-symbols-outlined text-primary text-2xl">description</span>
+                </div>
+                <div class="min-w-0 pr-8">
+                    <h3 class="text-xl font-space-grotesk font-bold">Material selected</h3>
+                    <p id="preview-file-name" class="text-xs text-on-surface-variant truncate"></p>
+                </div>
+            </div>
+
+            <div id="preview-container" class="rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/20 min-h-32 flex items-center justify-center mb-5">
+                <img id="image-preview" class="hidden max-h-72 max-w-full object-contain" alt="Selected document preview" />
+                <iframe id="pdf-preview" class="hidden w-full h-72 border-0" title="PDF preview"></iframe>
+                <div id="generic-preview" class="hidden p-8 text-center">
+                    <span class="material-symbols-outlined text-primary text-5xl mb-2">description</span>
+                    <p class="text-sm text-on-surface-variant">This document is ready to be processed.</p>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button id="remove-file-btn" type="button" class="flex-1 py-3 rounded-lg border border-outline-variant/30 text-slate-300 hover:bg-slate-800 transition-colors font-bold text-sm">Remove</button>
+                <button id="use-file-btn" type="button" class="flex-1 py-3 rounded-lg plasma-gradient text-on-primary font-bold text-sm hover:scale-[1.02] transition-transform">Use Material</button>
+            </div>
+            <p id="input-status" class="text-xs text-tertiary text-center mt-4 hidden"></p>
+        </div>
+
+        <div id="camera-view" class="hidden">
+            <div class="flex items-center justify-between mb-4 pr-10">
+                <div>
+                    <h3 class="text-2xl font-space-grotesk font-bold">Scan your notes</h3>
+                    <p class="text-xs text-on-surface-variant mt-1">Position the page inside the camera view.</p>
+                </div>
+            </div>
+
+            <div class="relative rounded-xl overflow-hidden bg-black border border-outline-variant/30 aspect-[4/3]">
+                <video id="camera-video" class="w-full h-full object-cover" autoplay playsinline></video>
+                <div class="absolute inset-5 border-2 border-white/50 rounded-lg pointer-events-none"></div>
+            </div>
+
+            <p id="camera-error" class="text-xs text-error mt-3 hidden"></p>
+
+            <div class="flex gap-3 mt-5">
+                <button id="camera-back-btn" type="button" class="flex-1 py-3 rounded-lg border border-outline-variant/30 text-slate-300 hover:bg-slate-800 transition-colors font-bold text-sm">Back</button>
+                <button id="capture-photo-btn" type="button" class="flex-1 py-3 rounded-lg plasma-gradient text-on-primary font-bold text-sm hover:scale-[1.02] transition-transform flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-lg">photo_camera</span>
+                    Capture
+                </button>
+            </div>
+        </div>
+
+        <canvas id="camera-canvas" class="hidden"></canvas>
+    </div>
+</div>
+
+<!-- Firebase Auth guard -->
+<script type="module">
+    import { getApp, getApps, initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBL53l6q8iLenPMR1I52GEfLgODOVYXS80",
+        authDomain: "notespark-968cc.firebaseapp.com",
+        projectId: "notespark-968cc",
+        storageBucket: "notespark-968cc.firebasestorage.app",
+        messagingSenderId: "956755787523",
+        appId: "1:956755787523:web:8ca8aee0e6a69630b87336",
+        measurementId: "G-R9TNEXXQ78"
+    };
+
+    const app = getApps().some((existingApp) => existingApp.name === "[DEFAULT]")
+        ? getApp()
+        : initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const appContent = document.getElementById("app-content");
+    const verifiedFromLoading = new URLSearchParams(window.location.search).get("verified") === "1";
+
+    onAuthStateChanged(auth, (user) => {
+        if (!verifiedFromLoading) {
+            window.location.replace("loading.html?next=dashboard.html&verify=auth");
+            return;
+        }
+
+        if (user) {
+            // Signed in: reveal the dashboard
+            appContent.classList.remove("hidden");
+        } else {
+            // Not signed in: bounce to the login page
+            window.navigateWithLoading("index-login.html");
+        }
+    });
+
+    // ==============================
+    // Document upload / camera input
+    // ==============================
+    const uploadNotesBtn = document.getElementById("upload-notes-btn");
+    const documentFileInput = document.getElementById("document-file-input");
+    const uploadDropZone = document.getElementById("upload-drop-zone");
+
+    const documentModal = document.getElementById("document-modal");
+    const closeDocumentModal = document.getElementById("close-document-modal");
+    const sourceChoiceView = document.getElementById("source-choice-view");
+    const previewView = document.getElementById("preview-view");
+    const cameraView = document.getElementById("camera-view");
+    const chooseUploadBtn = document.getElementById("choose-upload-btn");
+    const chooseCameraBtn = document.getElementById("choose-camera-btn");
+    const removeFileBtn = document.getElementById("remove-file-btn");
+    const useFileBtn = document.getElementById("use-file-btn");
+    const previewFileName = document.getElementById("preview-file-name");
+    const previewIcon = document.getElementById("preview-icon");
+    const imagePreview = document.getElementById("image-preview");
+    const pdfPreview = document.getElementById("pdf-preview");
+    const genericPreview = document.getElementById("generic-preview");
+    const inputStatus = document.getElementById("input-status");
+
+    const cameraVideo = document.getElementById("camera-video");
+    const cameraCanvas = document.getElementById("camera-canvas");
+    const capturePhotoBtn = document.getElementById("capture-photo-btn");
+    const cameraBackBtn = document.getElementById("camera-back-btn");
+    const cameraError = document.getElementById("camera-error");
+
+    let selectedMaterial = null;
+    let selectedPreviewUrl = null;
+    let cameraStream = null;
+
+    const MAX_FILE_SIZE = 20 * 1024 * 1024;
+    const allowedExtensions = ["pdf", "doc", "docx", "png", "jpg", "jpeg"];
+
+    function openDocumentModal() {
+        documentModal.classList.remove("hidden");
+        documentModal.classList.add("flex");
+        showSourceChoice();
+    }
+
+    function closeModal() {
+        stopCamera();
+        documentModal.classList.add("hidden");
+        documentModal.classList.remove("flex");
+        resetModal();
+    }
+
+    function showSourceChoice() {
+        sourceChoiceView.classList.remove("hidden");
+        previewView.classList.add("hidden");
+        cameraView.classList.add("hidden");
+        cameraError.classList.add("hidden");
+    }
+
+    function resetPreviewElements() {
+        imagePreview.classList.add("hidden");
+        pdfPreview.classList.add("hidden");
+        genericPreview.classList.add("hidden");
+        imagePreview.removeAttribute("src");
+        pdfPreview.removeAttribute("src");
+        inputStatus.classList.add("hidden");
+        inputStatus.textContent = "";
+    }
+
+    function resetModal() {
+        selectedMaterial = null;
+        if (selectedPreviewUrl) {
+            URL.revokeObjectURL(selectedPreviewUrl);
+            selectedPreviewUrl = null;
+        }
+        documentFileInput.value = "";
+        resetPreviewElements();
+        showSourceChoice();
+    }
+
+    function getExtension(fileName) {
+        const parts = fileName.toLowerCase().split(".");
+        return parts.length > 1 ? parts.pop() : "";
+    }
+
+    function validateFile(file) {
+        if (!file) return { valid: false, message: "No file was selected." };
+
+        const extension = getExtension(file.name);
+        if (!allowedExtensions.includes(extension)) {
+            return { valid: false, message: "Please choose a PDF, DOC, DOCX, JPG or PNG file." };
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+            return { valid: false, message: "That file is larger than 20 MB. Please choose a smaller file." };
+        }
+
+        return { valid: true };
+    }
+
+    function handleSelectedFile(file, source = "upload") {
+        const validation = validateFile(file);
+        if (!validation.valid) {
+            alert(validation.message);
+            return;
+        }
+
+        if (selectedPreviewUrl) {
+            URL.revokeObjectURL(selectedPreviewUrl);
+        }
+
+        selectedMaterial = {
+            name: file.name,
+            type: file.type,
+            source,
+            file
+        };
+
+        selectedPreviewUrl = URL.createObjectURL(file);
+        previewFileName.textContent = `${file.name} • ${formatFileSize(file.size)}`;
+        previewIcon.textContent = source === "camera" ? "photo_camera" : "description";
+        resetPreviewElements();
+
+        const extension = getExtension(file.name);
+        if (["jpg", "jpeg", "png"].includes(extension)) {
+            imagePreview.src = selectedPreviewUrl;
+            imagePreview.classList.remove("hidden");
+        } else if (extension === "pdf") {
+            pdfPreview.src = selectedPreviewUrl;
+            pdfPreview.classList.remove("hidden");
+        } else {
+            genericPreview.classList.remove("hidden");
+        }
+
+        sourceChoiceView.classList.add("hidden");
+        cameraView.classList.add("hidden");
+        previewView.classList.remove("hidden");
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    async function startCamera() {
+        sourceChoiceView.classList.add("hidden");
+        previewView.classList.add("hidden");
+        cameraView.classList.remove("hidden");
+        cameraError.classList.add("hidden");
+        cameraError.textContent = "";
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            cameraError.textContent = "Camera access is not supported by this browser. Try using Upload Document instead.";
+            cameraError.classList.remove("hidden");
+            return;
+        }
+
+        try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: { ideal: "environment" } },
+                audio: false
+            });
+            cameraVideo.srcObject = cameraStream;
+        } catch (error) {
+            console.error("Camera error:", error);
+            cameraError.textContent = "We could not access the camera. Check your browser permission and make sure the site is running on HTTPS or localhost.";
+            cameraError.classList.remove("hidden");
+        }
+    }
+
+    function stopCamera() {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+        }
+        cameraVideo.srcObject = null;
+    }
+
+    function capturePhoto() {
+        if (!cameraStream) return;
+
+        const width = cameraVideo.videoWidth;
+        const height = cameraVideo.videoHeight;
+        if (!width || !height) {
+            cameraError.textContent = "The camera is not ready yet. Please wait a moment and try again.";
+            cameraError.classList.remove("hidden");
+            return;
+        }
+
+        cameraCanvas.width = width;
+        cameraCanvas.height = height;
+        const context = cameraCanvas.getContext("2d");
+        context.drawImage(cameraVideo, 0, 0, width, height);
+
+        cameraCanvas.toBlob((blob) => {
+            if (!blob) return;
+            const file = new File([blob], `scan-${Date.now()}.jpg`, { type: "image/jpeg" });
+            stopCamera();
+            handleSelectedFile(file, "camera");
+        }, "image/jpeg", 0.92);
+    }
+
+    uploadNotesBtn.addEventListener("click", openDocumentModal);
+    closeDocumentModal.addEventListener("click", closeModal);
+
+    documentModal.addEventListener("click", (event) => {
+        if (event.target === documentModal) closeModal();
+    });
+
+    chooseUploadBtn.addEventListener("click", () => {
+        documentFileInput.click();
+    });
+
+    chooseCameraBtn.addEventListener("click", startCamera);
+    capturePhotoBtn.addEventListener("click", capturePhoto);
+
+    cameraBackBtn.addEventListener("click", () => {
+        stopCamera();
+        showSourceChoice();
+    });
+
+    documentFileInput.addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        if (file) handleSelectedFile(file, "upload");
+    });
+
+    removeFileBtn.addEventListener("click", () => {
+        resetModal();
+    });
+// added event listener for the "Use Material" button to send the selected file to the backend
+useFileBtn.addEventListener("click", async () => {
+    if (!selectedMaterial) return;
+
+    const file = selectedMaterial.file;
+
+    // Show processing state
+    useFileBtn.disabled = true;
+    useFileBtn.textContent = "Processing...";
+    inputStatus.textContent = "Sending your material to NoteSpark...";
+    inputStatus.classList.remove("hidden");
+
+    try {
+        // Create the form data that will carry the file
+        const formData = new FormData();
+
+        formData.append("file", file);
+
+        // Send the file to the FastAPI backend
+        const response = await fetch(
+            "http://127.0.0.1:8000/process-document",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        // Convert backend response from JSON
+        const result = await response.json();
+
+        // Check whether the backend reported an error
+        if (!response.ok) {
+            throw new Error(result.detail || "Document processing failed.");
+        }
+
+        console.log("Backend response:", result);
+
+        // Display a simple result for now
+        if (result.file_type === "pdf") {
+            inputStatus.textContent =
+                `Successfully processed "${result.filename}" — ${result.page_count} page(s) detected.`;
+        } 
+        else if (result.file_type === "docx") {
+            inputStatus.textContent =
+                `Successfully processed "${result.filename}" — ${result.paragraphs.length} paragraph(s) extracted.`;
+        } 
+        else if (result.file_type === "image") {
+            inputStatus.textContent =
+                `Successfully received "${result.filename}" — image size: ${result.width} × ${result.height}.`;
+        } 
+        else {
+            inputStatus.textContent =
+                `Successfully processed "${result.filename}".`;
+        }
+
+    } catch (error) {
+        console.error("Backend error:", error);
+
+        inputStatus.textContent =
+            `Processing failed: ${error.message}`;
+    } finally {
+        useFileBtn.disabled = false;
+        useFileBtn.textContent = "Use Material";
+    }
+});
+
+    // Drag-and-drop support for the large upload panel.
+    ["dragenter", "dragover"].forEach(eventName => {
+        uploadDropZone.addEventListener(eventName, (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            uploadDropZone.classList.add("upload-drop-active");
+        });
+    });
+
+    ["dragleave", "drop"].forEach(eventName => {
+        uploadDropZone.addEventListener(eventName, (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            uploadDropZone.classList.remove("upload-drop-active");
+        });
+    });
+
+    uploadDropZone.addEventListener("drop", (event) => {
+        const file = event.dataTransfer.files[0];
+        if (file) {
+            openDocumentModal();
+            handleSelectedFile(file, "upload");
+        }
+    });
+
+    uploadDropZone.addEventListener("click", (event) => {
+        // Clicking the main panel itself opens the same source chooser,
+        // while the existing Upload Notes button still works normally.
+        if (!event.target.closest("button")) openDocumentModal();
+    });
+
+    window.addEventListener("beforeunload", stopCamera);
+</script>
+<script src="webgl-background.js"></script>
+<script src="notifications.js"></script>
+<script type="module" src="account-menu.js"></script>
+<script src="theme.js"></script>
+<script src="page-transition.js"></script>
+
+</body></html>

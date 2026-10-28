@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html class="dark overflow-x-hidden lessons-page" lang="en"><head>
+<meta charset="utf-8"/>
+<link rel="icon" type="image/svg+xml" href="spark-favicon.svg"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>if(localStorage.getItem("notespark-theme")==="light"){document.documentElement.classList.add("light");document.documentElement.classList.remove("dark")}</script>
+<link href="theme.css" rel="stylesheet"/>
+<title>NoteSpark | My Saved Lessons</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-background": "#dee5ff",
+                "surface-container-highest": "#192540",
+                "on-tertiary-fixed-variant": "#00695e",
+                "inverse-primary": "#6e3bd7",
+                "on-secondary-fixed-variant": "#7f3f00",
+                "primary-fixed": "#ae8dff",
+                "inverse-surface": "#faf8ff",
+                "surface-container": "#0f1930",
+                "secondary": "#fd933d",
+                "tertiary-container": "#65fde6",
+                "on-surface": "#dee5ff",
+                "secondary-fixed": "#ffc69f",
+                "on-primary-fixed": "#000000",
+                "on-error": "#490013",
+                "outline": "#6d758c",
+                "background": "#060e20",
+                "tertiary": "#c6fff3",
+                "on-tertiary-fixed": "#004a41",
+                "surface-bright": "#1f2b49",
+                "on-secondary-container": "#fff6f2",
+                "error-dim": "#d73357",
+                "error-container": "#a70138",
+                "surface-container-high": "#141f38",
+                "primary": "#ba9eff",
+                "inverse-on-surface": "#4d556b",
+                "outline-variant": "#40485d",
+                "on-secondary": "#4c2300",
+                "tertiary-fixed": "#65fde6",
+                "surface-container-lowest": "#000000",
+                "primary-fixed-dim": "#a27cff",
+                "primary-dim": "#8455ef",
+                "on-primary-fixed-variant": "#370086",
+                "surface": "#060e20",
+                "surface-dim": "#060e20",
+                "surface-tint": "#ba9eff",
+                "secondary-dim": "#ec8731",
+                "tertiary-dim": "#48e5d0",
+                "secondary-container": "#944a00",
+                "surface-container-low": "#091328",
+                "tertiary-fixed-dim": "#54eed8",
+                "primary-container": "#ae8dff",
+                "on-tertiary-container": "#005e54",
+                "on-tertiary": "#00685c",
+                "on-primary": "#39008c",
+                "error": "#ff6e84",
+                "on-secondary-fixed": "#552800",
+                "on-primary-container": "#2b006e",
+                "on-surface-variant": "#a3aac4",
+                "secondary-fixed-dim": "#ffb37c",
+                "on-error-container": "#ffb2b9",
+                "surface-variant": "#192540"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Space Grotesk"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #060e20; color: #dee5ff; overflow-x: hidden; }
+        .font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { backdrop-filter: blur(24px); }
+        .plasma-gradient { background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%); }
+        .shader-background {
+            background:
+                radial-gradient(ellipse at 18% 12%, rgba(132, 85, 239, 0.18), transparent 42%),
+                radial-gradient(ellipse at 82% 34%, rgba(132, 85, 239, 0.10), transparent 38%),
+                radial-gradient(ellipse at 68% 90%, rgba(59, 92, 170, 0.07), transparent 42%),
+                #060e20;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+        }
+
+        /* ---------- Theme tokens for this page (dark default, light below) ---------- */
+        :root {
+            --ls-text: #dee5ff;  --ls-muted: #a3aac4;  --ls-card: #0f1930;  --ls-card-hover: #192540;
+            --ls-panel: rgba(15, 25, 48, .62);  --ls-border: rgba(109, 117, 140, .35);
+            --ls-accent: #ba9eff;  --ls-accent-ink: #2b006e;  --ls-input: #192540;
+            --ls-chip: #141f38;  --ls-done: #34d399;  --ls-danger: #ff6e84;  --ls-overlay: rgba(6, 14, 32, .6);
+        }
+        html.light {
+            --ls-text: #0f172a;  --ls-muted: #475569;  --ls-card: #ffffff;  --ls-card-hover: #f8fafc;
+            --ls-panel: rgba(255, 255, 255, .88);  --ls-border: #cbd5e1;
+            --ls-accent: #5b2fc0;  --ls-accent-ink: #ffffff;  --ls-input: #f1f5f9;
+            --ls-chip: #e2e8f0;  --ls-done: #15803d;  --ls-danger: #b91c1c;  --ls-overlay: rgba(241, 245, 249, .55);
+        }
+        .ls-overlay { background: var(--ls-overlay); }
+
+        /* Course colours (same as the Browse page) */
+        .cat-circuit  { --c: #34d399; --c-ink: #032b1c; }
+        .cat-physical { --c: #fd933d; --c-ink: #3a1a00; }
+        .cat-digital  { --c: #ba9eff; --c-ink: #1e0057; }
+        .cat-other    { --c: #ba9eff; --c-ink: #1e0057; }
+        html.light .cat-circuit  { --c: #15803d; --c-ink: #ffffff; }
+        html.light .cat-physical { --c: #c2570c; --c-ink: #ffffff; }
+        html.light .cat-digital  { --c: #6d3fd0; --c-ink: #ffffff; }
+        html.light .cat-other    { --c: #6d3fd0; --c-ink: #ffffff; }
+
+        /* Page text */
+        .ls-eyebrow { color: var(--ls-accent); }
+        .ls-title { color: var(--ls-text); }
+        .ls-title em { color: var(--ls-accent); }
+        .ls-sub { color: var(--ls-muted); }
+
+        /* Buttons */
+        .ls-btn-primary { background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%); color: #2b006e; }
+        html.light .ls-btn-primary { background: linear-gradient(135deg, #7c4be6 0%, #5b2fc0 100%); color: #fff; }
+        .ls-btn-ghost { background: var(--ls-card); border: 1px solid var(--ls-border); color: var(--ls-muted); }
+        .ls-btn-ghost:hover { color: var(--ls-text); border-color: var(--ls-accent); }
+
+        /* Toolbar */
+        .ls-panel { background: var(--ls-panel); border: 1px solid var(--ls-border); }
+        .ls-field { background: var(--ls-input); border: 1px solid var(--ls-border); color: var(--ls-text); }
+        .ls-field input, .ls-field select { color: var(--ls-text); background: transparent; }
+        .ls-field input::placeholder { color: var(--ls-muted); opacity: .85; }
+        .ls-field select option { background: var(--ls-input); color: var(--ls-text); }
+        .ls-field .material-symbols-outlined { color: var(--ls-muted); }
+        .ls-field:focus-within { border-color: var(--ls-accent); }
+        .ls-chip { background: var(--ls-chip); color: var(--ls-muted); border: 1px solid transparent; font-weight: 600; transition: background-color .2s, color .2s; }
+        .ls-chip:hover { color: var(--ls-text); border-color: var(--ls-border); }
+        .ls-chip[aria-pressed="true"] { background: var(--ls-accent); color: var(--ls-accent-ink); font-weight: 700; }
+        .ls-chip:focus-visible, .ls-icon-btn:focus-visible { outline: 2px solid var(--ls-accent); outline-offset: 2px; }
+        .ls-icon-btn { background: var(--ls-card); border: 1px solid var(--ls-border); color: var(--ls-muted); }
+        .ls-icon-btn:hover { color: var(--ls-accent); border-color: var(--ls-accent); }
+
+        /* Cards */
+        .ls-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-radius: .75rem;
+                   background: var(--ls-card); border: 1px solid var(--ls-border); transition: background-color .25s, border-color .25s, box-shadow .25s; }
+        .ls-card:hover { background: var(--ls-card-hover); border-color: var(--c); }
+        html.light .ls-card { box-shadow: 0 1px 3px rgba(15, 23, 42, .08); }
+        html.light .ls-card:hover { box-shadow: 0 6px 20px rgba(15, 23, 42, .12); }
+        .ls-stretch { color: inherit; text-decoration: none; }
+        .ls-stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+        .ls-stretch:focus-visible { outline: none; }
+        .ls-stretch:focus-visible::after { outline: 2px solid var(--c); outline-offset: -2px; border-radius: .75rem; }
+        .ls-card-title { color: var(--ls-text); transition: color .2s; }
+        .ls-card:hover .ls-card-title { color: var(--c); }
+        .ls-card-desc, .ls-meta { color: var(--ls-muted); }
+        .ls-badge { background: var(--c); color: var(--c-ink); }
+        .ls-tag { background: rgba(6, 14, 32, .78); color: #f1f5f9; backdrop-filter: blur(6px); }
+        .ls-remove { position: absolute; z-index: 2; top: .75rem; right: .75rem; width: 2rem; height: 2rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center;
+                     background: rgba(6, 14, 32, .78); color: #e2e8f0; backdrop-filter: blur(6px); transition: background-color .2s, color .2s; }
+        .ls-remove:hover, .ls-remove:focus-visible { background: #b91c1c; color: #fff; outline: none; }
+        .ls-track { position: absolute; left: 0; right: 0; bottom: 0; height: .375rem; background: rgba(6, 14, 32, .55); }
+        .ls-fill { height: 100%; background: var(--c); border-radius: 0 .25rem .25rem 0; }
+        .ls-play { background: var(--c); color: var(--c-ink); }
+        .ls-foot { border-top: 1px solid var(--ls-border); }
+        .ls-status-completed { color: var(--ls-done); }
+        .ls-status-in-progress { color: var(--c); }
+        .ls-status-not-started { color: var(--ls-muted); }
+        .ls-action { color: var(--c); font-weight: 700; }
+
+        /* Thumbnails (same course illustrations as Browse) */
+        .lesson-thumb {
+            color: var(--c);
+            background:
+                radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--c) 26%, transparent), transparent 62%),
+                linear-gradient(color-mix(in srgb, var(--c) 9%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+                linear-gradient(90deg, color-mix(in srgb, var(--c) 9%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+                color-mix(in srgb, var(--c) 6%, var(--ls-chip));
+        }
+        html.light .lesson-thumb { background:
+                radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--c) 18%, transparent), transparent 62%),
+                linear-gradient(color-mix(in srgb, var(--c) 10%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+                linear-gradient(90deg, color-mix(in srgb, var(--c) 10%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+                color-mix(in srgb, var(--c) 5%, #ffffff); }
+        .lesson-thumb svg { width: 100%; height: 100%; opacity: .92; transition: transform .5s ease; }
+        .ls-card:hover .lesson-thumb svg { transform: scale(1.05); }
+
+        /* Empty states */
+        .ls-empty { background: var(--ls-panel); border: 1px dashed var(--ls-border); color: var(--ls-muted); }
+        .ls-empty h3 { color: var(--ls-text); }
+        .ls-empty-icon { background: color-mix(in srgb, var(--ls-accent) 14%, transparent); color: var(--ls-accent); }
+
+        /* Mobile nav: readable in light mode */
+        html.light .ls-mobile-nav { background: rgba(255, 255, 255, .92); border-top-color: #cbd5e1; }
+        html.light .ls-mobile-nav a { color: #475569; }
+        html.light .ls-mobile-nav a[aria-current="page"] { color: #5b2fc0; }
+    </style>
+</head>
+<body class="bg-background min-h-screen">
+<!-- Animated Interactive WebGL Background Shader -->
+<div aria-hidden="true" class="shader-background fixed inset-0 z-0 pointer-events-none">
+<canvas class="block h-full w-full" data-webgl-background></canvas>
+</div>
+<div aria-hidden="true" class="ls-overlay fixed inset-0 z-0 pointer-events-none backdrop-blur-[2px]"></div>
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900/80 backdrop-blur-lg flex flex-col p-4 space-y-6 z-40 hidden md:flex border-r border-outline-variant/15">
+<a class="flex items-center gap-3 mb-6" href="landing.html">
+<div class="w-10 h-10 rounded-lg plasma-gradient flex items-center justify-center shadow-[0_0_20px_rgba(186,158,255,0.3)]">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h2 class="font-space-grotesk font-bold text-orange-400 leading-none">SPARK</h2>
+<span class="text-[10px] text-slate-500 font-semibold tracking-widest uppercase">Smart Study</span>
+</div>
+</a>
+<nav class="flex-grow space-y-2">
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all group" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-manrope medium text-sm">My Dashboard</span>
+</a>
+<a aria-current="page" class="flex items-center space-x-3 px-4 py-3 text-violet-300 bg-violet-500/10 rounded-lg font-bold" href="lessons.html">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-manrope medium text-sm">Library</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" href="history.html">
+<span class="material-symbols-outlined">history</span>
+<span class="font-manrope medium text-sm">History</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" href="practice.html">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-manrope medium text-sm">Practice</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-white/5 space-y-2">
+<button data-theme-settings-trigger class="w-full text-left flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" type="button">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-manrope medium text-sm">Settings</span>
+</button>
+<button aria-disabled="true" class="w-full text-left flex items-center space-x-3 px-4 py-3 text-slate-500 cursor-not-allowed opacity-70" disabled title="Get Help is not available yet" type="button">
+<span class="material-symbols-outlined">help</span>
+<span class="font-manrope medium text-sm">Get Help</span>
+</button>
+</div>
+</aside>
+<!-- Top App Bar Shell -->
+<header class="fixed top-0 left-0 w-full md:left-64 md:w-[calc(100%-16rem)] z-50 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-6 py-4 border-b border-white/5">
+<div class="flex items-center space-x-8">
+<a class="text-2xl font-bold bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent font-space-grotesk tracking-tight" href="landing.html">NoteSpark</a>
+<div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+<a class="text-slate-400 hover:text-violet-300 transition-colors" href="library.html">Browse</a>
+<a aria-current="page" class="text-violet-400 border-b-2 border-violet-500 pb-1 font-semibold" href="lessons.html">Lessons</a>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative">
+<button id="notification-button" aria-label="Notifications" class="p-2 text-slate-400 hover:text-violet-300 transition-colors relative" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="sr-only">Notifications</span>
+<span id="notification-dot" aria-hidden="true" class="hidden absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<div id="notification-dropdown" class="hidden absolute right-0 mt-3 w-80 max-w-[90vw] bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-[60]"></div>
+</div>
+<div class="relative" data-account-menu>
+<button aria-expanded="false" aria-label="Profile menu" class="w-10 h-10 rounded-full border border-primary/20 overflow-hidden" data-account-menu-button type="button">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0gSUAQzoRFGNZdsrag9mWJXD9B_gpC0SbfYHpkT3_az3_7kCG14pslSXn9lmt9BlOuMzns4z62wTs34hKiPZcmIpI8kvvjPk5W1X4mtDzXgU9DB0Bt6famf-fMQmGztQqol1uZPpRu_DnYleXIfYUJjjI4obW-jGIg-axsxc0VJ-x54t9ZyKdkdmT0DcpfswDWEzJumT9AyNeOayL-3tV8dpxfmADAcJsvD-tprG9JRM_40IMnGvoonVH6qiJ4voeJpqcp1jb1819"/>
+</button>
+<div class="hidden absolute right-0 mt-3 w-48 bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-[60]" data-account-menu-panel>
+<p class="hidden px-4 pt-3 text-xs text-error" data-auth-error></p>
+<a class="block px-4 py-3 text-sm text-on-surface hover:bg-surface-container-high transition-colors" data-auth-action href="index-login.html">Login</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 pt-24 md:ml-64 min-h-screen px-6 pb-28 md:pb-16">
+<div class="max-w-7xl mx-auto">
+<!-- Header -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+<div>
+<div class="ls-eyebrow flex items-center space-x-2 text-xs font-bold uppercase tracking-wider mb-2">
+<span class="material-symbols-outlined text-sm">video_library</span>
+<span>Personal Study Vault</span>
+</div>
+<h1 class="ls-title text-4xl md:text-6xl font-space-grotesk font-bold tracking-tight">
+          Saved <em class="italic">Lessons</em>
+</h1>
+<p class="ls-sub max-w-xl font-body text-base mt-2">
+          Lessons you add from a video page show up here, along with how far you've watched.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<a class="ls-btn-primary px-4 py-2.5 rounded-xl font-bold text-sm flex items-center space-x-2 hover:shadow-[0_0_20px_rgba(186,158,255,0.4)] transition-all" href="library.html">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+<span>Add More Lessons</span>
+</a>
+<a class="ls-btn-ghost px-3 py-2.5 rounded-xl font-medium text-sm flex items-center space-x-2 transition-all" href="library.html">
+<span class="material-symbols-outlined text-lg">explore</span>
+<span>Back to Browse</span>
+</a>
+</div>
+</div>
+<!-- Search, Filter & Sort -->
+<div class="ls-panel grid grid-cols-1 lg:grid-cols-12 gap-3 items-center p-3 rounded-2xl backdrop-blur-xl mb-6">
+<div class="ls-field lg:col-span-4 relative flex items-center rounded-xl px-3 py-1.5">
+<span class="material-symbols-outlined text-xl mr-2">search</span>
+<input aria-label="Search saved lessons" class="border-none focus:ring-0 w-full text-sm font-body py-1.5" id="lesson-search" placeholder="Search your saved lessons..." type="search"/>
+</div>
+<div class="lg:col-span-5 flex flex-wrap items-center gap-1.5" id="lesson-filters" role="group" aria-label="Filter saved lessons">
+<button aria-pressed="true" class="ls-chip lesson-filter px-3 py-1.5 rounded-lg text-xs tracking-wide whitespace-nowrap" data-filter="all" type="button">All (0)</button>
+<button aria-pressed="false" class="ls-chip lesson-filter px-3 py-1.5 rounded-lg text-xs tracking-wide whitespace-nowrap" data-filter="in-progress" type="button">In Progress (0)</button>
+<button aria-pressed="false" class="ls-chip lesson-filter px-3 py-1.5 rounded-lg text-xs tracking-wide whitespace-nowrap" data-filter="completed" type="button">Watched (0)</button>
+</div>
+<div class="lg:col-span-3 flex items-center justify-start lg:justify-end gap-2 text-xs">
+<label class="ls-field flex min-w-0 items-center gap-2 rounded-lg px-2.5 py-2">
+<span aria-hidden="true" class="material-symbols-outlined text-base">sort</span>
+<span class="sr-only">Sort saved lessons</span>
+<select class="min-w-0 border-0 p-0 pr-6 text-xs focus:ring-0" id="lesson-sort">
+<option value="recent">Recently added</option>
+<option value="oldest">Oldest added</option>
+<option value="title">Title A–Z</option>
+<option value="title-desc">Title Z–A</option>
+<option value="progress-desc">Most watched</option>
+<option value="progress-asc">Least watched</option>
+</select>
+</label>
+<button aria-label="Reset search, filters, and sort" class="ls-icon-btn flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors" id="reset-lesson-filters" title="Reset search, filters, and sort" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-base">filter_alt_off</span>
+</button>
+</div>
+</div>
+<p aria-live="polite" class="sr-only" id="lesson-results-status"></p>
+<!-- Lessons -->
+<section>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6" id="lesson-grid"></div>
+</section>
+<!-- Empty: nothing saved yet -->
+<div class="ls-empty hidden rounded-2xl p-10 md:p-14 text-center flex-col items-center" id="library-empty">
+<div class="ls-empty-icon mx-auto w-16 h-16 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-3xl">bookmark_add</span>
+</div>
+<h3 class="font-space-grotesk font-bold text-xl mb-2">Your library is empty</h3>
+<p class="text-sm max-w-md mx-auto mb-6">Open any lesson from Browse and choose “Add to library”. It will appear here with your progress.</p>
+<a class="ls-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold" href="library.html">
+<span class="material-symbols-outlined text-base">explore</span>
+<span>Browse Lessons</span>
+</a>
+</div>
+<!-- Empty: nothing matches search/filter -->
+<p class="ls-empty hidden rounded-xl p-8 text-center text-sm" id="lessons-empty">No lessons match your search or filter.</p>
+</div>
+</main>
+<!-- Mobile Navigation Shell -->
+<nav aria-label="Mobile navigation" class="ls-mobile-nav md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/80 backdrop-blur-xl border-t border-white/5 flex justify-around items-center py-4 z-50">
+<a class="flex flex-col items-center text-slate-400" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center text-slate-400" href="library.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Browse</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center text-violet-400" href="lessons.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">video_library</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Lessons</span>
+</a>
+<a class="flex flex-col items-center text-slate-400" href="history.html">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-bold mt-1 uppercase">History</span>
+</a>
+</nav>
+
+<script src="lesson-catalog.js"></script>
+<script src="library-store.js"></script>
+<script src="notifications.js"></script>
+<script type="module" src="account-menu.js"></script>
+<script type="module">
+(async function () {
+  /* ---- Who is signed in? (each person gets their own library) ---- */
+  var uid = 'guest';
+  try {
+    var appMod = await import('https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js');
+    var authMod = await import('https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js');
+    var app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp({
+      apiKey: "AIzaSyBL53l6q8iLenPMR1I52GEfLgODOVYXS80",
+      authDomain: "notespark-968cc.firebaseapp.com",
+      projectId: "notespark-968cc",
+      storageBucket: "notespark-968cc.firebasestorage.app",
+      messagingSenderId: "956755787523",
+      appId: "1:956755787523:web:8ca8aee0e6a69630b87336",
+      measurementId: "G-R9TNEXXQ78"
+    });
+    var auth = authMod.getAuth(app);
+    uid = await new Promise(function (resolve) {
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; resolve('guest'); } }, 4000);
+      authMod.onAuthStateChanged(auth, function (user) {
+        if (done) return; done = true; clearTimeout(timer);
+        resolve(user ? user.uid : 'guest');
+      });
+    });
+  } catch (e) { console.warn('Auth unavailable, using a local guest library.', e); }
+
+  var grid = document.getElementById('lesson-grid');
+  var searchInput = document.getElementById('lesson-search');
+  var sortSelect = document.getElementById('lesson-sort');
+  var status = document.getElementById('lesson-results-status');
+  var emptyLibrary = document.getElementById('library-empty');
+  var emptyMatch = document.getElementById('lessons-empty');
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.lesson-filter'));
+  var FILTER_LABELS = { 'all': 'All', 'in-progress': 'In Progress', 'completed': 'Watched' };
+  var activeFilter = 'all';
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* Merge saved entries with catalog details and progress */
+  function getItems() {
+    return NSLibrary.list(uid).map(function (s) {
+      var meta = NSCatalog.find(s.id);
+      var pct = NSLibrary.progress(uid, s.id);
+      return {
+        id: s.id, addedAt: s.addedAt || 0, pct: pct, status: NSLibrary.status(pct),
+        title: meta ? meta.title : s.title,
+        desc: meta ? meta.desc : '',
+        time: meta ? meta.time : '',
+        lesson: meta ? meta.lesson : '',
+        cat: meta ? meta.cat : 'other',
+        art: meta ? meta.art : 0,
+        icon: meta ? meta.icon : 'play_circle'
+      };
+    });
+  }
+
+  function matchesFilter(item) { return activeFilter === 'all' || item.status === activeFilter; }
+  function matchesSearch(item, q) {
+    if (!q) return true;
+    var cat = NSCatalog.cats[item.cat] ? NSCatalog.cats[item.cat].label : '';
+    return (item.title + ' ' + item.desc + ' ' + cat).toLowerCase().indexOf(q) !== -1;
+  }
+  function sortItems(list) {
+    var by = {
+      'recent':        function (a, b) { return b.addedAt - a.addedAt; },
+      'oldest':        function (a, b) { return a.addedAt - b.addedAt; },
+      'title':         function (a, b) { return a.title.localeCompare(b.title); },
+      'title-desc':    function (a, b) { return b.title.localeCompare(a.title); },
+      'progress-desc': function (a, b) { return b.pct - a.pct || a.title.localeCompare(b.title); },
+      'progress-asc':  function (a, b) { return a.pct - b.pct || a.title.localeCompare(b.title); }
+    };
+    return list.sort(by[sortSelect.value] || by.recent);
+  }
+
+  function statusText(item) {
+    if (item.status === 'completed') return 'Watched';
+    if (item.status === 'in-progress') return item.pct + '% watched';
+    return 'Not started';
+  }
+  function statusIcon(item) {
+    return item.status === 'completed' ? 'check_circle' : item.status === 'in-progress' ? 'timelapse' : 'radio_button_unchecked';
+  }
+  function actionText(item) {
+    return item.status === 'completed' ? 'Watch again' : item.status === 'in-progress' ? 'Continue' : 'Start lesson';
+  }
+
+  function cardHTML(item) {
+    var cats = NSCatalog.cats[item.cat];
+    var cls = cats ? cats.cls : 'cat-other';
+    var label = cats ? cats.label : 'Lesson';
+    var art = cats ? NSCatalog.art[item.cat][item.art] : '';
+    var thumbInner = art || '<div class="w-full h-full flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:64px">' + item.icon + '</span></div>';
+    var barPct = item.status === 'completed' ? 100 : item.pct;
+    return '' +
+      '<article class="ls-card group ' + cls + '" data-lesson-card data-id="' + esc(item.id) + '">' +
+        '<div>' +
+          '<div class="lesson-thumb relative h-52 overflow-hidden">' + thumbInner +
+            '<div class="absolute top-3 left-3 flex items-center gap-2">' +
+              '<span class="ls-badge px-2.5 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase">' + label + '</span>' +
+              (item.lesson ? '<span class="ls-tag text-[10px] font-semibold px-2 py-0.5 rounded">Lesson ' + item.lesson + '</span>' : '') +
+            '</div>' +
+            '<button class="ls-remove" data-remove type="button" aria-label="Remove ' + esc(item.title) + ' from library" title="Remove from library"><span class="material-symbols-outlined text-base">delete</span></button>' +
+            '<div class="ls-track"><div class="ls-fill" style="width:' + barPct + '%"></div></div>' +
+            '<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">' +
+              '<div class="ls-play w-14 h-14 rounded-full flex items-center justify-center shadow-xl">' +
+                '<span class="material-symbols-outlined text-3xl" style="font-variation-settings: \'FILL\' 1;">' + (item.status === 'completed' ? 'replay' : 'play_arrow') + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="p-5">' +
+            '<div class="ls-meta flex items-center justify-between text-xs mb-2">' +
+              '<span class="ls-status-' + item.status + ' flex items-center font-semibold"><span class="material-symbols-outlined text-sm mr-1">' + statusIcon(item) + '</span>' + statusText(item) + '</span>' +
+              (item.time ? '<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-1">schedule</span>' + item.time + '</span>' : '') +
+            '</div>' +
+            '<h3 class="ls-card-title text-lg font-space-grotesk font-bold leading-snug mb-2"><a class="ls-stretch" href="watch.html?id=' + encodeURIComponent(item.id) + '">' + esc(item.title) + '</a></h3>' +
+            (item.desc ? '<p class="ls-card-desc text-xs line-clamp-2 mb-4">' + esc(item.desc) + '</p>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="ls-foot px-5 py-3 flex items-center justify-between text-xs">' +
+          '<span class="ls-meta">' + (item.status === 'completed' ? 'Finished' : item.status === 'in-progress' ? 'Pick up where you left off' : 'Ready when you are') + '</span>' +
+          '<span class="ls-action flex items-center gap-1">' + actionText(item) + '<span class="material-symbols-outlined text-sm">arrow_forward</span></span>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function render() {
+    var all = getItems();
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = sortItems(all.filter(function (i) { return matchesFilter(i) && matchesSearch(i, q); }));
+
+    grid.innerHTML = shown.map(cardHTML).join('');
+
+    filterButtons.forEach(function (b) {
+      var f = b.dataset.filter;
+      var n = all.filter(function (i) { return f === 'all' || i.status === f; }).length;
+      b.textContent = FILTER_LABELS[f] + ' (' + n + ')';
+    });
+
+    var libraryIsEmpty = all.length === 0;
+    emptyLibrary.classList.toggle('hidden', !libraryIsEmpty);
+    emptyLibrary.classList.toggle('flex', libraryIsEmpty);
+    emptyMatch.classList.toggle('hidden', libraryIsEmpty || shown.length !== 0);
+    status.textContent = libraryIsEmpty ? 'Your library is empty.' : shown.length + ' lesson' + (shown.length === 1 ? '' : 's') + ' shown.';
+  }
+
+  filterButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      activeFilter = button.dataset.filter;
+      filterButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+      render();
+    });
+  });
+  searchInput.addEventListener('input', render);
+  sortSelect.addEventListener('change', render);
+  document.getElementById('reset-lesson-filters').addEventListener('click', function () {
+    searchInput.value = '';
+    sortSelect.value = 'recent';
+    activeFilter = 'all';
+    filterButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === 'all')); });
+    render();
+  });
+
+  grid.addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-remove]');
+    if (!btn) return;
+    var card = btn.closest('[data-lesson-card]');
+    var item = getItems().filter(function (i) { return i.id === card.dataset.id; })[0];
+    if (!item || !window.confirm('Remove "' + item.title + '" from your library? Your watch progress is kept if you add it again.')) return;
+    NSLibrary.remove(uid, item.id);
+    render();
+  });
+
+  /* Refresh if the library changes in another tab, or when returning to this tab */
+  window.addEventListener('storage', function (e) { if (e.key && e.key.indexOf('notespark-library-v1:') === 0) render(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
+  window.addEventListener('pageshow', render);
+
+  render();
+})();
+</script>
+<script src="webgl-background.js"></script>
+<script src="page-transition.js"></script>
+<script src="theme.js"></script>
+</body></html>
