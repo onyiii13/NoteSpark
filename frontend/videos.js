@@ -37,3 +37,60 @@ window.VIDEOS = [
     { id: "circuit-theory-network-topology-energy-storage", title: "Network Topology, Energy Storage, and Op-Amps", course: "circuit-theory", src: "videos/circuit_theory/Network Topology, Energy Storage, First and Second Order Circuits, Operational Amplifiers.mp4", thumbnail: "videos/thumbnails/circuit-theory-network-topology-energy-storage.jpg", duration: 384, desc: "Connect network topology and energy-storage circuits to first- and second-order responses and operational amplifiers.", icon: "device_hub", art: 0, lesson: "04" },
     { id: "circuit-theory-passive-active-elements-analysis", title: "Circuit Elements, Analysis, and Electronics Careers", course: "circuit-theory", src: "videos/circuit_theory/Passive Elements, Active Elements, Time and Frequency Analysis, Careers in Electronics.mp4", thumbnail: "videos/thumbnails/circuit-theory-passive-active-elements.jpg", duration: 488, desc: "Compare passive and active elements, explore time- and frequency-domain analysis, and learn about careers in electronics.", icon: "tune", art: 1, lesson: "05" }
 ];
+
+(function () {
+    const storageKey = "notespark-generated-videos-v1";
+
+    function readGeneratedVideos() {
+        try {
+            const items = JSON.parse(localStorage.getItem(storageKey) || "[]");
+            return Array.isArray(items) ? items.filter(item =>
+                item && typeof item.id === "string" &&
+                typeof item.title === "string" &&
+                typeof item.src === "string"
+            ) : [];
+        } catch (error) {
+            console.error("Unable to read generated videos:", error);
+            return [];
+        }
+    }
+
+    const generatedVideos = readGeneratedVideos();
+    window.VIDEOS.push(...generatedVideos);
+
+    window.NSGeneratedVideos = {
+        list: function () {
+            return readGeneratedVideos();
+        },
+        add: function (item) {
+            if (!item || typeof item.id !== "string" ||
+                typeof item.title !== "string" || typeof item.src !== "string") {
+                throw new Error("Generated video details are invalid.");
+            }
+
+            const items = readGeneratedVideos().filter(video => video.id !== item.id);
+            items.push(item);
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(items));
+            } catch (error) {
+                console.error("Unable to save generated video:", error);
+                throw new Error("The generated video could not be saved for the watch page.");
+            }
+
+            const existingIndex = window.VIDEOS.findIndex(video => video.id === item.id);
+            if (existingIndex >= 0) window.VIDEOS[existingIndex] = item;
+            else window.VIDEOS.push(item);
+        },
+        remove: function (id) {
+            const items = readGeneratedVideos().filter(video => video.id !== id);
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(items));
+            } catch (error) {
+                console.error("Unable to remove generated video:", error);
+                throw new Error("The generated video could not be removed from this browser.");
+            }
+
+            window.VIDEOS = window.VIDEOS.filter(video => video.id !== id);
+        }
+    };
+})();

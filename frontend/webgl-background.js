@@ -144,18 +144,29 @@
   const resolutionUniform = gl.getUniformLocation(program, "u_resolution");
   const mouseUniform = gl.getUniformLocation(program, "u_mouse");
   const mouse = { x: 0, y: 0 };
+  const frameInterval = 1000 / 24;
   let animationFrame = null;
+  let lastFrameTime = 0;
 
   function syncSize() {
     const width = canvas.clientWidth || window.innerWidth;
     const height = canvas.clientHeight || window.innerHeight;
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
+    const renderWidth = Math.round(width * 0.75);
+    const renderHeight = Math.round(height * 0.75);
+    if (canvas.width !== renderWidth || canvas.height !== renderHeight) {
+      canvas.width = renderWidth;
+      canvas.height = renderHeight;
     }
   }
 
   function render(timestamp) {
+    if (timestamp > 0 && timestamp - lastFrameTime < frameInterval) {
+      if (!reducedMotion && !document.hidden) {
+        animationFrame = requestAnimationFrame(render);
+      }
+      return;
+    }
+    lastFrameTime = timestamp;
     syncSize();
     gl.viewport(0, 0, canvas.width, canvas.height);
     if (timeUniform) gl.uniform1f(timeUniform, timestamp * 0.001);

@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "circuit-theory-1",
+    "title": "Circuit Analysis Made Easy",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/circuit-theory-1.mp4",
+    "description": "Learn how to solve complex circuits step-by-step using simple methods.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-analog-to-digital-math",
+    "title": "Analog to Digital Math",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Analog_to_Digital_Math.mp4",
+    "description": "Follow the maths behind converting analogue signals into digital samples.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-beyond-the-binary",
+    "title": "Beyond the Binary",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Beyond_the_Binary.mp4",
+    "description": "Explore how digital systems represent information beyond simple binary values.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-complements-binary-math",
+    "title": "Complements and Binary Math",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Complements___Binary_Math.mp4",
+    "description": "Learn how complements represent values and simplify binary arithmetic.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-data-and-number-systems",
+    "title": "Data and Number Systems",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Data_and_Number_Systems.mp4",
+    "description": "Understand how number systems encode numeric data in digital devices.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-decoding-alphanumeric-codes",
+    "title": "Decoding Alphanumeric Codes",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Decoding_Alphanumeric_Codes.mp4",
+    "description": "See how digital codes encode letters, numbers, and symbols.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-decoding-digital-numbers",
+    "title": "Decoding Digital Numbers",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Decoding_Digital_Numbers.mp4",
+    "description": "Learn how encoded bit patterns are interpreted as numeric values.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-digital-logic-basics",
+    "title": "Digital Logic Basics",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Digital_Logic_Basics.mp4",
+    "description": "Explore logic gates, truth tables, and foundational digital circuits.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-error-detection-codes",
+    "title": "Error-Detection Codes",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Error-Detection_Codes.mp4",
+    "description": "Learn how extra bits help detect errors in transmitted or stored data.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-how-computers-subtract-by-adding",
+    "title": "How Computers Subtract by Adding",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/How_Computers_Subtract_By_Adding.mp4",
+    "description": "Understand how binary complements let computers perform subtraction through addition.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-programmable-logic-arrays",
+    "title": "How Programmable Logic Arrays Work",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/How_Programmable_Logic_Arrays_Work.mp4",
+    "description": "See how programmable logic arrays implement combinational logic.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-counters-and-circuit-glitches",
+    "title": "Inside Digital Counters and Circuit Glitches",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Inside_Digital_Counters_and_Circuit_Glitches.mp4",
+    "description": "Learn how digital counters work and why circuit transitions can cause glitches.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-number-systems-binary-math",
+    "title": "Number Systems and Binary Math",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Number_Systems___Binary_Math.mp4",
+    "description": "Learn how number systems connect to binary arithmetic.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-hamming-code-mystery",
+    "title": "The Hamming Code Mystery",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/The_Hamming_Code_Mystery.mp4",
+    "description": "Explore how Hamming codes locate and correct bit errors.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-boolean-algebra",
+    "title": "Boolean Algebra",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Boolean_Algebra.mp4",
+    "description": "Simplify Boolean expressions and see how algebra makes logic circuits more efficient.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-combinational-logic",
+    "title": "Combinational Logic",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Combinational_Logic.mp4",
+    "description": "Learn how logic gates combine to produce outputs from their current inputs.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-digital-translator",
+    "title": "The Digital Translator",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/The_Digital_Translator.mp4",
+    "description": "Discover how digital systems translate information between codes and formats.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-canonical-forms",
+    "title": "Canonical Forms",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Canonical_Forms.mp4",
+    "description": "Explore canonical Boolean forms and how they represent logic functions.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-clocked-sr-flip-flops",
+    "title": "Basic Clocked SR Flip-Flops",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Basic___Clocked_SR_Flip-Flops.mp4",
+    "description": "Learn how clocked SR flip-flops store a bit and respond to set and reset inputs.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-building-digital-memory",
+    "title": "Building Digital Memory",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Building_Digital_Memory.mp4",
+    "description": "See how digital memory is built from circuits that store binary information.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-decoders-and-encoders",
+    "title": "Decoders and Encoders",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Decoders_and_Encoders.mp4",
+    "description": "Understand how decoders and encoders translate between digital input and output patterns.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-logic-gates",
+    "title": "Digital Logic Gates",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Digital_Logic_Gates.mp4",
+    "description": "Explore the logic gates that form the building blocks of digital circuits.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-logic-upgrades",
+    "title": "Digital Logic Upgrades",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Digital_Logic_Upgrades.mp4",
+    "description": "Learn how digital logic circuits can be improved and combined into more capable designs.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-magnitude-comparators",
+    "title": "Magnitude Comparators",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Magnitude_Comparators.mp4",
+    "description": "See how digital circuits compare two binary values to determine which is greater.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-mux-demux",
+    "title": "MUX and DEMUX Explained",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/MUX___DEMUX_Explained.mp4",
+    "description": "Understand how multiplexers and demultiplexers route digital signals.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-universal-gates",
+    "title": "Universal Gates",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Universal_Gates.mp4",
+    "description": "Learn why NAND and NOR gates can be used to build any digital logic function.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "physical-electronics-architecture-of-solids",
+    "title": "Architecture of Solids",
+    "course": "physical-electronics",
+    "src": "videos/physical_electronics/Architecture_of_Solids.mp4",
+    "description": "Explore how the structure of solids shapes their electrical properties.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "physical-electronics-bohr-atomic-model",
+    "title": "Bohr's Atomic Model",
+    "course": "physical-electronics",
+    "src": "videos/physical_electronics/Bohr_s_Atomic_Model.mp4",
+    "description": "Understand Bohr's model of the atom and its electron energy levels.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "physical-electronics-classification-of-solids",
+    "title": "Classification of Solids",
+    "course": "physical-electronics",
+    "src": "videos/physical_electronics/Classification_of_Solids.mp4",
+    "description": "Compare conductors, semiconductors, and insulators by their material properties.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-memory-building-blocks",
+    "title": "Memory Building Blocks",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Memory_Building_Blocks.mp4",
+    "description": "Explore the basic circuits and components used to build digital memory.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "physical-electronics-silicon-showdown",
+    "title": "The Silicon Showdown",
+    "course": "physical-electronics",
+    "src": "videos/physical_electronics/The_Silicon_Showdown.mp4",
+    "description": "Discover why silicon became the defining material for modern electronics.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "circuit-theory-basic-laws-topology-kcl",
+    "title": "Basic Laws, Topology, and KCL",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/Basic Laws, Topology, KCL.mp4",
+    "description": "Review fundamental circuit laws, network topology, and Kirchhoff's Current Law.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "circuit-theory-circuit-theorems",
+    "title": "Circuit Theorems",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/Circuit_Theorems.mp4",
+    "description": "Explore the core theorems used to simplify and solve electrical circuits.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "circuit-theory-fundamentals-of-circuits",
+    "title": "Fundamentals of Circuits",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/Fundamentals_of_Circuits.mp4",
+    "description": "Build a foundation in circuit variables, elements, and basic analysis.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "circuit-theory-network-topology-energy-storage",
+    "title": "Network Topology, Energy Storage, and Op-Amps",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/Network Topology, Energy Storage, First and Second Order Circuits, Operational Amplifiers.mp4",
+    "description": "Connect network topology and energy-storage circuits to first- and second-order responses and operational amplifiers.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "circuit-theory-passive-active-elements-analysis",
+    "title": "Circuit Elements, Analysis, and Electronics Careers",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/Passive Elements, Active Elements, Time and Frequency Analysis, Careers in Electronics.mp4",
+    "description": "Compare passive and active elements, explore time- and frequency-domain analysis, and learn about careers in electronics.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "generated-notespark_2479ff1f61604062bf0ee42dc30e8e09.mp4",
+    "title": "Fundamentals of Circuit Theory",
+    "course": "generated",
+    "src": "/videos/notespark_2479ff1f61604062bf0ee42dc30e8e09.mp4",
+    "description": "Generated from your learning material.",
+    "keywords": [
+      "Fundamentals of Circuit Theory"
+    ],
+    "concepts": [
+      "Fundamentals of Circuit Theory"
+    ],
+    "duration_seconds": 21.766666666666666,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_68697ec6e3ab45b4b129df3ced594e31.mp4",
+    "title": "Fundamentals of Circuit Theory",
+    "course": "generated",
+    "src": "/videos/notespark_68697ec6e3ab45b4b129df3ced594e31.mp4",
+    "description": "Generated from your learning material.",
+    "keywords": [
+      "Fundamentals of Circuit Theory"
+    ],
+    "concepts": [
+      "Fundamentals of Circuit Theory"
+    ],
+    "duration_seconds": 28.6,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_147f590aa5b74861b96fda71083b4c36.mp4",
+    "title": "Binary-Coded Decimal (8-4-2-1 Code)",
+    "course": "generated",
+    "src": "/videos/notespark_147f590aa5b74861b96fda71083b4c36.mp4",
+    "description": "BCD Code or 8421 Code The full form of BCD is ‘Binary-Coded Decimal.’ Since this is a coding scheme relating decimal and binary numbers, four bits are required to code each decimal number. For example, (35)10 is represented as 0011 0101 using BCD code, rather than (100011)2 . From the example it is clear that it requires more number of bits to code a decimal number using BCD code than using the straight binary code. However, inspite of this disadvantage it is convenient to use BCD code for input and output operations in digital systems. The code is also known as 8-4-2-1 code. This is because 8, 4, 2, and 1 are the weights of the four bits of the BCD code. The weight of the LSB is 20 or 1, that of the next higher order bit is 21 or 2, that of the next higher order bit is 22 or 4, and that of the MSB is 23 or 8. Therefore, this is a weighted code and arithmetic operations can be performed using this code, which will be discussed later on. The bit assignment 0101, for example, can be interpreted by the weights to represent the decimal digit 5 because 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1 = 5. Since four binary bits are used the maximum decimal equivalent that may be coded is 1510 (i.e., 11112 ). But the maximum decimal digit available is 910. Hence the binary codes 1010, 1011, 1100, 1101, 1110, 1111, representing 10, 11, 12, 13, 14, and 15 in decimal are never being used in BCD code. So these six codes are called forbidden codes and the group of these codes is called the forbidden group",
+    "keywords": [
+      "Section 1"
+    ],
+    "concepts": [
+      "Section 1"
+    ],
+    "duration_seconds": 38.36666666666667,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_488f9030044f4b76a4f0d5cc0522be45.mp4",
+    "title": "BCD (8421) Code",
+    "course": "generated",
+    "src": "/videos/notespark_488f9030044f4b76a4f0d5cc0522be45.mp4",
+    "description": "BCD Code or 8421 Code The full form of BCD is ‘Binary-Coded Decimal.’ Since this is a coding scheme relating decimal and binary numbers, four bits are required to code each decimal number. For example, (35)10 is represented as 0011 0101 using BCD code, rather than (100011)2 . From the example it is clear that it requires more number of bits to code a decimal number using BCD code than using the straight binary code. However, inspite of this disadvantage it is convenient to use BCD code for input and output operations in digital systems. The code is also known as 8-4-2-1 code. This is because 8, 4, 2, and 1 are the weights of the four bits of the BCD code. The weight of the LSB is 20 or 1, that of the next higher order bit is 21 or 2, that of the next higher order bit is 22 or 4, and that of the MSB is 23 or 8. Therefore, this is a weighted code and arithmetic operations can be performed using this code, which will be discussed later on. The bit assignment 0101, for example, can be interpreted by the weights to represent the decimal digit 5 because 0 × 8 + 1 × 4 + 0 × 2 + 1 × 1 = 5. Since four binary bits are used the maximum decimal equivalent that may be coded is 1510 (i.e., 11112 ). But the maximum decimal digit available is 910. Hence the binary codes 1010, 1011, 1100, 1101, 1110, 1111, representing 10, 11, 12, 13, 14, and 15 in decimal are never being used in BCD code. So these six codes are called forbidden codes and the group of these codes is called the forbidden group",
+    "keywords": [
+      "Section 1"
+    ],
+    "concepts": [
+      "Section 1"
+    ],
+    "duration_seconds": 26.766666666666666,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_b1ff82b64ff944eb8d6a21f8b35edd02.mp4",
+    "title": "Digital Filter Design Using MATLAB",
+    "course": "generated",
+    "src": "/videos/notespark_b1ff82b64ff944eb8d6a21f8b35edd02.mp4",
+    "description": "Digital Filter Design Using Matlab\nBy Timothy J. Schlichter\nEE 4000 Introduction to Digital Filtering\n5/2/99\nSubmitted to: Dr. Joseph Picone\nMississippi State University\nDepartment of Electrical and Computer Engineering",
+    "keywords": [
+      "Digital Filter Design Using Matlab"
+    ],
+    "concepts": [
+      "Digital Filter Design Using Matlab"
+    ],
+    "duration_seconds": 30.6,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_d3611c6d1b2a49018a361d6a7ed7eae7.mp4",
+    "title": "Filter Design Paper Roadmap",
+    "course": "generated",
+    "src": "/videos/notespark_d3611c6d1b2a49018a361d6a7ed7eae7.mp4",
+    "description": "TABLE OF CONTENTS\n1. Abstract……………………………………………………………..4\n2. Introduction. ………………………………………………………..4\n3. Lowpass Filter Design………………………………………………7\n4. Highpass and Bandpass Filter Design………………………………11\n5. Sptool……………………………………………………………….13\n6. Future Directions……………………………………………………16\n7. Acknowledgments…………………………………………………..16\n8. References…………………………………………………………..16\n9. Appendix…………………………………………………………….17",
+    "keywords": [
+      "TABLE OF CONTENTS"
+    ],
+    "concepts": [
+      "TABLE OF CONTENTS"
+    ],
+    "duration_seconds": 18.333333333333332,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_de3f84550a0249caa99f8df8b8db00a4.mp4",
+    "title": "IIR and FIR Filter Structures",
+    "course": "generated",
+    "src": "/videos/notespark_de3f84550a0249caa99f8df8b8db00a4.mp4",
+    "description": "With the basic building blocks at hand, the two different filter structures can easily be\nimplemented. These two structures are Infinite Impulse Response (IIR) and Finite\nImpulse Response (FIR), depending on the form of the system’s response to a unit pulse\ninput. IIR filters are commonly implemented using a feedback (recursive) structure, while\nFIR filters usually require no feedback (non-recursive).\nIn the design of IIR filters, a commonly used approach is called the bilinear\ntransformation. This design begins with the transfer function of an analog filter, then\nperforms a mapping from the s-domain to the z-domain. Using differential equations, it\ncan be shown (Proakis 677) that the mapping from the s-plane to the z-plane is\ns\nT\nz\nz\n=\n−\n+\n\n\n\n\n−\n−\n2 1\n1\n1\n1\nThis mapping results in a general form for an IIR filter with an arbitrary number of poles\nand zeros. The system response and the difference equation for this filter is as follows:\nH z\nB z\nA z\nb z\na z\nb\nb z\nb z\na z\na z\na\nn\nn\nn\nM\nn\nn\nn\nN\nM\nM\nN\nN\n( )\n( )\n( )\n......\n......\n,\n=\n=\n=\n+\n+\n+\n+\n+\n+\n=\n−\n=\n−\n=\n−\n−\n−\n−\n∑\n∑\n0\n0\n0\n1\n1\n1\n1\n0\n1\n1\n(Ingle 183)\ny n\nb x n\nm\na y n\nm\nm\nm\nn\nN\nm\nM\n( )\n(\n)\n(\n)\n=\n−\n−\n−\n=\n=\n∑\n∑\n0\n0\nThis system response can be easily realized using a signal flow graph.\nx(n)\ny(n)\nb0\nb1\nb2\nb3\nb4\n-a1\n-a2\n-a3\n-a4\nz^-1\nz^-1\nz^-1\nz^-1\nFigure 3: Signal Flow Graph of IIR Filter",
+    "keywords": [
+      "With the basic building blocks at hand, the two different filter structures can easily be"
+    ],
+    "concepts": [
+      "With the basic building blocks at hand, the two different filter structures can easily be"
+    ],
+    "duration_seconds": 33.2,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_3fd86c0077da4b52b84fb1cb107c24be.mp4",
+    "title": "FIR Filter: Difference Equation and Signal Flow",
+    "course": "generated",
+    "src": "/videos/notespark_3fd86c0077da4b52b84fb1cb107c24be.mp4",
+    "description": "An FIR filter has a difference equation of\ny n\nb x n\nk\nk\nk\nM\n( )\n(\n)\n=\n−\n=\n−\n∑\n0\n1\n\n(Proakis 620)\nBy taking the z-transform, the system response is\nH z\nb\nb z\nb\nz\nb z\nM\nM\nk\nk\nk\nM\n( )\n......\n=\n+\n+\n+\n=\n−\n−\n−\n−\n=\n−\n∑\n0\n1\n1\n1\n1\n0\n1\n(Ingle 197)\nThe realization of an FIR filter using a signal flow graph is straightforward.\nx(n)\nz^-1\nz^-1\nz^-1\nz^-1\nb0\nb1\nb2\nb3\nb4\ny(n)\nFigure 4: Signal Flow Graph of FIR Filter\nMatlab has several design algorithms that can be used to create and analyze both IIR and\nFIR digital filters. The IIR filters that can be created in Matlab are Butterworth,\nChebyshev type 1 and 2, and elliptic. The FIR filter algorithms in Matlab are equiripple,\nleast squares, and Kaiser window. The Matlab code required to implement these filters\ninvolves bilinear transformations and function calls to analog prototype filters. The\nfollowing sections give examples of Matlab implementation of the IIR filters listed above.",
+    "keywords": [
+      "An FIR filter has a difference equation of"
+    ],
+    "concepts": [
+      "An FIR filter has a difference equation of"
+    ],
+    "duration_seconds": 18.3,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_6fa9007b5c03441e8d418ddeb2ee46d6.mp4",
+    "title": "Digital Signal Processing Overview",
+    "course": "generated",
+    "src": "/videos/notespark_6fa9007b5c03441e8d418ddeb2ee46d6.mp4",
+    "description": "DIGITAL SIGNAL PROCESSING (ECE 574) ASSIGNMENT",
+    "keywords": [
+      "DIGITAL SIGNAL PROCESSING (ECE 574) ASSIGNMENT"
+    ],
+    "concepts": [
+      "DIGITAL SIGNAL PROCESSING (ECE 574) ASSIGNMENT"
+    ],
+    "duration_seconds": 20.1,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_a3273b19da884ee5b16ea1d87bc4ba42.mp4",
+    "title": "Assignment A1: Digital Signal Processing, Unit 3",
+    "course": "generated",
+    "src": "/videos/notespark_a3273b19da884ee5b16ea1d87bc4ba42.mp4",
+    "description": "ASSIGNMENT A1",
+    "keywords": [
+      "ASSIGNMENT A1"
+    ],
+    "concepts": [
+      "ASSIGNMENT A1"
+    ],
+    "duration_seconds": 18.266666666666666,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_4a31199e6d38436eac465e83c949fa14.mp4",
+    "title": "Multi-Dimensional Signals",
+    "course": "generated",
+    "src": "/videos/notespark_4a31199e6d38436eac465e83c949fa14.mp4",
+    "description": "MULTI-DIMENSIONAL SIGNALS",
+    "keywords": [
+      "MULTI-DIMENSIONAL SIGNALS"
+    ],
+    "concepts": [
+      "MULTI-DIMENSIONAL SIGNALS"
+    ],
+    "duration_seconds": 28.0,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_aa7198ccc9234a3781c9f88cb5bfaf45.mp4",
+    "title": "Series Circuit Loop and Voltage Equation",
+    "course": "generated",
+    "src": "/videos/notespark_aa7198ccc9234a3781c9f88cb5bfaf45.mp4",
+    "description": "For a simple series circuit containing a voltage source and two resistors, the equation is:",
+    "keywords": [
+      "For a simple series circuit containing a voltage source and two resistors, the equation is:"
+    ],
+    "concepts": [
+      "For a simple series circuit containing a voltage source and two resistors, the equation is:"
+    ],
+    "duration_seconds": 22.8,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_91053bcdd2c840da82aff4230085f4a3.mp4",
+    "title": "Kirchhoff's Voltage Law",
+    "course": "generated",
+    "src": "/videos/notespark_91053bcdd2c840da82aff4230085f4a3.mp4",
+    "description": "Vs-V1-V2=0",
+    "keywords": [
+      "Vs-V1-V2=0"
+    ],
+    "concepts": [
+      "Vs-V1-V2=0"
+    ],
+    "duration_seconds": 14.0,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_07ceeb5e77884cdabc8c8a745349e884.mp4",
+    "title": "Digital Filter Building Blocks",
+    "course": "generated",
+    "src": "/videos/notespark_07ceeb5e77884cdabc8c8a745349e884.mp4",
+    "description": "Digital filters are implemented using three fundamental building blocks. The adder has two inputs and one output and adds the two inputs together, z(n) = x(n) + y(n). The multiplier is a gain element that multiplies the input signal by a constant, ax(n). The delay element delays the incoming signal by one sample, producing x(n-1) from x(n) and is represented as z^-1. Together these elements completely describe digital filters and can be drawn as a block diagram or as a signal flow graph.",
+    "keywords": [
+      "Three Fundamental Digital Filter Building Blocks: Adder, Multiplier, and Delay Element"
+    ],
+    "concepts": [
+      "Three Fundamental Digital Filter Building Blocks: Adder, Multiplier, and Delay Element"
+    ],
+    "duration_seconds": 16.2,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_3eb1094bf32f4f89a78fa8d64e9bae3f.mp4",
+    "title": "Bilinear Transformation for IIR Filter Design",
+    "course": "generated",
+    "src": "/videos/notespark_3eb1094bf32f4f89a78fa8d64e9bae3f.mp4",
+    "description": "A commonly used approach to IIR filter design is the bilinear transformation. The design begins with the transfer function of an analog filter and maps it from the s-domain to the z-domain. The document states, citing Proakis 677, that this s-plane to z-plane mapping is obtained using differential equations and involves the sampling period T. The mapping yields a general IIR form with an arbitrary number of poles and zeros. In the Matlab implementation, the analog prototype's passband and stopband frequencies are prewarped using OmegaP = (2/T)tan(wp/2) and OmegaS = (2/T)tan(ws/2) before the bilinear() function converts the analog prototype (cs, ds) to digital coefficients (b, a).",
+    "keywords": [
+      "Bilinear Transformation for IIR Filter Design"
+    ],
+    "concepts": [
+      "Bilinear Transformation for IIR Filter Design"
+    ],
+    "duration_seconds": 31.0,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_818c787c515145deb0ad12e1076e3e1a.mp4",
+    "title": "General IIR Filter Transfer Function and Difference Equation",
+    "course": "generated",
+    "src": "/videos/notespark_818c787c515145deb0ad12e1076e3e1a.mp4",
+    "description": "The system response of a general IIR filter is H(z) = B(z)/A(z), where B(z) = b0 + b1 z^-1 + ... + bM z^-M and A(z) = 1 + a1 z^-1 + ... + aN z^-N (as written in the document, citing Ingle 183). The corresponding difference equation is y(n) = sum from m=0 to M of b_m x(n-m) minus sum from m=1 to N of a_m y(n-m), so the output depends on both past inputs and past outputs. The document states that this response can be easily realized using a signal flow graph with feedback coefficients (-a1, -a2, ...) and delay elements.",
+    "keywords": [
+      "General IIR Filter Transfer Function and Difference Equation"
+    ],
+    "concepts": [
+      "General IIR Filter Transfer Function and Difference Equation"
+    ],
+    "duration_seconds": 33.766666666666666,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_e3b64a23188046d18905cf0f08e24a89.mp4",
+    "title": "Digital Filter Design Using MATLAB",
+    "course": "generated",
+    "src": "/videos/notespark_e3b64a23188046d18905cf0f08e24a89.mp4",
+    "description": "Digital Filter Design Using Matlab\nBy Timothy J. Schlichter\nEE 4000 Introduction to Digital Filtering\n5/2/99\nSubmitted to: Dr. Joseph Picone\nMississippi State University\nDepartment of Electrical and Computer Engineering",
+    "keywords": [
+      "Digital Filter Design Using Matlab"
+    ],
+    "concepts": [
+      "Digital Filter Design Using Matlab"
+    ],
+    "duration_seconds": 32.266666666666666,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_e4a3049141bf4ffd95828cd4432360ed.mp4",
+    "title": "Intrinsic Conduction by Electrons and Holes",
+    "course": "generated",
+    "src": "/videos/notespark_e4a3049141bf4ffd95828cd4432360ed.mp4",
+    "description": "Semiconductors are materials whose electrical conductivity lies between that of conductors and insulators, with silicon and germanium as common examples. Their electrical properties depend on temperature, impurities, and the availability of mobile charge carriers. In an intrinsic semiconductor, conduction occurs through electrons and holes generated within the material. Electrons conduct in the conduction band, while holes are vacancies in the valence band that behave as positive charge carriers.",
+    "keywords": [
+      "Intrinsic Semiconductor Conduction by Electrons and Holes"
+    ],
+    "concepts": [
+      "Intrinsic Semiconductor Conduction by Electrons and Holes"
+    ],
+    "duration_seconds": 16.0,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_5648f8078f044e799c1fb2946bd98f27.mp4",
+    "title": "Doping of Semiconductors to Modify Conductivity",
+    "course": "generated",
+    "src": "/videos/notespark_5648f8078f044e799c1fb2946bd98f27.mp4",
+    "description": "The conductivity of a semiconductor can be modified by introducing controlled amounts of impurities, a process known as doping.",
+    "keywords": [
+      "Doping of Semiconductors to Modify Conductivity"
+    ],
+    "concepts": [
+      "Doping of Semiconductors to Modify Conductivity"
+    ],
+    "duration_seconds": 28.0,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_ff8347d8eea34a05ad9d4dd3af1f0ebf.mp4",
+    "title": "P-type Semiconductor Formed by Trivalent Doping",
+    "course": "generated",
+    "src": "/videos/notespark_ff8347d8eea34a05ad9d4dd3af1f0ebf.mp4",
+    "description": "When a trivalent impurity is introduced, holes become the majority carriers. The resulting material is called a p-type semiconductor.",
+    "keywords": [
+      "P-type Semiconductor Formed by Trivalent Doping"
+    ],
+    "concepts": [
+      "P-type Semiconductor Formed by Trivalent Doping"
+    ],
+    "duration_seconds": 15.3,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_784361fcee354324a05890a2c6d177a5.mp4",
+    "title": "Overall Charge Neutrality of Doped Semiconductors",
+    "course": "generated",
+    "src": "/videos/notespark_784361fcee354324a05890a2c6d177a5.mp4",
+    "description": "Although the majority-carrier concentrations differ between n-type and p-type material, both types of doped semiconductor remain approximately electrically neutral overall.",
+    "keywords": [
+      "Overall Charge Neutrality of Doped Semiconductors"
+    ],
+    "concepts": [
+      "Overall Charge Neutrality of Doped Semiconductors"
+    ],
+    "duration_seconds": 26.6,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_739937340b9b49529a612606fb14141c.mp4",
+    "title": "Even Discrete-Time Signals: Symmetry Condition",
+    "course": "generated",
+    "src": "/videos/notespark_739937340b9b49529a612606fb14141c.mp4",
+    "description": "A discrete-time signal is even if x(n) = x(-n) for all n. Such a signal is symmetrical around the origin. The document gives an example, but the example itself is not preserved in the supplied text.",
+    "keywords": [
+      "Even Discrete-Time Signals: Symmetry Condition x(n) = x(-n)"
+    ],
+    "concepts": [
+      "Even Discrete-Time Signals: Symmetry Condition x(n) = x(-n)"
+    ],
+    "duration_seconds": 24.166666666666668,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_985ccf2712ed4c76bdf738a3ac9d4172.mp4",
+    "title": "Even-Odd Decomposition of a Sequence",
+    "course": "generated",
+    "src": "/videos/notespark_985ccf2712ed4c76bdf738a3ac9d4172.mp4",
+    "description": "Any sequence can be expressed as the sum of its even part and its odd part. The document defines the even signal component and the odd signal component separately, but the equations for these components are missing from the supplied text.",
+    "keywords": [
+      "Even-Odd Decomposition of an Arbitrary Sequence"
+    ],
+    "concepts": [
+      "Even-Odd Decomposition of an Arbitrary Sequence"
+    ],
+    "duration_seconds": 28.299999999999997,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_be867f0f472044dfba8fcf146a0168cf.mp4",
+    "title": "Energy Signals: Finite Energy Condition",
+    "course": "generated",
+    "src": "/videos/notespark_be867f0f472044dfba8fcf146a0168cf.mp4",
+    "description": "A signal is an energy signal if and only if its energy E is finite, i.e. 0 < E < ∞. The average power of an energy signal is zero. The document illustrates this with an example signal whose energy is computed using the sum of an infinite geometric progression for r < 1, giving E = 16/15. Its average power is P = 0, and since the average power is zero while E is finite, the signal is classified as an energy signal. The example signal's expression is not fully preserved in the supplied text.",
+    "keywords": [
+      "Energy Signal: Finite Energy Condition 0 < E < ∞"
+    ],
+    "concepts": [
+      "Energy Signal: Finite Energy Condition 0 < E < ∞"
+    ],
+    "duration_seconds": 30.0,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_0e11e195d905466bbc3604c6bbfaa4a7.mp4",
+    "title": "Doping Silicon into n-Type and p-Type Semiconductors",
+    "course": "generated",
+    "src": "/videos/notespark_0e11e195d905466bbc3604c6bbfaa4a7.mp4",
+    "description": "The conductivity of a semiconductor can be modified by introducing controlled amounts of impurities, a process called doping. A pentavalent impurity added to silicon provides additional electrons for conduction, producing an n-type semiconductor in which electrons are the majority carriers and holes are the minority carriers. A trivalent impurity makes holes the majority carriers, producing a p-type semiconductor. Although the majority-carrier concentrations differ, both doped types remain approximately electrically neutral overall.",
+    "keywords": [
+      "Doping of Silicon into n-Type and p-Type Semiconductors"
+    ],
+    "concepts": [
+      "Doping of Silicon into n-Type and p-Type Semiconductors"
+    ],
+    "duration_seconds": 29.533333333333335,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_d9c37255b7b44a30b21874796769b273.mp4",
+    "title": "Forward Bias Operation of a PN Junction",
+    "course": "generated",
+    "src": "/videos/notespark_d9c37255b7b44a30b21874796769b273.mp4",
+    "description": "A PN junction is forward biased when the p-type side is connected to a higher electrical potential than the n-type side. Forward bias reduces the junction's potential barrier and generally narrows the depletion region, allowing greater injection of majority carriers across the junction. As a result, the diode current increases rapidly as the applied forward voltage increases.",
+    "keywords": [
+      "Forward Bias Operation of a PN Junction"
+    ],
+    "concepts": [
+      "Forward Bias Operation of a PN Junction"
+    ],
+    "duration_seconds": 23.8,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_276da0e2441b47e8970ee23310780cf0.mp4",
+    "title": "Ideal Diode Current Equation (Shockley Model)",
+    "course": "generated",
+    "src": "/videos/notespark_276da0e2441b47e8970ee23310780cf0.mp4",
+    "description": "Under ideal assumptions, the diode current is described by I = I_S(e^(V_D/(n V_T)) - 1), where I_S is the reverse saturation current, V_D is the diode voltage, n is the ideality factor, and V_T is the thermal voltage. The equation models how the diode current depends exponentially on the applied diode voltage.",
+    "keywords": [
+      "Ideal Diode Current Equation (Shockley Model)"
+    ],
+    "concepts": [
+      "Ideal Diode Current Equation (Shockley Model)"
+    ],
+    "duration_seconds": 25.46666666666667,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_4ff503d3b5d646b694c12ba8e0c29693.mp4",
+    "title": "Excess-3 Code Encoding Procedure",
+    "course": "generated",
+    "src": "/videos/notespark_4ff503d3b5d646b694c12ba8e0c29693.mp4",
+    "description": "The Excess-3 code is a nonweighted decimal code obtained from the corresponding 4-bit binary value after adding 3 to each decimal digit. The document notes that the maximum digit is 9, so 9 + 3 = 12 (1100 in binary) is the largest value that must be represented. Procedure: (1) write each decimal digit of the number; (2) add 3 to each digit; (3) convert each sum to its 4-bit binary equivalent; (4) concatenate the groups. Example 2.3: for (367)10 the digits 3, 6, 7 become sums 6, 9, 10, giving 0110 1001 1010. Example 2.4: for (58.43)10 the digits 5, 8, 4, 3 become sums 8, 11, 7, 6, giving 1000 1011 0111 0110, so the result is 10001011.01110110. The document's final line labels this result as (367)10, which appears to be a labeling error because the converted number is (58.43)10.",
+    "keywords": [
+      "Excess-3 Code Encoding Procedure"
+    ],
+    "concepts": [
+      "Excess-3 Code Encoding Procedure"
+    ],
+    "duration_seconds": 26.666666666666668,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_8034ec7e872847038be04d491f6faa89.mp4",
+    "title": "Self-Complementary Excess-3 Code",
+    "course": "generated",
+    "src": "/videos/notespark_8034ec7e872847038be04d491f6faa89.mp4",
+    "description": "Excess-3 is described as a self-complementary code, like the 8-4-2-1 and 2421 codes mentioned in the document. This means the 9's complement of a decimal number is obtained directly from its Excess-3 code by changing every 1 to 0 and every 0 to 1. The document states that this property helps considerably in performing subtraction operations in digital systems.",
+    "keywords": [
+      "Self-Complementary Property of the Excess-3 Code"
+    ],
+    "concepts": [
+      "Self-Complementary Property of the Excess-3 Code"
+    ],
+    "duration_seconds": 28.266666666666666,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_2aac7351fad94a9f8929f21bbceb76c7.mp4",
+    "title": "PN Junction Formation and Built-in Barrier",
+    "course": "generated",
+    "src": "/videos/notespark_2aac7351fad94a9f8929f21bbceb76c7.mp4",
+    "description": "A PN junction is formed when p-type and n-type regions meet within a continuous semiconductor crystal. Because carrier concentrations differ across the junction, electrons diffuse from the n-type region toward the p-type region, while holes diffuse in the opposite direction. As electrons and holes recombine near the junction, a depletion region depleted of mobile charge carriers develops. The uncovered ionized donor and acceptor atoms create an electric field and an internal potential barrier, and this field produces a drift tendency that opposes further majority-carrier diffusion. At thermal equilibrium, the net current across the junction is zero because the diffusion and drift contributions balance.",
+    "keywords": [
+      "PN Junction Formation, Depletion Region, and Built-in Potential Barrier"
+    ],
+    "concepts": [
+      "PN Junction Formation, Depletion Region, and Built-in Potential Barrier"
+    ],
+    "duration_seconds": 27.0,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_lesson_9df07cff48a14cad9def92a03fdeef39.mp4",
+    "title": "Lesson: new test.docx",
+    "course": "generated",
+    "src": "/videos/notespark_lesson_9df07cff48a14cad9def92a03fdeef39.mp4",
+    "description": "5 chapters • 0 newly generated • 5 reused from library",
+    "keywords": [
+      "Lesson: new test.docx"
+    ],
+    "concepts": [
+      "Lesson: new test.docx"
+    ],
+    "duration_seconds": 0,
+    "scene_count": 0,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_lesson_db243386874748cbab7e7f7b18303910.mp4",
+    "title": "Lesson: new test.docx",
+    "course": "generated",
+    "src": "/videos/notespark_lesson_db243386874748cbab7e7f7b18303910.mp4",
+    "description": "5 chapters • 0 newly generated • 5 reused from library",
+    "keywords": [
+      "Lesson: new test.docx"
+    ],
+    "concepts": [
+      "Lesson: new test.docx"
+    ],
+    "duration_seconds": 0,
+    "scene_count": 0,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_lesson_46d2ce7f949b4479aed2004055c0410e.mp4",
+    "title": "Lesson: new test.docx",
+    "course": "generated",
+    "src": "/videos/notespark_lesson_46d2ce7f949b4479aed2004055c0410e.mp4",
+    "description": "5 chapters • 0 newly generated • 5 reused from library",
+    "keywords": [
+      "Lesson: new test.docx"
+    ],
+    "concepts": [
+      "Lesson: new test.docx"
+    ],
+    "duration_seconds": 0,
+    "scene_count": 0,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_lesson_88a56635bb2f42c0b44d5f1dea048588.mp4",
+    "title": "Lesson: digital_electronics test.docx",
+    "course": "generated",
+    "src": "/videos/notespark_lesson_88a56635bb2f42c0b44d5f1dea048588.mp4",
+    "description": "3 chapters • 0 newly generated • 3 reused from library",
+    "keywords": [
+      "Lesson: digital_electronics test.docx"
+    ],
+    "concepts": [
+      "Lesson: digital_electronics test.docx"
+    ],
+    "duration_seconds": 0,
+    "scene_count": 0,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_870d74728a56493faf339005b5a0a01e.mp4",
+    "title": "States of Matter and Their Physical Properties",
+    "course": "generated",
+    "src": "/videos/notespark_870d74728a56493faf339005b5a0a01e.mp4",
+    "description": "The document classifies matter into three states. Mass is described as a measure of matter. Solids have a definite volume and a definite shape. Liquids have a definite volume but no definite shape; they take the shape of their container. Gases have neither a definite volume nor a definite shape. The source text is partly garbled by OCR, so only these core definitions are stated with confidence.",
+    "keywords": [
+      "States of Matter and Their Physical Properties"
+    ],
+    "concepts": [
+      "States of Matter and Their Physical Properties"
+    ],
+    "duration_seconds": 36.1,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_258b0ea3c07f4cde8104de9ab51a1cb4.mp4",
+    "title": "Electrostatic Force as the Basis of Chemical Bonding",
+    "course": "generated",
+    "src": "/videos/notespark_258b0ea3c07f4cde8104de9ab51a1cb4.mp4",
+    "description": "The document states that in all types of chemical bonding, an electrostatic (Coulombic) force acts between atoms. Bonding is linked to the valence electrons of atoms. Chemical bonds are classified into types such as ionic, covalent, metallic, and van der Waals bonding. The classification and the electrostatic-force statement are the foundation for the individual bonding types that follow.",
+    "keywords": [
+      "Electrostatic Force as the Basis of Chemical Bonding"
+    ],
+    "concepts": [
+      "Electrostatic Force as the Basis of Chemical Bonding"
+    ],
+    "duration_seconds": 29.299999999999997,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_f610a7d9066541549e1f4ef08f88a944.mp4",
+    "title": "Valence Electrons, Groups, and Ionic Bonding",
+    "course": "generated",
+    "src": "/videos/notespark_f610a7d9066541549e1f4ef08f88a944.mp4",
+    "description": "The document uses the periodic table to relate element groups to bonding behavior. Group 1A (alkali metals) and Group 7A (halogens, e.g., F) are referenced as the elements that combine to form ionic solids such as NaCl and KCl. Noble gases (He, Ne, Ar) belong to the group whose valence shells are complete, which is why they have little tendency to form compounds. The valence electron count determines how an element bonds.",
+    "keywords": [
+      "Periodic Table Groups, Valence Electrons, and Noble Gas Stability"
+    ],
+    "concepts": [
+      "Periodic Table Groups, Valence Electrons, and Noble Gas Stability"
+    ],
+    "duration_seconds": 23.3,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_299eb6862c114a848611746051f91fe6.mp4",
+    "title": "Ionic Bonding and the NaCl Example",
+    "course": "generated",
+    "src": "/videos/notespark_299eb6862c114a848611746051f91fe6.mp4",
+    "description": "Ionic bonding is the bonding type formed between electropositive Group 1A metals and electronegative Group 7A elements, producing ionic solids such as NaCl and KCl. NaCl is used in the document as the typical example of an ionic bond. The electrostatic attraction between the resulting oppositely charged ions holds the solid together. The document contrasts ionic bonding with covalent bonding.",
+    "keywords": [
+      "Ionic Bonding and the NaCl Example"
+    ],
+    "concepts": [
+      "Ionic Bonding and the NaCl Example"
+    ],
+    "duration_seconds": 29.266666666666666,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_5da866365de840fda4417897982559e9.mp4",
+    "title": "Covalent Bonding by Shared Valence Electrons",
+    "course": "generated",
+    "src": "/videos/notespark_5da866365de840fda4417897982559e9.mp4",
+    "description": "In covalent bonding, atoms form bonds by sharing outer (valence) electrons rather than transferring them. The document cites Group 4A elements such as silicon and germanium, and compound semiconductors such as GaAs (Groups 3-5), as covalently bonded materials. A covalent bond is described as the process in which electron sharing holds the atoms together. The document provides a comparison of covalent and ionic bonding.",
+    "keywords": [
+      "Covalent Bonding by Shared Valence Electrons"
+    ],
+    "concepts": [
+      "Covalent Bonding by Shared Valence Electrons"
+    ],
+    "duration_seconds": 31.8,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_lesson_573e7af0912a4de3a2d068f1947bfe3c.mp4",
+    "title": "Lesson: ECE 524... Prof O.... 1.pdf",
+    "course": "generated",
+    "src": "/videos/notespark_lesson_573e7af0912a4de3a2d068f1947bfe3c.mp4",
+    "description": "5 chapters • 5 newly generated • 0 reused from library",
+    "keywords": [
+      "Lesson: ECE 524... Prof O.... 1.pdf"
+    ],
+    "concepts": [
+      "Lesson: ECE 524... Prof O.... 1.pdf"
+    ],
+    "duration_seconds": 0,
+    "scene_count": 15,
+    "source": "generated"
+  }
+]

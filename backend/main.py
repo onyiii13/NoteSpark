@@ -1,14 +1,16 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 import pymupdf as fitz
 from docx import Document
 from PIL import Image
-
+from urllib.parse import unquote
 import io
 import re
+from urllib.parse import urlsplit
 
 import pytesseract
+import subprocess
 
 from pathlib import Path
 import uuid
@@ -25,9 +27,20 @@ from gemini_concepts import extract_concepts_with_gemini
 from animation_planner import create_animation_plans
 
 from gemini_animation_planner import create_gemini_animation_plan
+from claude_animation_planner import generate_animation_scenes
+from anthropic import AnthropicError
+from remotion_video_renderer import render_remotion_video
+from video_retrieval import search_videos
+from video_library import (
+    get_public_video_url,
+    load_library,
+    remove_generated_video,
+    register_generated_video,
+    register_saved_generated_video,
+)
 
 BASE_DIR = Path(__file__).resolve().parent
-
+GENERATED_VIDEO_DIR = Path(__file__).resolve().parent / "generated_videos"
 IMAGE_OUTPUT_DIR = BASE_DIR / "extracted_images"
 IMAGE_OUTPUT_DIR.mkdir(exist_ok=True)
 
@@ -95,11 +108,17 @@ app = FastAPI(title="NoteSpark Backend")
 
 VIDEO_DIR = Path(__file__).resolve().parent / "generated_videos"
 VIDEO_DIR.mkdir(parents=True, exist_ok=True)
+FRONTEND_VIDEO_DIR = BASE_DIR.parent / "frontend" / "videos"
 
 app.mount(
     "/videos",
     StaticFiles(directory=str(VIDEO_DIR)),
     name="videos"
+)
+app.mount(
+    "/library-videos",
+    StaticFiles(directory=str(FRONTEND_VIDEO_DIR)),
+    name="library-videos"
 )
 
 # --------------------------------------------------
@@ -277,37 +296,44 @@ async def process_document(
     # DOCX PROCESSING
     # ----------------------------------------------
 
+    
     elif (
         content_type
         == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
     ):
 
-        document = Document(
-            io.BytesIO(file_data)
-        )
+        document = Document(io.BytesIO(file_data))
 
-
-        paragraphs = []
-
+        units = []
 
         for paragraph in document.paragraphs:
 
-            if paragraph.text.strip():
+            text = paragraph.text.strip()
 
-                paragraphs.append(
-                    paragraph.text
-                )
+            if not text:
+                continue
 
+            # Normalize line endings.
+            text = text.replace("\r\n", "\n").replace("\r", "\n")
 
-        units = [
-            {
-                "unit_number": index,
-                "unit_type": "paragraph",
-                "text": paragraph,
-                "extraction_method": "docx_text"
-            }
-            for index, paragraph in enumerate(paragraphs, start=1)
-        ]
+            # Split only on blank-line boundaries.
+            # Do not split every line, since equations and
+            # explanations may belong together.
+            blocks = re.split(r"\n\s*\n+", text)
+
+            for block in blocks:
+
+                block = block.strip()
+
+                if not block:
+                    continue
+
+                units.append({
+                    "unit_number": len(units) + 1,
+                    "unit_type": "paragraph",
+                    "text": block,
+                    "extraction_method": "docx_text"
+                })
 
         return standardize_content(
             filename=filename,
@@ -316,6 +342,8 @@ async def process_document(
             images=[],
             warnings=[]
         )
+
+        
 
     # ----------------------------------------------
     # IMAGE PROCESSING
@@ -485,3 +513,639 @@ def generate_concept_video(concept: dict = Body(...)):
             status_code=500,
             detail=f"Video generation failed: {error}"
         )
+
+
+# --------------------------------------------------
+# Claude -> Remotion scene planning (does not render)
+# --------------------------------------------------
+@app.post("/generate-animation-scenes")
+def generate_animation_scenes_endpoint(concept: dict = Body(...)):
+    try:
+        plan = generate_animation_scenes(concept)
+        return {"status": "success", "scene_data": plan}
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
+    except AnthropicError as error:
+        print("Claude API error:", type(error).__name__)
+        raise HTTPException(status_code=502, detail="Claude animation planning service unavailable.")
+    except RuntimeError as error:
+        print("Claude configuration error:", str(error))
+        raise HTTPException(status_code=500, detail="Claude animation planner is not configured.")
+
+
+# --------------------------------------------------
+# Claude -> validated scene plan -> Remotion MP4
+# --------------------------------------------------
+@app.post("/generate-remotion-video")
+def generate_remotion_video_endpoint(concept: dict = Body(...)):
+    try:
+        plan = generate_animation_scenes(concept)
+        result = render_remotion_video(plan)
+        return {
+            "status": "success",
+            "title": plan["title"],
+            "scene_data": plan,
+            "video": result,
+        }
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
+    except AnthropicError as error:
+        print("Claude API error:", type(error).__name__)
+        raise HTTPException(
+            status_code=502,
+            detail="Claude animation planning service unavailable.",
+        )
+    except RuntimeError as error:
+        print("Remotion generation error:", str(error))
+        raise HTTPException(status_code=500, detail=str(error))
+
+# --------------------------------------------------
+# Stage 5G: document -> concepts -> narrated videos
+# --------------------------------------------------
+
+@app.get("/generated-videos")
+def list_generated_videos(request: Request):
+    """List generated videos that are present in the shared library."""
+    try:
+        videos = []
+
+        for item in load_library():
+            if item.get("source") != "generated":
+                continue
+
+            video_url = get_public_video_url(item)
+
+            if not video_url:
+                continue
+
+            videos.append({
+                **item,
+                "video_url": video_url,
+            })
+
+        return {
+            "status": "success",
+            "video_count": len(videos),
+            "videos": videos,
+        }
+
+    except Exception as exc:
+        print("Failed to list generated videos:", repr(exc), flush=True)
+
+        raise HTTPException(
+            status_code=500,
+            detail="Could not retrieve generated videos."
+        ) from exc
+
+
+
+@app.delete("/generated-videos/{video_id}")
+def delete_generated_video(video_id: str, request: Request):
+    """Remove a generated video from the catalogue, retaining its MP4 file."""
+    origin = request.headers.get("origin")
+    if origin and origin != "null":
+        try:
+            origin_host = urlsplit(origin).hostname
+        except ValueError:
+            origin_host = None
+        if origin_host not in {"localhost", "127.0.0.1", "::1"}:
+            raise HTTPException(
+                status_code=403,
+                detail="Generated videos can only be deleted from the local NoteSpark app.",
+            )
+
+    try:
+        if not remove_generated_video(video_id):
+            raise HTTPException(
+                status_code=404,
+                detail="Generated video was not found.",
+            )
+        return {"status": "success", "deleted_id": video_id}
+    except OSError as error:
+        print("Generated video library delete failed:", repr(error), flush=True)
+        raise HTTPException(
+            status_code=500,
+            detail="Generated video could not be removed from the library.",
+        ) from error
+
+
+@app.post("/register-generated-videos")
+async def register_saved_generated_videos(videos: list[dict] = Body(...)):
+    """Import browser-saved generated videos into the shared search library."""
+    for item in videos:
+        try:
+            register_saved_generated_video(item)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except OSError as exc:
+            print("Saved video library sync failed:", repr(exc), flush=True)
+            raise HTTPException(
+                status_code=500,
+                detail="A saved video could not be added to the library.",
+            ) from exc
+
+    return {"status": "success", "registered_count": len(videos)}
+
+
+# @app.post("/generate-animation-video")
+
+
+import subprocess
+import tempfile
+import uuid
+from pathlib import Path
+
+
+def combine_video_files(video_paths, output_dir):
+    """Normalize and combine chapter videos into one MP4."""
+
+    if not video_paths:
+        raise ValueError("No video files were supplied.")
+
+    output_dir = Path(output_dir).resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_path = output_dir / f"notespark_lesson_{uuid.uuid4().hex}.mp4"
+
+    with tempfile.TemporaryDirectory(prefix="notespark_merge_") as temp:
+        temp_dir = Path(temp)
+        normalized = []
+
+        for index, original in enumerate(video_paths):
+            original = Path(original).resolve()
+            if not original.is_file():
+                raise FileNotFoundError(str(original))
+
+            normalized_path = temp_dir / f"chapter_{index:03d}.mp4"
+
+            # Normalize video and audio for reliable concatenation.
+            command = [
+                "ffmpeg", "-y",
+                "-i", str(original),
+                "-f", "lavfi",
+                "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
+                "-map", "0:v:0",
+                "-map", "0:a:0?",
+                "-map", "1:a:0",
+                "-vf",
+                "scale=1280:720:force_original_aspect_ratio=decrease,"
+                "pad=1280:720:(ow-iw)/2:(oh-ih)/2,"
+                "setsar=1,fps=30,format=yuv420p",
+                "-c:v", "libx264",
+                "-preset", "veryfast",
+                "-crf", "22",
+                "-c:a", "aac",
+                "-ar", "48000",
+                "-ac", "2",
+                "-shortest",
+                str(normalized_path),
+            ]
+
+            # Use the original audio when present. Otherwise,
+            # substitute silence rather than mixing two tracks.
+            probe = subprocess.run(
+                [
+                    "ffprobe", "-v", "error",
+                    "-select_streams", "a:0",
+                    "-show_entries", "stream=index",
+                    "-of", "csv=p=0",
+                    str(original),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+            has_audio = bool(probe.stdout.strip())
+
+            if has_audio:
+                command = [
+                    "ffmpeg", "-y",
+                    "-i", str(original),
+                    "-map", "0:v:0",
+                    "-map", "0:a:0",
+                    "-vf",
+                    "scale=1280:720:force_original_aspect_ratio=decrease,"
+                    "pad=1280:720:(ow-iw)/2:(oh-ih)/2,"
+                    "setsar=1,fps=30,format=yuv420p",
+                    "-c:v", "libx264",
+                    "-preset", "veryfast",
+                    "-crf", "22",
+                    "-c:a", "aac",
+                    "-ar", "48000",
+                    "-ac", "2",
+                    str(normalized_path),
+                ]
+
+            subprocess.run(
+                command,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            normalized.append(normalized_path)
+
+        concat_file = temp_dir / "chapters.txt"
+        concat_file.write_text(
+            "\n".join(
+                f"file '{path.as_posix()}'"
+                for path in normalized
+            ),
+            encoding="utf-8",
+        )
+
+        subprocess.run(
+            [
+                "ffmpeg", "-y",
+                "-f", "concat",
+                "-safe", "0",
+                "-i", str(concat_file),
+                "-c", "copy",
+                "-movflags", "+faststart",
+                str(output_path),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+
+    return output_path
+
+
+def resolve_video_path(video_url):
+    """Convert a backend-served video URL to a safe local file path."""
+
+    if not isinstance(video_url, str):
+        raise ValueError("Invalid video URL.")
+
+    if video_url.startswith("/library-videos/"):
+        root = FRONTEND_VIDEO_DIR.resolve()
+        relative = unquote(
+            video_url.removeprefix("/library-videos/")
+        )
+
+    elif video_url.startswith("/videos/"):
+        root = GENERATED_VIDEO_DIR.resolve()
+        relative = unquote(
+            video_url.removeprefix("/videos/")
+        )
+
+    else:
+        raise ValueError(f"Unsupported video URL: {video_url}")
+
+    path = (root / relative).resolve()
+
+    try:
+        path.relative_to(root)
+    except ValueError:
+        raise ValueError("Video path is outside the allowed directory.")
+
+    if not path.is_file():
+        raise FileNotFoundError(f"Video file not found: {path}")
+
+    return path
+
+@app.post("/generate-document-video")
+async def generate_document_video(
+    file: UploadFile = File(...),
+    max_concepts: int = 20,
+):
+    """Upload a document and render one narrated MP4 per selected concept.
+
+    Each concept may trigger a Claude request and video render.
+    """
+    if not 1 <= max_concepts <= 20:
+        raise HTTPException(status_code=422, detail="max_concepts must be between 1 and 20.")
+
+    # Reuse the tested upload/extraction implementation and response schema.
+    document_data = await process_document(file)
+    if not document_data.get("content", {}).get("text", "").strip():
+        raise HTTPException(status_code=422, detail="No readable text was found in the document.")
+
+    try:
+        segmentation = extract_concepts_with_gemini(document_data)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except Exception as exc:
+        print("Document segmentation failed:", repr(exc), flush=True)
+        raise HTTPException(status_code=502, detail="Concept segmentation failed.") from exc
+
+    concepts = segmentation.get("concepts") if isinstance(segmentation, dict) else None
+    if not isinstance(concepts, list) or not concepts:
+        raise HTTPException(status_code=422, detail="No concepts were returned by segmentation.")
+
+    videos = []
+    video_paths = []
+    generated_video_count = 0
+    matched_video_ids = set()
+    for concept in concepts[:max_concepts]:
+        if not isinstance(concept, dict):
+            raise HTTPException(status_code=502, detail="Segmentation returned an invalid concept.")
+
+        query = "\n".join(
+            value.strip()
+            for value in (concept.get("title"), concept.get("explanation"))
+            if isinstance(value, str) and value.strip()
+        )
+
+        # Search for a relevant, previously generated lesson.
+        matches = search_videos(query, top_k=3)
+
+        selected_match = None
+        minimum_similarity = 0.35  # Initial threshold; tune after testing.
+
+        for match in matches:
+            video_id = match.get("id")
+            similarity = match.get("similarity", 0)
+
+            if (
+                video_id in matched_video_ids
+                or not isinstance(similarity, (int, float))
+                or similarity < minimum_similarity
+            ):
+                continue
+
+            video_url = get_public_video_url(match)
+
+            if not video_url:
+                continue
+
+            selected_match = {
+                "concept_id": concept.get("concept_id"),
+                "concept_title": concept.get("title"),
+                "scene_title": match.get("title"),
+                "source": "library",
+                "video_id": video_id,
+                "similarity": similarity,
+                "description": match.get("description", ""),
+                "search_details": match.get("search_details", ""),
+                "video": {
+                    "video_url": video_url,
+                    "duration_seconds": match.get("duration_seconds", 0),
+                    "scene_count": match.get("scene_count", 0),
+                },
+            }
+
+            break
+
+        if selected_match is not None:
+            videos.append(selected_match)
+
+            video_paths.append(
+                resolve_video_path(
+                    selected_match["video"]["video_url"]
+                )
+            )
+
+            matched_video_ids.add(
+                selected_match["video_id"]
+            )
+
+            continue
+
+
+        try:
+            scene_plan = generate_animation_scenes(concept)
+            video = render_remotion_video(scene_plan)
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Could not generate concept {concept.get('concept_id', 'unknown')}: {exc}",
+            ) from exc
+        except AnthropicError as exc:
+            print("Claude error:", repr(exc), flush=True)
+            raise HTTPException(status_code=502, detail="Claude scene planning failed.") from exc
+        except RuntimeError as exc:
+            print("Video rendering error:", repr(exc), flush=True)
+            raise HTTPException(status_code=500, detail="Video rendering failed.") from exc
+
+        try:
+            register_generated_video(video, concept, scene_plan["title"])
+        except (OSError, ValueError) as exc:
+            print("Generated video library update failed:", repr(exc), flush=True)
+            raise HTTPException(
+                status_code=500,
+                detail="The video was generated but could not be added to the library.",
+            ) from exc
+
+        
+        videos.append({
+            "concept_id": concept.get("concept_id"),
+            "concept_title": concept.get("title"),
+            "scene_title": scene_plan["title"],
+            "source": "generated",
+            "video": video,
+        })
+
+        # Include this generated clip in the final video.
+        video_paths.append(
+            resolve_video_path(video["video_url"])
+        )
+        matched_video_ids.add(
+            f"generated-{video['filename']}"
+        )
+        generated_video_count += 1
+
+    # The for loop has finished.
+    # Combine ALL selected clips into ONE video.
+    if not video_paths:
+        raise HTTPException(
+            status_code=422,
+            detail="No videos were selected for the final lesson."
+        )
+    # Remove repeated video files while preserving chapter order.
+    video_paths = list(dict.fromkeys(video_paths))
+    print("VIDEOS TO COMBINE:", video_paths, flush=True)
+
+    try:
+        final_path = combine_video_files(
+            video_paths,
+            GENERATED_VIDEO_DIR
+        )
+
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        print("Final video composition failed:", repr(exc), flush=True)
+
+        if isinstance(exc, subprocess.CalledProcessError):
+            print("FFmpeg STDERR:", exc.stderr, flush=True)
+
+        raise HTTPException(
+            status_code=500,
+            detail="Could not combine the lesson videos."
+        ) from exc
+
+    final_video = {
+        "filename": final_path.name,
+        "video_url": f"/videos/{final_path.name}",
+    }
+
+    return {
+        "status": "success",
+        "document": segmentation.get(
+            "document",
+            document_data.get("document")
+        ),
+        "concept_count": len(concepts),
+        "included_concept_count": min(len(concepts), max_concepts),
+        "video_count": 1,
+        "generated_video_count": generated_video_count,
+        "reused_video_count": len(videos) - generated_video_count,
+        "video": final_video,
+        "chapters": videos,
+    }
+@app.post("/render-scene-plan")
+async def render_scene_plan(payload: dict):
+    """
+    Render an existing animation scene plan into a video.
+
+    Accepts either:
+    1. A scene plan directly.
+    2. A response containing a "scene_data" property.
+    """
+
+    scene_plan = payload.get("scene_data", payload)
+
+    if not isinstance(scene_plan, dict):
+        raise HTTPException(
+            status_code=422,
+            detail="Scene plan must be a JSON object."
+        )
+
+    if not isinstance(scene_plan.get("scenes"), list) or not scene_plan["scenes"]:
+        raise HTTPException(
+            status_code=422,
+            detail="Scene plan must contain a non-empty scenes list."
+        )
+
+    try:
+        video = render_remotion_video(scene_plan)
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=str(exc)
+        ) from exc
+
+    except RuntimeError as exc:
+        print("Scene rendering failed:", repr(exc), flush=True)
+
+        raise HTTPException(
+            status_code=500,
+            detail="Video rendering failed."
+        ) from exc
+
+    return {
+        "status": "success",
+        "scene_title": scene_plan.get("title"),
+        "scene_count": len(scene_plan["scenes"]),
+        "video": video
+    }
+@app.post("/test-animations")
+def test_animations():
+    scene_plan = {
+        "title": "NoteSpark Animation Test",
+        "fps": 30,
+        "scenes": [
+            {
+                "id": "animation_test",
+                "duration": 6,
+                "background": "#101827",
+                "narration": (
+                    "This scene demonstrates highlighting "
+                    "and pulsing animations."
+                ),
+                "elements": [
+                    {
+                        "type": "text",
+                        "content": "Animation Test",
+                        "x": 10,
+                        "y": 8,
+                        "width": 80,
+                        "fontSize": 54,
+                        "color": "#ffffff",
+                        "animation": "fade_in",
+                    },
+                    {
+                        "type": "circle",
+                        "x": 20,
+                        "y": 38,
+                        "width": 15,
+                        "color": "#38bdf8",
+                        "animation": "pulse",
+                        "delay": 1,
+                    },
+                    {
+                        "type": "rectangle",
+                        "x": 55,
+                        "y": 38,
+                        "width": 22,
+                        "height": 20,
+                        "color": "#f59e0b",
+                        "animation": "highlight",
+                        "delay": 2,
+                    },
+                    {
+                        "type": "svg",
+                        "x": 12,
+                        "y": 60,
+                        "width": 70,
+                        "height": 28,
+                        "viewBox": "0 0 500 150",
+                        "lines": [
+                            {
+                                "x1": 40,
+                                "y1": 75,
+                                "x2": 460,
+                                "y2": 75,
+                                "stroke": "#64748b",
+                                "strokeWidth": 4
+                            }
+                        ],
+                        "animation": "flow",
+                        "delay": 1,
+                        "color": "#38bdf8",
+                        "flowPoints": [
+                            {"x": 40, "y": 75},
+                            {"x": 460, "y": 75}
+                        ],
+                        "flowDuration": 2,
+                        "flowRadius": 9
+                    },
+                    {
+                        "type": "svg",
+                        "x": 20,
+                        "y": 35,
+                        "width": 60,
+                        "height": 30,
+                        "viewBox": "0 0 500 200",
+                        "arrows": [
+                            {
+                                "x1": 400,
+                                "y1": 100,
+                                "x2": 100,
+                                "y2": 100,
+                                "stroke": "#facc15",
+                                "strokeWidth": 5,
+                                "headSize": 18
+                            }
+                        ],
+                        "animation": "fade_in"
+                    }
+                ],
+            }
+        ],
+    }
+
+    try:
+        video = render_remotion_video(scene_plan)
+
+        return {
+            "status": "success",
+            "video": video,
+        }
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=str(exc),
+        ) from exc

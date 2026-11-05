@@ -8,6 +8,21 @@
         root.classList.remove("dark");
     }
 
+    document.querySelectorAll("#profile-button, [data-account-menu-button]").forEach(button => {
+        button.querySelectorAll("img").forEach(image => image.remove());
+
+        let icon = button.querySelector(".material-symbols-outlined");
+        if (!icon) {
+            icon = document.createElement("span");
+            button.append(icon);
+        }
+        icon.className = "material-symbols-outlined text-primary text-lg";
+        icon.textContent = "person";
+        icon.setAttribute("aria-hidden", "true");
+        button.classList.add("flex", "items-center", "justify-center");
+        button.classList.remove("object-cover");
+    });
+
     const settingsButton = document.createElement("button");
     settingsButton.id = "theme-settings-button";
     settingsButton.type = "button";

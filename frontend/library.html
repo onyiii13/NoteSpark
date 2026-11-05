@@ -188,14 +188,10 @@
 </a>
 </nav>
 <div class="pt-6 border-t border-white/5 space-y-2">
-<a data-theme-settings-trigger class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" href="#">
-<span class="material-symbols-outlined">settings</span>
-<span class="font-manrope medium text-sm">Settings</span>
-</a>
-<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" href="#">
-<span class="material-symbols-outlined">help</span>
+<button data-help-trigger class="w-full flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all text-left" type="button">
+<span class="material-symbols-outlined" aria-hidden="true">help</span>
 <span class="font-manrope medium text-sm">Get Help</span>
-</a>
+</button>
 </div>
 </aside>
 <!-- Top App Bar Shell -->
@@ -296,6 +292,7 @@
 </nav>
 
 <script src="videos.js"></script>
+<script src="library-store.js"></script>
 <script>
 (function () {
   /* ------------------------------------------------------------------
@@ -303,38 +300,15 @@
      titles, durations, thumbnails, and player links stay in sync.
   ------------------------------------------------------------------ */
   var videosById = {};
-  window.VIDEOS.forEach(function (video) { videosById[video.id] = video; });
-
-  var videoLessons = window.VIDEOS
-    .filter(function (video) {
-      return video.course === 'digital-electronics'
-        || video.course === 'physical-electronics'
-        || video.course === 'circuit-theory';
-    })
-    .map(function (video) {
-      var minutes = Math.floor(video.duration / 60);
-      var seconds = ('0' + (video.duration % 60)).slice(-2);
-      return {
-        id: video.id,
-        cat: video.course === 'digital-electronics'
-          ? 'digital'
-          : video.course === 'physical-electronics' ? 'physical' : 'circuit',
-        art: video.art,
-        icon: video.icon,
-        title: video.title,
-        desc: video.desc,
-        time: minutes + ':' + seconds,
-        lesson: video.lesson,
-        thumbnail: video.thumbnail
-      };
-    });
-
+  var videoLessons = [];
   var LESSONS = [];
-  Array.prototype.push.apply(LESSONS, videoLessons);
+  if (window.NSLibrary && !window.NSLibrary.removeAllGeneratedFromAllUsers()) {
+    console.error('Some generated videos could not be removed from My Lessons browser storage.');
+  }
 
   var CATS = {
     circuit:  { label: 'Circuits',  cls: 'cat-circuit'  },
-    physical: { label: 'Physical',  cls: 'cat-physical' },
+    physical: { label: 'Physical', cls: 'cat-physical' },
     digital:  { label: 'Digital',   cls: 'cat-digital'  }
   };
 
@@ -384,15 +358,60 @@
     ]
   };
 
-  /* Interleave the courses so "Everything" shows a mix on page 1 */
-  var order = ['circuit', 'physical', 'digital'];
-  var byCat = {};
-  order.forEach(function (c) { byCat[c] = LESSONS.filter(function (l) { return l.cat === c; }); });
   var MIXED = [];
-  var maxPerCategory = order.reduce(function (max, category) {
-    return Math.max(max, byCat[category].length);
-  }, 0);
-  for (var i = 0; i < maxPerCategory; i++) order.forEach(function (c) { if (byCat[c][i]) MIXED.push(byCat[c][i]); });
+  var order = ['circuit', 'physical', 'digital'];
+  function rebuildMixed() {
+    var byCat = {};
+    order.forEach(function (category) {
+      byCat[category] = LESSONS.filter(function (lesson) { return lesson.cat === category; });
+    });
+    MIXED.length = 0;
+    var maxPerCategory = order.reduce(function (max, category) {
+      return Math.max(max, byCat[category].length);
+    }, 0);
+    for (var i = 0; i < maxPerCategory; i++) {
+      order.forEach(function (category) {
+        if (byCat[category][i]) MIXED.push(byCat[category][i]);
+      });
+    }
+  }
+
+  function syncVideoLessons() {
+    videosById = {};
+    window.VIDEOS.forEach(function (video) { videosById[video.id] = video; });
+    videoLessons = window.VIDEOS
+      .filter(function (video) {
+        return video.course === 'digital-electronics'
+          || video.course === 'physical-electronics'
+          || video.course === 'circuit-theory';
+      })
+      .map(function (video) {
+        var minutes = Math.floor((Number(video.duration) || 0) / 60);
+        var seconds = ('0' + ((Number(video.duration) || 0) % 60)).slice(-2);
+        var category = video.course === 'digital-electronics'
+          ? 'digital'
+          : video.course === 'physical-electronics' ? 'physical' : 'circuit';
+        return {
+          id: video.id,
+          cat: category,
+          art: typeof video.art === 'number' ? video.art : 0,
+          icon: video.icon || 'play_circle',
+          title: video.title || 'Generated video',
+          desc: video.desc || '',
+          time: minutes + ':' + seconds,
+          lesson: video.lesson || '',
+          thumbnail: video.thumbnail || ''
+        };
+      });
+    LESSONS = videoLessons.slice();
+    rebuildMixed();
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function (character) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
+    });
+  }
 
   var PAGE_SIZE = 9;
   var state = { cat: 'all', q: '', page: 1 };
@@ -408,31 +427,36 @@
     var c = CATS[l.cat];
     var video = videosById[l.id];
     var thumbnail = l.thumbnail || (video && video.thumbnail);
+    var safeTitle = escapeHTML(l.title);
+    var safeDescription = escapeHTML(l.desc);
+    var art = ART[l.cat];
     var thumbnailContent = thumbnail
-      ? '<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="' + thumbnail + '" alt="" aria-hidden="true" loading="lazy">'
-      : ART[l.cat][l.art];
+      ? '<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="' + escapeHTML(thumbnail) + '" alt="" aria-hidden="true" loading="lazy">'
+      : art[l.art] || art[0];
     return '' +
-      '<a class="lesson-card group relative block bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-highest transition-all duration-500 ' + c.cls + '" href="watch.html?id=' + l.id + '" aria-label="Watch ' + l.title.replace(/"/g, '&quot;') + '" data-category="' + l.cat + '">' +
-        '<div class="relative h-56 overflow-hidden lesson-thumb">' + thumbnailContent +
-          '<div class="lesson-badge absolute top-4 left-4 px-3 py-1 rounded text-[10px] font-bold tracking-widest uppercase">' + c.label + '</div>' +
-          '<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">' +
-            '<div class="lesson-play w-16 h-16 rounded-full flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-transform">' +
-              '<span class="material-symbols-outlined text-4xl" style="font-variation-settings: \'FILL\' 1;">play_arrow</span>' +
+      '<article class="relative">' +
+        '<a class="lesson-card group relative block bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-highest transition-all duration-500 ' + c.cls + '" href="watch.html?id=' + encodeURIComponent(l.id) + '" aria-label="Watch ' + safeTitle + '" data-category="' + l.cat + '" data-video-id="' + escapeHTML(l.id) + '">' +
+          '<div class="relative h-56 overflow-hidden lesson-thumb">' + thumbnailContent +
+            '<div class="lesson-badge absolute top-4 left-4 px-3 py-1 rounded text-[10px] font-bold tracking-widest uppercase">' + c.label + '</div>' +
+            '<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">' +
+              '<div class="lesson-play w-16 h-16 rounded-full flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-transform">' +
+                '<span class="material-symbols-outlined text-4xl" style="font-variation-settings: \'FILL\' 1;">play_arrow</span>' +
+              '</div>' +
             '</div>' +
           '</div>' +
-        '</div>' +
-        '<div class="p-6 relative">' +
-          '<div class="lesson-ring absolute -top-10 right-6 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">' +
-            '<span class="material-symbols-outlined">' + l.icon + '</span>' +
+          '<div class="p-6 relative">' +
+            '<div class="lesson-ring absolute -top-10 right-6 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">' +
+              '<span class="material-symbols-outlined">' + escapeHTML(l.icon) + '</span>' +
+            '</div>' +
+            '<h3 class="lesson-title text-xl font-space-grotesk font-bold text-on-surface mb-2 transition-colors">' + safeTitle + '</h3>' +
+            '<p class="text-sm text-on-surface-variant mb-6 line-clamp-2">' + safeDescription + '</p>' +
+            '<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-widest">' +
+              '<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-1">schedule</span> ' + escapeHTML(l.time) + '</span>' +
+              '<span class="lesson-accent">' + (l.lesson ? 'Lesson ' + escapeHTML(l.lesson) : '') + '</span>' +
+            '</div>' +
           '</div>' +
-          '<h3 class="lesson-title text-xl font-space-grotesk font-bold text-on-surface mb-2 transition-colors">' + l.title + '</h3>' +
-          '<p class="text-sm text-on-surface-variant mb-6 line-clamp-2">' + l.desc + '</p>' +
-          '<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-widest">' +
-            '<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-1">schedule</span> ' + l.time + '</span>' +
-            '<span class="lesson-accent">Lesson ' + l.lesson + '</span>' +
-          '</div>' +
-        '</div>' +
-      '</a>';
+        '</a>' +
+      '</article>';
   }
 
   function matches(l) {
@@ -477,6 +501,8 @@
       : '';
   }
 
+  syncVideoLessons();
+
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
       state.cat = chip.getAttribute('data-filter');
@@ -492,6 +518,7 @@
   document.getElementById('lesson-search-btn').addEventListener('click', runSearch);
 
   render();
+
 })();
 </script>
 <script src="webgl-background.js"></script>
@@ -499,4 +526,5 @@
 <script type="module" src="account-menu.js"></script>
 <script src="page-transition.js"></script>
 <script src="theme.js"></script>
+<script src="help.js"></script>
 </body></html>

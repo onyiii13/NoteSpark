@@ -153,14 +153,10 @@
 </a>
 </nav>
 <div class="pt-4 border-t border-outline-variant/10 space-y-2">
-<a data-theme-settings-trigger class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#">
-<span class="material-symbols-outlined">settings</span>
-<span class="text-sm font-medium">Settings</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#">
-<span class="material-symbols-outlined">help</span>
+<button data-help-trigger class="w-full flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg text-left" type="button">
+<span class="material-symbols-outlined" aria-hidden="true">help</span>
 <span class="text-sm font-medium">Get Help</span>
-</a>
+</button>
 </div>
 </aside>
 <!-- TopAppBar -->
@@ -257,6 +253,7 @@
 <!-- Background Decoration -->
 <div class="fixed top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
 <div class="fixed bottom-0 left-0 w-[300px] h-[300px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<script src="videos.js"></script>
 <script src="watch-history.js"></script>
 <script src="notifications.js"></script>
 <script src="theme.js"></script>
@@ -373,7 +370,8 @@ function renderHistory() {
     const rows = pageItems.map((item) => {
 const id = String(item.id);
 const title = escapeHtml(item?.title ?? "");
-const thumbnail = escapeHtml(item?.thumbnail ?? "");
+    const video = window.VIDEOS.find(video => video.id === id);
+    const thumbnail = escapeHtml(video?.thumbnail || item?.thumbnail || "");
 const watchedAtDate = new Date(Number(item?.watchedAt));
 const watchedAt = Number.isNaN(watchedAtDate.getTime())
     ? ""
@@ -507,4 +505,5 @@ onAuthStateChanged(auth, (user) => {
 });
 </script>
 <script src="page-transition.js"></script>
+<script src="help.js"></script>
 </body></html>

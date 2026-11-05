@@ -82,7 +82,8 @@
             },
         }
     </script>
-<style>
+    <script src="videos.js"></script>
+    <style>
         body { font-family: 'Manrope', sans-serif; background-color: #060e20; color: #dee5ff; }
         .font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
@@ -105,6 +106,11 @@
         .modal-backdrop {
             background: rgba(0,0,0,0.65);
             backdrop-filter: blur(12px);
+        }
+        html.light .course-description-card {
+            background: #ffffff;
+            border-color: rgba(15, 23, 42, 0.12);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
         }
     </style>
 </head>
@@ -144,14 +150,10 @@
 </a>
 </nav>
 <div class="pt-4 border-t border-outline-variant/10 space-y-2">
-<a data-theme-settings-trigger class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#">
-<span class="material-symbols-outlined" data-icon="settings">settings</span>
-<span class="text-sm font-manrope medium">Settings</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#">
+<button data-help-trigger class="w-full flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg text-left" type="button">
 <span class="material-symbols-outlined" data-icon="help">help</span>
 <span class="text-sm font-manrope medium">Get Help</span>
-</a>
+</button>
 </div>
 </aside>
 <!-- Main Content Canvas -->
@@ -176,8 +178,8 @@
 <div id="notification-dropdown" class="hidden absolute right-0 mt-3 w-80 max-w-[90vw] bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-[60]"></div>
 </div>
 <div class="relative" data-account-menu>
-<button aria-expanded="false" aria-label="Profile menu" class="h-8 w-8 rounded-full overflow-hidden border border-primary/20" data-account-menu-button type="button">
-<img alt="User profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional engineer in soft studio lighting with a focused expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNnSk-ASpgfW0vATQ5u7ssoZK2JUEEAK7s4lREcr8-wDOVtE3cJN4ng8sXu_iP9p0bL4jEGDlTkohVsCrloIMmMFom36S88A0LFI8ByJYJ-swlH-wFJEF0lGg0ApVdjgHx8DUmscd_aI5_TRA_6FPFQ4npr6wYSgxNVOHX7KWNGnW-Ia84mGYQrV4h1LxsUzxTEDils2JUx3AAjkwcsVi3tr7UWX54H3xCF13kq4La6nHKOENUI00X2z3XxwFoYN6Xj3EvPYUka6TZ"/>
+<button aria-expanded="false" aria-label="Profile menu" class="h-8 w-8 rounded-full border border-primary/20 bg-surface-container flex items-center justify-center" data-account-menu-button type="button">
+<span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">person</span>
 </button>
 <div class="hidden absolute right-0 mt-3 w-48 bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-[60]" data-account-menu-panel>
 <p class="hidden px-4 pt-3 text-xs text-error" data-auth-error></p>
@@ -198,12 +200,12 @@
 </div>
 <h2 class="text-2xl md:text-3xl font-space-grotesk font-bold mb-2 tracking-tight">Turn Your Notes into Videos</h2>
 <p class="text-on-surface-variant max-w-lg mb-2 font-manrope">Drag &amp; Drop your PDFs, school documents, or photos of your handwritten notes. We'll turn them into fun interactive videos to help you study!</p>
-<div class="text-xs text-slate-500 mb-4 font-manrope">PDF, DOC, DOCX, JPG or PNG • Maximum 20 MB</div>
+<div class="text-xs text-slate-500 mb-4 font-manrope">PDF, DOCX, JPG or PNG • Maximum 20 MB</div>
 <div class="flex items-center gap-6">
 <button id="upload-notes-btn" type="button" class="plasma-gradient px-8 py-3 rounded-lg font-bold text-on-primary shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
                                 Upload Notes
                             </button>
-                            <input id="document-file-input" type="file" class="hidden" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,image/png,image/jpeg,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                            <input id="document-file-input" type="file" class="hidden" accept=".pdf,.docx,.png,.jpg,.jpeg,image/png,image/jpeg,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
 <!-- <div class="flex items-center gap-3 bg-surface-container-highest px-4 py-3 rounded-lg border border-outline-variant/20">
 <span class="text-xs font-bold text-tertiary">ADD MORE EXPLANATION</span> 
 <div class="w-12 h-6 bg-tertiary/20 rounded-full relative p-1 cursor-pointer">
@@ -213,6 +215,23 @@
 </div>
 </div>
 </div>
+</section>
+<section id="generation-status" class="hidden max-w-5xl mx-auto w-full" aria-live="polite" role="status">
+  <div class="flex items-start gap-3 rounded-xl border border-primary/30 bg-surface-container/90 p-4 text-sm text-on-surface-variant">
+    <span id="generation-status-icon" class="material-symbols-outlined animate-spin text-primary" aria-hidden="true">progress_activity</span>
+    <p id="generation-status-message"></p>
+  </div>
+</section>
+<!-- Generated lessons from the current upload -->
+<section id="generated-lessons-section" class="hidden max-w-5xl mx-auto w-full scroll-mt-24" aria-live="polite">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div>
+      <span class="text-tertiary text-xs font-bold tracking-[0.2em] uppercase">Matched to your notes</span>
+      <h3 class="text-2xl md:text-3xl font-space-grotesk font-bold">Videos for This Material</h3>
+      <p id="generated-lessons-summary" class="text-sm text-on-surface-variant mt-1"></p>
+    </div>
+  </div>
+  <div id="generated-lessons-list" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
 </section>
 <!-- Recommended Bento Grid -->
 <section>
@@ -226,44 +245,20 @@
 </a>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<!-- Circuit Theory Card -->
-<div class="group relative bg-surface-container/85 backdrop-blur-md p-6 rounded-xl overflow-hidden hover:bg-surface-container border border-outline-variant/10 transition-colors">
-<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-tertiary/10 transition-colors"></div>
+<div class="course-description-card bg-surface-container/85 p-6 rounded-xl border border-outline-variant/10">
 <span class="material-symbols-outlined text-tertiary mb-4" data-icon="electric_bolt">electric_bolt</span>
-<h4 class="text-xl font-bold mb-2">Electric Circuits</h4>
-<p class="text-on-surface-variant text-sm mb-6">Learn how electricity flows through circuits with simple interactive diagrams.</p>
-<div class="flex items-center gap-4">
-<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
-<div class="h-full kinetic-gradient w-[75%] rounded-full shadow-[0_0_10px_rgba(253,147,61,0.5)]"></div>
+<h4 class="text-xl font-bold mb-2">Circuit Theory</h4>
+<p class="text-on-surface-variant text-sm">Understand voltage, current, resistance, network laws, and how to analyze electrical circuits.</p>
 </div>
-<span class="text-xs font-bold text-secondary">75% Done</span>
+<div class="course-description-card bg-surface-container/85 p-6 rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="memory">memory</span>
+<h4 class="text-xl font-bold mb-2">Physical Electronics</h4>
+<p class="text-on-surface-variant text-sm">Explore semiconductor materials, energy bands, electronic devices, and how their physical properties shape behavior.</p>
 </div>
-</div>
-<!-- Control Systems Card -->
-<div class="group relative bg-surface-container/85 backdrop-blur-md p-6 rounded-xl overflow-hidden hover:bg-surface-container border border-outline-variant/10 transition-colors">
-<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-primary/10 transition-colors"></div>
-<span class="material-symbols-outlined text-primary mb-4" data-icon="settings_input_component">settings_input_component</span>
-<h4 class="text-xl font-bold mb-2">How Things Move</h4>
-<p class="text-on-surface-variant text-sm mb-6">Explore how robots and machines are controlled using easy math tools.</p>
-<div class="flex items-center gap-4">
-<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
-<div class="h-full kinetic-gradient w-[32%] rounded-full shadow-[0_0_10px_rgba(253,147,61,0.5)]"></div>
-</div>
-<span class="text-xs font-bold text-secondary">32% Done</span>
-</div>
-</div>
-<!-- Microelectronics Card -->
-<div class="group relative bg-surface-container/85 backdrop-blur-md p-6 rounded-xl overflow-hidden hover:bg-surface-container border border-outline-variant/10 transition-colors">
-<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-secondary/10 transition-colors"></div>
-<span class="material-symbols-outlined text-secondary mb-4" data-icon="memory">memory</span>
-<h4 class="text-xl font-bold mb-2">Computer Chips</h4>
-<p class="text-on-surface-variant text-sm mb-6">Take a look inside your phone and see how tiny computer chips actually work.</p>
-<div class="flex items-center gap-4">
-<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
-<div class="h-full kinetic-gradient w-[12%] rounded-full shadow-[0_0_10px_rgba(253,147,61,0.5)]"></div>
-</div>
-<span class="text-xs font-bold text-secondary">12% Done</span>
-</div>
+<div class="course-description-card bg-surface-container/85 p-6 rounded-xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary mb-4" data-icon="schema">schema</span>
+<h4 class="text-xl font-bold mb-2">Digital Electronics</h4>
+<p class="text-on-surface-variant text-sm">Learn binary number systems, logic gates, Boolean algebra, and the circuits behind digital devices.</p>
 </div>
 </div>
 </section>
@@ -275,6 +270,8 @@
 <div class="absolute left-0 top-0 h-full w-24 plasma-gradient"></div>
 </div>
 </div>
+<div id="recent-generated-videos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" aria-live="polite"></div>
+<template>
 <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
 <!-- Video Card 1 -->
 <div class="group cursor-pointer">
@@ -325,6 +322,7 @@
 <p class="text-xs text-on-surface-variant mt-1">Made 3d ago • Research</p>
 </div>
 </div>
+</template>
 </section>
 </div>
 <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/90 backdrop-blur-xl border-t border-white/5 flex justify-around items-center py-3 z-50">
@@ -361,7 +359,7 @@
                     <span class="material-symbols-outlined text-primary text-2xl">description</span>
                     <span>
                         <span class="block font-bold">Upload Document</span>
-                        <span class="block text-xs text-on-surface-variant mt-1">PDF, DOC, DOCX, JPG or PNG</span>
+                        <span class="block text-xs text-on-surface-variant mt-1">PDF, DOCX, JPG or PNG</span>
                     </span>
                 </button>
 
@@ -502,7 +500,7 @@
     let cameraStream = null;
 
     const MAX_FILE_SIZE = 20 * 1024 * 1024;
-    const allowedExtensions = ["pdf", "doc", "docx", "png", "jpg", "jpeg"];
+    const allowedExtensions = ["pdf", "docx", "png", "jpg", "jpeg"];
 
     function openDocumentModal() {
         documentModal.classList.remove("hidden");
@@ -555,7 +553,7 @@
 
         const extension = getExtension(file.name);
         if (!allowedExtensions.includes(extension)) {
-            return { valid: false, message: "Please choose a PDF, DOC, DOCX, JPG or PNG file." };
+            return { valid: false, message: "Please choose a PDF, DOCX, JPG or PNG file." };
         }
 
         if (file.size > MAX_FILE_SIZE) {
@@ -695,67 +693,287 @@
     removeFileBtn.addEventListener("click", () => {
         resetModal();
     });
-// added event listener for the "Use Material" button to send the selected file to the backend
+// Generated MP4 files live on the backend; their catalog entries persist in localStorage.
+const API_BASE_URL = "http://127.0.0.1:8000";
+const generatedLessonsSection = document.getElementById("generated-lessons-section");
+const generatedLessonsList = document.getElementById("generated-lessons-list");
+const generatedLessonsSummary = document.getElementById("generated-lessons-summary");
+const recentGeneratedVideos = document.getElementById("recent-generated-videos");
+const generationStatus = document.getElementById("generation-status");
+const generationStatusIcon = document.getElementById("generation-status-icon");
+const generationStatusMessage = document.getElementById("generation-status-message");
+let generationInProgress = false;
+
+function updateGenerationStatus(message, state = "loading") {
+    const styles = {
+        loading: ["border-primary/30", "text-primary", "progress_activity", true],
+        success: ["border-tertiary/30", "text-tertiary", "check_circle", false],
+        error: ["border-error/30", "text-error", "error", false]
+    };
+    const [borderClass, iconClass, iconName, isLoading] = styles[state];
+    const statusPanel = generationStatus.firstElementChild;
+    statusPanel.classList.remove("border-primary/30", "border-tertiary/30", "border-error/30");
+    statusPanel.classList.add(borderClass);
+    generationStatusIcon.classList.remove("text-primary", "text-tertiary", "text-error", "animate-spin");
+    generationStatusIcon.classList.add(iconClass);
+    if (isLoading) generationStatusIcon.classList.add("animate-spin");
+    generationStatusIcon.textContent = iconName;
+    generationStatusMessage.textContent = message;
+    generationStatus.setAttribute("role", state === "error" ? "alert" : "status");
+    generationStatus.classList.remove("hidden");
+}
+
+function showGeneratedVideos(videos, scrollIntoView = true, summaryText = "") {
+    generatedLessonsList.replaceChildren();
+    generatedLessonsSummary.textContent = summaryText || `${videos.length} generated video lesson(s).`;
+    let renderedVideoCount = 0;
+
+    for (const video of videos) {
+        if (typeof video.src !== "string") continue;
+
+        const card = document.createElement("article");
+        card.className = "rounded-xl bg-surface-container/90 border border-outline-variant/20 p-4 space-y-3";
+
+        const title = document.createElement("h4");
+        title.className = "font-space-grotesk font-bold text-lg";
+        title.textContent = video.title;
+
+        const cardDetails = [title];
+        if (video.source === "library" && video.conceptTitle) {
+            const matchedConcept = document.createElement("p");
+            matchedConcept.className = "text-xs font-semibold text-tertiary";
+            matchedConcept.textContent = `Suggested for: ${video.conceptTitle}`;
+            cardDetails.push(matchedConcept);
+        }
+        if (video.desc) {
+            const description = document.createElement("p");
+            description.className = "text-sm text-on-surface-variant";
+            description.textContent = video.desc;
+            cardDetails.push(description);
+        }
+        card.append(...cardDetails);
+
+        const footer = document.createElement("div");
+        footer.className = "flex items-center justify-between gap-3 text-sm text-on-surface-variant";
+        const details = document.createElement("span");
+        const seconds = Math.round(Number(video.duration) || 0);
+        details.textContent = video.source === "library"
+            ? `Library match • ${Math.round((Number(video.similarity) || 0) * 100)}% match`
+            : `${video.sceneCount || 0} scenes • ${seconds}s`;
+        footer.append(details);
+        if (video.inlineFallback) {
+            const player = document.createElement("video");
+            player.className = "w-full aspect-video rounded-lg bg-black";
+            player.controls = true;
+            player.preload = "metadata";
+            player.playsInline = true;
+            player.src = video.src;
+            card.append(player);
+        } else if (video.openInPlayer !== false) {
+            const link = document.createElement("a");
+            link.href = `watch.html?id=${encodeURIComponent(video.id)}`;
+            link.className = "inline-flex items-center gap-2 text-primary font-bold hover:underline";
+            const playIcon = document.createElement("span");
+            playIcon.className = "material-symbols-outlined text-lg";
+            playIcon.textContent = "play_circle";
+            link.append(playIcon, document.createTextNode("Watch lesson"));
+            card.append(link);
+        }
+        card.append(footer);
+        generatedLessonsList.append(card);
+        renderedVideoCount += 1;
+    }
+
+    if (renderedVideoCount === 0) {
+        generatedLessonsSection.classList.add("hidden");
+        if (videos.length > 0 && scrollIntoView) {
+            throw new Error("No playable videos were returned. Please try again.");
+        }
+        return;
+    }
+
+    generatedLessonsSection.classList.remove("hidden");
+    if (scrollIntoView) {
+        generatedLessonsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+function renderRecentGeneratedVideos() {
+    const videos = window.NSGeneratedVideos.list().slice(-4).reverse();
+    recentGeneratedVideos.replaceChildren();
+
+    if (videos.length === 0) {
+        const emptyState = document.createElement("p");
+        emptyState.className = "col-span-full text-sm text-on-surface-variant";
+        emptyState.textContent = "Videos generated from your materials will appear here.";
+        recentGeneratedVideos.append(emptyState);
+        return;
+    }
+
+    for (const video of videos) {
+        const card = document.createElement("a");
+        card.href = `watch.html?id=${encodeURIComponent(video.id)}`;
+        card.className = "group block";
+
+        const preview = document.createElement("div");
+        preview.className = "relative aspect-video rounded-xl overflow-hidden mb-3 border border-outline-variant/10 bg-surface-container flex items-center justify-center";
+        if (typeof video.thumbnail === "string" && video.thumbnail) {
+            const image = document.createElement("img");
+            image.src = new URL(video.thumbnail, window.location.href).href;
+            image.alt = "";
+            image.loading = "lazy";
+            image.className = "w-full h-full object-cover";
+            preview.append(image);
+        } else {
+            const icon = document.createElement("span");
+            icon.className = "material-symbols-outlined text-primary text-5xl";
+            icon.textContent = "play_circle";
+            preview.append(icon);
+        }
+
+        const title = document.createElement("h5");
+        title.className = "font-bold text-sm group-hover:text-primary transition-colors";
+        title.textContent = video.title;
+
+        const generatedAt = Number(video.generatedAt);
+        const metadata = document.createElement("p");
+        metadata.className = "text-xs text-on-surface-variant mt-1";
+        metadata.textContent = Number.isFinite(generatedAt) && generatedAt > 0
+            ? `Generated ${new Date(generatedAt).toLocaleDateString()}`
+            : "Recently generated";
+
+        card.append(preview, title, metadata);
+        recentGeneratedVideos.append(card);
+    }
+}
+
+renderRecentGeneratedVideos();
+
+async function syncGeneratedVideosToLibrary() {
+    const videos = window.NSGeneratedVideos.list();
+    if (videos.length === 0) return;
+
+    const response = await fetch(`${API_BASE_URL}/register-generated-videos`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(videos)
+    });
+    const result = await response.json();
+    if (!response.ok || result.status !== "success") {
+        const detail = result.detail;
+        throw new Error(typeof detail === "string" ? detail : "Saved videos could not be added to the library.");
+    }
+}
+
 useFileBtn.addEventListener("click", async () => {
-    if (!selectedMaterial) return;
-
+    if (!selectedMaterial || generationInProgress) return;
     const file = selectedMaterial.file;
-
-    // Show processing state
+    generatedLessonsList.replaceChildren();
+    generatedLessonsSection.classList.add("hidden");
+    generationInProgress = true;
     useFileBtn.disabled = true;
-    useFileBtn.textContent = "Processing...";
-    inputStatus.textContent = "Sending your material to NoteSpark...";
+    useFileBtn.textContent = "Generating...";
+    let failureStage = "Library sync";
+    updateGenerationStatus("Checking your saved lessons before starting...");
+    inputStatus.textContent = "Adding your saved videos to the searchable library...";
     inputStatus.classList.remove("hidden");
 
     try {
-        // Create the form data that will carry the file
-        const formData = new FormData();
+        await syncGeneratedVideosToLibrary();
+        failureStage = "Generation";
+        const progressMessage = "Analyzing your material and preparing lessons for up to five concepts. This may take a few minutes; keep this page open.";
+        updateGenerationStatus(progressMessage);
+        inputStatus.textContent = progressMessage;
+        inputStatus.classList.remove("hidden");
 
+        const formData = new FormData();
         formData.append("file", file);
 
-        // Send the file to the FastAPI backend
-        const response = await fetch(
-            "http://127.0.0.1:8000/process-document",
-            {
-                method: "POST",
-                body: formData
-            }
-        );
-
-        // Convert backend response from JSON
+        const response = await fetch(`${API_BASE_URL}/generate-document-video?max_concepts=5`, {
+            method: "POST",
+            body: formData
+        });
         const result = await response.json();
-
-        // Check whether the backend reported an error
-        if (!response.ok) {
-            throw new Error(result.detail || "Document processing failed.");
+        if (!response.ok || result.status !== "success") {
+            const detail = result.detail;
+            throw new Error(typeof detail === "string" ? detail : JSON.stringify(detail || "Video generation failed."));
         }
+        
+if (!result.video || typeof result.video.video_url !== "string") {
+    throw new Error("The backend did not return a playable video.");
+}
 
-        console.log("Backend response:", result);
+updateGenerationStatus("Preparing your completed lesson...");
 
-        // Display a simple result for now
-        if (result.file_type === "pdf") {
-            inputStatus.textContent =
-                `Successfully processed "${result.filename}" — ${result.page_count} page(s) detected.`;
-        } 
-        else if (result.file_type === "docx") {
-            inputStatus.textContent =
-                `Successfully processed "${result.filename}" — ${result.paragraphs.length} paragraph(s) extracted.`;
-        } 
-        else if (result.file_type === "image") {
-            inputStatus.textContent =
-                `Successfully received "${result.filename}" — image size: ${result.width} × ${result.height}.`;
-        } 
-        else {
-            inputStatus.textContent =
-                `Successfully processed "${result.filename}".`;
+const finalVideo = result.video;
+const chapters = Array.isArray(result.chapters)
+    ? result.chapters
+    : [];
+
+const videoUrl = new URL(finalVideo.video_url, API_BASE_URL).href;
+const filename = finalVideo.filename ||
+    finalVideo.video_url.split("/").pop();
+
+const generatedCount = Number(result.generated_video_count) || 0;
+const reusedCount = Number(result.reused_video_count) || 0;
+
+const video = {
+    id: `generated-${filename}`,
+    title: result.document?.filename
+        ? `Lesson: ${result.document.filename}`
+        : "Your Generated Lesson",
+    course: "generated",
+    src: videoUrl,
+    duration: Number(finalVideo.duration_seconds) || 0,
+    sceneCount: chapters.reduce(
+        (total, chapter) =>
+            total + (Number(chapter.video?.scene_count) || 0),
+        0
+    ),
+    desc: `${chapters.length} chapters • ${generatedCount} newly generated • ${reusedCount} reused from library`,
+    icon: "play_circle",
+    art: 0,
+    lesson: "",
+    source: "generated",
+    generatedAt: Date.now()
+};
+
+const generatedVideos = [video];
+const libraryVideosToSave = [];
+const displayedVideos = [video];
+
+const summaryText =
+    `${chapters.length} chapters • ` +
+    `${generatedCount} generated • ` +
+    `${reusedCount} reused from library`;
+
+        const persistenceErrors = [];
+        for (const video of [...generatedVideos, ...libraryVideosToSave]) {
+            try {
+                window.NSGeneratedVideos.add(video);
+            } catch (error) {
+                persistenceErrors.push(error);
+                video.inlineFallback = true;
+                video.openInPlayer = false;
+            }
         }
-
+        showGeneratedVideos(displayedVideos, true, summaryText);
+        closeModal();
+        renderRecentGeneratedVideos();
+        updateGenerationStatus(`${displayedVideos.length} lesson(s) are ready below. Select Watch lesson to play one.`);
+        if (persistenceErrors.length > 0) {
+            persistenceErrors.forEach(error => console.error("Could not save generated video in this browser:", error));
+            generatedLessonsSummary.textContent =
+                `${summaryText} • Watch-page links could not be saved, so these videos can be played here instead.`;
+        }
     } catch (error) {
-        console.error("Backend error:", error);
-
-        inputStatus.textContent =
-            `Processing failed: ${error.message}`;
+        console.error("NoteSpark video generation error:", error);
+        const errorMessage = `${failureStage} failed: ${error.message || "An unexpected error occurred."}`;
+        updateGenerationStatus(errorMessage, "error");
+        inputStatus.textContent = errorMessage;
+        inputStatus.classList.remove("hidden");
     } finally {
+        generationInProgress = false;
         useFileBtn.disabled = false;
         useFileBtn.textContent = "Use Material";
     }
@@ -798,6 +1016,7 @@ useFileBtn.addEventListener("click", async () => {
 <script src="notifications.js"></script>
 <script type="module" src="account-menu.js"></script>
 <script src="theme.js"></script>
+<script src="help.js"></script>
 <script src="page-transition.js"></script>
 
 </body></html>

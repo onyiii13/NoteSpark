@@ -243,12 +243,8 @@
 </a>
 </nav>
 <div class="pt-6 border-t border-white/5 space-y-2">
-<button data-theme-settings-trigger class="w-full text-left flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" type="button">
-<span class="material-symbols-outlined">settings</span>
-<span class="font-manrope medium text-sm">Settings</span>
-</button>
-<button aria-disabled="true" class="w-full text-left flex items-center space-x-3 px-4 py-3 text-slate-500 cursor-not-allowed opacity-70" disabled title="Get Help is not available yet" type="button">
-<span class="material-symbols-outlined">help</span>
+<button data-help-trigger class="w-full text-left flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" type="button">
+<span class="material-symbols-outlined" aria-hidden="true">help</span>
 <span class="font-manrope medium text-sm">Get Help</span>
 </button>
 </div>
@@ -272,8 +268,8 @@
 <div id="notification-dropdown" class="hidden absolute right-0 mt-3 w-80 max-w-[90vw] bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-[60]"></div>
 </div>
 <div class="relative" data-account-menu>
-<button aria-expanded="false" aria-label="Profile menu" class="w-10 h-10 rounded-full border border-primary/20 overflow-hidden" data-account-menu-button type="button">
-<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0gSUAQzoRFGNZdsrag9mWJXD9B_gpC0SbfYHpkT3_az3_7kCG14pslSXn9lmt9BlOuMzns4z62wTs34hKiPZcmIpI8kvvjPk5W1X4mtDzXgU9DB0Bt6famf-fMQmGztQqol1uZPpRu_DnYleXIfYUJjjI4obW-jGIg-axsxc0VJ-x54t9ZyKdkdmT0DcpfswDWEzJumT9AyNeOayL-3tV8dpxfmADAcJsvD-tprG9JRM_40IMnGvoonVH6qiJ4voeJpqcp1jb1819"/>
+<button aria-expanded="false" aria-label="Profile menu" class="w-10 h-10 rounded-full border border-primary/20 bg-surface-container flex items-center justify-center" data-account-menu-button type="button">
+<span class="material-symbols-outlined text-primary" aria-hidden="true">person</span>
 </button>
 <div class="hidden absolute right-0 mt-3 w-48 bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-[60]" data-account-menu-panel>
 <p class="hidden px-4 pt-3 text-xs text-error" data-auth-error></p>
@@ -380,8 +376,14 @@
 </a>
 </nav>
 
+<script src="videos.js"></script>
 <script src="lesson-catalog.js"></script>
 <script src="library-store.js"></script>
+<script>
+if (window.NSLibrary && !window.NSLibrary.removeAllGeneratedFromAllUsers()) {
+  console.error('Some generated videos could not be removed from My Lessons browser storage.');
+}
+</script>
 <script src="notifications.js"></script>
 <script type="module" src="account-menu.js"></script>
 <script type="module">
@@ -427,6 +429,7 @@
   function getItems() {
     return NSLibrary.list(uid).map(function (s) {
       var meta = NSCatalog.find(s.id);
+      var video = window.VIDEOS.find(function (item) { return item.id === s.id; });
       var pct = NSLibrary.progress(uid, s.id);
       return {
         id: s.id, addedAt: s.addedAt || 0, pct: pct, status: NSLibrary.status(pct),
@@ -436,7 +439,8 @@
         lesson: meta ? meta.lesson : '',
         cat: meta ? meta.cat : 'other',
         art: meta ? meta.art : 0,
-        icon: meta ? meta.icon : 'play_circle'
+        icon: meta ? meta.icon : 'play_circle',
+        thumbnail: video ? video.thumbnail : ''
       };
     });
   }
@@ -476,7 +480,9 @@
     var cls = cats ? cats.cls : 'cat-other';
     var label = cats ? cats.label : 'Lesson';
     var art = cats ? NSCatalog.art[item.cat][item.art] : '';
-    var thumbInner = art || '<div class="w-full h-full flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:64px">' + item.icon + '</span></div>';
+    var thumbInner = item.thumbnail
+      ? '<img class="w-full h-full object-cover" src="' + esc(item.thumbnail) + '" alt="" aria-hidden="true" loading="lazy">'
+      : art || '<div class="w-full h-full flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:64px">' + item.icon + '</span></div>';
     var barPct = item.status === 'completed' ? 100 : item.pct;
     return '' +
       '<article class="ls-card group ' + cls + '" data-lesson-card data-id="' + esc(item.id) + '">' +
@@ -568,4 +574,5 @@
 <script src="webgl-background.js"></script>
 <script src="page-transition.js"></script>
 <script src="theme.js"></script>
+<script src="help.js"></script>
 </body></html>

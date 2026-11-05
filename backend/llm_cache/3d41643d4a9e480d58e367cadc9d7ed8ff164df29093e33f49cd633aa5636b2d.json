@@ -1,0 +1,74 @@
+{
+  "concepts": [
+    {
+      "title": "Even Discrete-Time Signals: Symmetry Condition x(n) = x(-n)",
+      "explanation": "A discrete-time signal is even if x(n) = x(-n) for all n. Such a signal is symmetrical around the origin. The document gives an example, but the example itself is not preserved in the supplied text.",
+      "start_unit": 2,
+      "end_unit": 4,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "Odd Discrete-Time Signals: Anti-Symmetry Condition",
+      "explanation": "A discrete-time signal is odd if it satisfies an anti-symmetry relation for all n, so that it is anti-symmetrical and its amplitude inverts. The defining equation is partially missing from the supplied text, and the document gives an example that is not preserved.",
+      "start_unit": 5,
+      "end_unit": 6,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "Even-Odd Decomposition of an Arbitrary Sequence",
+      "explanation": "Any sequence can be expressed as the sum of its even part and its odd part. The document defines the even signal component and the odd signal component separately, but the equations for these components are missing from the supplied text.",
+      "start_unit": 7,
+      "end_unit": 9,
+      "visualization_hint": "equation"
+    },
+    {
+      "title": "Energy Signal: Finite Energy Condition 0 < E < ∞",
+      "explanation": "A signal is an energy signal if and only if its energy E is finite, i.e. 0 < E < ∞. The average power of an energy signal is zero. The document illustrates this with an example signal whose energy is computed using the sum of an infinite geometric progression for r < 1, giving E = 16/15. Its average power is P = 0, and since the average power is zero while E is finite, the signal is classified as an energy signal. The example signal's expression is not fully preserved in the supplied text.",
+      "start_unit": 14,
+      "end_unit": 20,
+      "visualization_hint": "equation"
+    },
+    {
+      "title": "Power Signal: Finite Power Condition 0 < P < ∞",
+      "explanation": "A signal is a power signal if and only if its average power P is finite, i.e. 0 < P < ∞. The energy of a power signal is infinite. The document illustrates this with the causal signal x(n) = 4 for n > 0, whose energy is infinite and whose power is 16 (finite), so it is classified as a power signal.",
+      "start_unit": 21,
+      "end_unit": 29,
+      "visualization_hint": "equation"
+    },
+    {
+      "title": "Mutual Exclusivity of Energy and Power Signal Classes",
+      "explanation": "A signal cannot be both an energy signal and a power signal. Some signals are neither energy signals nor power signals. This follows from the energy-signal condition (finite energy, zero average power) and the power-signal condition (finite power, infinite energy).",
+      "start_unit": 24,
+      "end_unit": 24,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Periodic Signals: Repetition Condition x(n) = x(n+N) and Fundamental Period",
+      "explanation": "A signal is periodic if it has a definite pattern and repeats itself at regular intervals, which means x(n) = x(n+N) for all n. The fundamental period Nf is the smallest value of N for which the sequence repeats itself and the equation holds.",
+      "start_unit": 31,
+      "end_unit": 34,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "Aperiodic Signals: Failure of the Periodicity Condition",
+      "explanation": "A signal x(n) is aperiodic if the periodicity equation x(n) = x(n+N) is not satisfied. If the equation fails for even one value of n, the signal is aperiodic. The document gives an example, but the example is not preserved in the supplied text.",
+      "start_unit": 35,
+      "end_unit": 36,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "Deterministic Signals: Exact Mathematical Representation and Predictability",
+      "explanation": "A deterministic signal can be completely represented by a mathematical equation, and its nature and amplitude can be predicted at any point. There is no uncertainty in its magnitude or phase at any given point. The document gives the example x(n) = n.",
+      "start_unit": 38,
+      "end_unit": 39,
+      "visualization_hint": "equation"
+    },
+    {
+      "title": "Random Signals: Probabilistic and Non-Deterministic Behaviour",
+      "explanation": "For random signals, uncertainty exists about their occurrence. They are also called non-deterministic signals and cannot be represented mathematically. They have probabilistic behaviour and are usually analysed stochastically. Thermal noise is given as an example.",
+      "start_unit": 40,
+      "end_unit": 41,
+      "visualization_hint": "graph"
+    }
+  ]
+}

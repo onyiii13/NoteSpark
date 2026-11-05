@@ -1,7 +1,22 @@
 from pathlib import Path
+import re
+
 from llm_client import call_llm_json
 
 ALLOWED = {'circuit', 'graph', 'block_diagram', 'process_flow', 'equation', 'general'}
+PAGE_REFERENCE = re.compile(r'(?:\(\s*p(?:age)?\.?\s*\d+\s*\)|\.{2,}\s*\d+\s*$)', re.IGNORECASE)
+OUTLINE_HEADING = re.compile(
+    r'\b(?:table of contents|contents|paper roadmap|chapter roadmap|chapter outline)\b',
+    re.IGNORECASE,
+)
+
+
+def _is_outline_page(text):
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    page_references = sum(bool(PAGE_REFERENCE.search(line)) for line in lines)
+    if page_references < 3:
+        return False
+    return bool(OUTLINE_HEADING.search(text)) or page_references >= max(5, len(lines) // 3)
 
 
 def _fallback(document_data):
@@ -10,7 +25,7 @@ def _fallback(document_data):
     for unit in units:
         text = str(unit.get('text') or '').strip()
         number = unit.get('unit_number')
-        if not text or not isinstance(number, int):
+        if not text or not isinstance(number, int) or _is_outline_page(text):
             continue
         lines = [line.strip() for line in text.splitlines() if line.strip()]
         title = next((line for line in lines[:3] if len(line) <= 100), f'Section {number}')
@@ -34,7 +49,7 @@ def extract_concepts_with_gemini(document_data):
     for unit in units:
         text = str(unit.get('text') or '').strip()
         number = unit.get('unit_number')
-        if text and isinstance(number, int):
+        if text and isinstance(number, int) and not _is_outline_page(text):
             sections.append(f'[UNIT {number}]\n{text}')
             lookup[number] = text
     if not sections:
@@ -43,14 +58,124 @@ def extract_concepts_with_gemini(document_data):
     if len(document_text) > 18000:
         raise ValueError('For this initial test, send a shorter document section.')
 
-    prompt = '''You are NoteSpark's engineering concept extractor.
-Identify meaningful educational concepts, combine explanations continuing across units,
-ignore fragments, preserve technical relationships, and never invent information.
-Return ONLY JSON: {"concepts": [{"title":"...","explanation":"...",
-"start_unit":1,"end_unit":1,"visualization_hint":"general"}]}.
-Allowed visualization_hint values: circuit, graph, block_diagram, process_flow,
-equation, general. Source units MUST exist in the supplied material.
-DOCUMENT:\n''' + document_text
+    prompt = """
+    You are NoteSpark's engineering concept extraction engine.
+
+    Your task is to identify distinct, teachable concepts from
+    engineering lecture materials.
+
+    The material may cover:
+    - Circuit Theory
+    - Digital Electronics
+    - Physical Electronics
+
+    EXTRACTION RULES:
+
+    1. Identify every meaningful concept explicitly supported
+    by the supplied document.
+
+    2. A concept is a technical idea that can be explained
+    independently in an educational animation.
+
+    3. Split a section when it contains multiple independently
+    teachable concepts.
+
+    4. Combine information across consecutive units when
+    those units continue explaining the same concept.
+
+    5. Do not create a separate concept for every paragraph
+    or every example.
+
+    6. Preserve important equations, definitions, physical
+    relationships, operating principles, and conditions.
+
+    7. Never invent concepts, equations, or explanations
+    that are absent from the document.
+
+    8. Ignore tables of contents, references, page numbers,
+    and unrelated document metadata.
+
+    9. Give each concept a precise technical title.
+
+    10. The explanation must be grounded in the supplied
+        document rather than general background knowledge.
+
+    11. Every concept must reference the source units
+        containing its supporting information.
+
+    12. Use the most appropriate visualization_hint:
+        - circuit: electrical circuits and connections
+        - graph: plots, waveforms, or mathematical trends
+        - block_diagram: functional system blocks
+        - process_flow: sequential operations or processes
+        - equation: mathematical relationships
+        - general: other concepts
+
+    13. Return valid JSON only, with no markdown or
+        explanatory text outside the JSON.
+
+    CONCEPT GRANULARITY:
+
+    Extract concepts at the level of independently teachable
+    engineering lessons.
+
+    Do not create a separate concept for every technical fact,
+    property, equation, or supporting statement.
+
+    When a property directly supports a broader concept,
+    include it in that concept's explanation.
+
+    However, separate topics that involve substantially
+    different operating principles, processes, or behaviors.
+
+    For example:
+    - Capacitor charge, energy storage, and voltage continuity
+    may form one concept.
+    - RC charging and RC discharging may form separate concepts
+    because they describe different transient behaviors.
+
+    Do not force a fixed number of concepts.
+    
+    CONCEPT BOUNDARY RULES:
+
+    Group supporting definitions, properties, conditions,
+    equations, and examples with the main concept they explain.
+
+    Separate related topics when they have independently
+    teachable mechanisms, operating behaviors, mathematical
+    models, or visualization requirements.
+
+    A concept should be sufficiently complete to support
+    one focused educational animation.
+
+    Avoid both extremes:
+    - Excessively narrow concepts consisting of a single
+    supporting fact.
+    - Excessively broad concepts combining several
+    independently teachable processes.
+
+    Use the source material, not a predetermined concept
+    count, to determine the final segmentation.
+
+
+    OUTPUT FORMAT:
+
+    {
+    "concepts": [
+        {
+        "title": "Precise concept title",
+        "explanation": "Detailed source-grounded explanation",
+        "start_unit": 1,
+        "end_unit": 2,
+        "visualization_hint": "general"
+        }
+    ]
+    }
+
+    DOCUMENT:
+
+    """ + document_text
+
 
     def validate(result):
         if not isinstance(result, dict) or not isinstance(result.get('concepts'), list):
@@ -78,7 +203,13 @@ DOCUMENT:\n''' + document_text
             })
         return {'concepts': checked}
 
-    result = call_llm_json('concepts_v1', prompt, document_data, _fallback, validate)
+    result = call_llm_json(
+    'concepts_claude_v1',
+    prompt,
+    document_data,
+    _fallback,
+    validate
+)
     concepts = []
     for item in result['concepts']:
         concepts.append({

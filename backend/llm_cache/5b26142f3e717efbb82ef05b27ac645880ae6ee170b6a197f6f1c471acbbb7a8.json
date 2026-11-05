@@ -1,0 +1,25 @@
+{
+  "concepts": [
+    {
+      "title": "Nonweighted Binary Codes",
+      "explanation": "Nonweighted codes are digital codes in which each bit position of the binary number is not assigned a fixed positional weight, unlike weighted codes. The document names Excess-3 codes and Gray codes as examples of nonweighted codes. Excess-3 is described as a nonweighted decimal code used in some older computers. The defining feature is that the value of a given bit position is not fixed, so the code cannot be decoded by summing fixed place values.",
+      "start_unit": 1,
+      "end_unit": 1,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Excess-3 Code Encoding Procedure",
+      "explanation": "The Excess-3 code is a nonweighted decimal code obtained from the corresponding 4-bit binary value after adding 3 to each decimal digit. The document notes that the maximum digit is 9, so 9 + 3 = 12 (1100 in binary) is the largest value that must be represented. Procedure: (1) write each decimal digit of the number; (2) add 3 to each digit; (3) convert each sum to its 4-bit binary equivalent; (4) concatenate the groups. Example 2.3: for (367)10 the digits 3, 6, 7 become sums 6, 9, 10, giving 0110 1001 1010. Example 2.4: for (58.43)10 the digits 5, 8, 4, 3 become sums 8, 11, 7, 6, giving 1000 1011 0111 0110, so the result is 10001011.01110110. The document's final line labels this result as (367)10, which appears to be a labeling error because the converted number is (58.43)10.",
+      "start_unit": 1,
+      "end_unit": 1,
+      "visualization_hint": "process_flow"
+    },
+    {
+      "title": "Self-Complementary Property of the Excess-3 Code",
+      "explanation": "Excess-3 is described as a self-complementary code, like the 8-4-2-1 and 2421 codes mentioned in the document. This means the 9's complement of a decimal number is obtained directly from its Excess-3 code by changing every 1 to 0 and every 0 to 1. The document states that this property helps considerably in performing subtraction operations in digital systems.",
+      "start_unit": 1,
+      "end_unit": 1,
+      "visualization_hint": "general"
+    }
+  ]
+}

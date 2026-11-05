@@ -383,13 +383,13 @@
 <li><a class="hover:text-primary transition-colors" href="#">Brainstorm Lab</a></li>
 <li><a class="hover:text-primary transition-colors" href="#">My Notebook</a></li>
 <li><a class="hover:text-primary transition-colors" href="#">Video Creator</a></li>
-<li><a class="hover:text-primary transition-colors" href="#">Get Help</a></li>
+<li><a data-help-trigger class="hover:text-primary transition-colors" href="#">Get Help</a></li>
 </ul>
 </div>
 <div>
 <h6 class="font-bold mb-6 text-sm tracking-widest uppercase">Friends</h6>
 <ul class="space-y-4 text-sm text-on-surface-variant">
-<li><a class="hover:text-primary transition-colors" href="#">Get Help</a></li>
+<li><a data-help-trigger class="hover:text-primary transition-colors" href="#">Get Help</a></li>
 <li><a class="hover:text-primary transition-colors" href="#">Safety First</a></li>
 <li><a class="hover:text-primary transition-colors" href="#">Community</a></li>
 <li><a class="hover:text-primary transition-colors" href="#">What's New?</a></li>
@@ -401,8 +401,8 @@
                     Add more explanation
                 </button>
 <div class="mt-8 flex gap-4">
-<a class="text-outline hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">settings</span></a>
-<a class="text-outline hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">help</span></a>
+<a data-theme-settings-trigger aria-label="Display settings" class="text-outline hover:text-white transition-colors" href="#"><span class="material-symbols-outlined" aria-hidden="true">settings</span></a>
+<a data-help-trigger aria-label="Get Help" class="text-outline hover:text-white transition-colors" href="#"><span class="material-symbols-outlined" aria-hidden="true">help</span></a>
 </div>
 </div>
 </div>
@@ -482,4 +482,5 @@
 
 <script src="page-transition.js"></script>
 <script src="theme.js"></script>
+<script src="help.js"></script>
 </body></html>

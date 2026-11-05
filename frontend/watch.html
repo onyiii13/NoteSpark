@@ -117,8 +117,7 @@ html.light .lib-remove:hover { color: #b91c1c; }
 <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="practice.html"><span class="material-symbols-outlined">quiz</span><span>Practice</span></a>
 </nav>
 <div class="pt-4 border-t border-outline-variant/10 space-y-2">
-<a data-theme-settings-trigger class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#"><span class="material-symbols-outlined">settings</span><span class="text-sm font-medium">Settings</span></a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#"><span class="material-symbols-outlined">help</span><span class="text-sm font-medium">Get Help</span></a>
+<button data-help-trigger type="button" class="w-full flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg text-left"><span class="material-symbols-outlined" aria-hidden="true">help</span><span class="text-sm font-medium">Get Help</span></button>
 </div>
 </aside>
 
@@ -141,6 +140,7 @@ html.light .lib-remove:hover { color: #b91c1c; }
 <section id="player-view" class="hidden">
 <h2 id="video-title" class="text-3xl sm:text-4xl font-bold tracking-tight mb-6 break-words"></h2>
 <video id="video-player" class="w-full rounded-2xl border border-outline-variant/20 bg-black shadow-2xl" controls></video>
+<p id="video-playback-error" class="hidden mt-3 text-sm text-error" role="alert"></p>
 <!-- Add to library -->
 <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
 <button id="library-btn" type="button" class="lib-btn is-add" aria-pressed="false">
@@ -156,6 +156,7 @@ html.light .lib-remove:hover { color: #b91c1c; }
 </section>
 <section id="not-found" class="hidden bg-surface-container rounded-2xl border border-outline-variant/15 p-10 text-center">
 <h2 class="text-3xl font-bold mb-4">Video not found</h2>
+<p id="video-load-message" class="mb-6 text-sm text-on-surface-variant" role="status">This video is not available in your saved videos.</p>
 <a href="library.html" class="plasma-gradient inline-flex px-6 py-3 rounded-lg font-bold text-on-primary text-sm">Browse the Library</a>
 </section>
 </div>
@@ -198,10 +199,36 @@ const libraryBtnLabel = document.getElementById("library-btn-label");
 const libraryLink = document.getElementById("library-link");
 const libraryRemove = document.getElementById("library-remove");
 const libraryMsg = document.getElementById("library-msg");
+const API_BASE_URL = "http://127.0.0.1:8000";
 let activeUser = null;
 let video = null;
 let recorded = false;
 let lastProgressUpdate = 0;
+
+async function loadGeneratedVideo(videoId) {
+    const response = await fetch(`${API_BASE_URL}/generated-videos`);
+    if (!response.ok) {
+        throw new Error(`Generated-video catalogue request failed (${response.status}).`);
+    }
+
+    const result = await response.json();
+    if (result.status !== "success" || !Array.isArray(result.videos)) {
+        throw new Error("Generated-video catalogue returned an invalid response.");
+    }
+
+    const item = result.videos.find(candidate =>
+        candidate.id === videoId &&
+        candidate.source === "generated" &&
+        typeof candidate.video_url === "string"
+    );
+    if (!item) return null;
+
+    return {
+        ...item,
+        src: new URL(item.video_url, API_BASE_URL).href,
+        desc: item.description || ""
+    };
+}
 
 profileButton.addEventListener("click", event => {
     event.stopPropagation();
@@ -245,7 +272,7 @@ libraryRemove.addEventListener("click", () => {
     renderLibraryState();
 });
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth, async user => {
     if (!user) {
         window.location.href = "index-login.html";
         return;
@@ -255,6 +282,19 @@ onAuthStateChanged(auth, user => {
     window.initNotifications(user.uid);
     const videoId = new URLSearchParams(window.location.search).get("id");
     video = window.VIDEOS.find(item => item.id === videoId);
+    if (videoId && videoId.startsWith("generated-")) {
+        try {
+            const savedVideo = await loadGeneratedVideo(videoId);
+            if (savedVideo) video = savedVideo;
+        } catch (error) {
+            console.error("Could not load generated video from the backend catalogue:", error);
+            if (!video) {
+                document.getElementById("video-load-message").textContent =
+                    "This saved video could not be loaded from the backend. Check that NoteSpark is running, then refresh the page.";
+            }
+        }
+    }
+    if (activeUser?.uid !== user.uid) return;
     if (!video) {
         document.getElementById("not-found").classList.remove("hidden");
         return;
@@ -263,6 +303,14 @@ onAuthStateChanged(auth, user => {
     document.getElementById("video-title").textContent = video.title;
     player.src = video.src;
     renderLibraryState();
+});
+
+player.addEventListener("error", () => {
+    const message = document.getElementById("video-playback-error");
+    const errorCode = player.error?.code;
+    const detail = errorCode ? ` (media error ${errorCode})` : "";
+    message.textContent = `The video could not be played${detail}. Try refreshing the page.`;
+    message.classList.remove("hidden");
 });
 
 function saveProgress(pct) {
@@ -300,4 +348,5 @@ player.addEventListener("ended", () => {
 </script>
 <script src="page-transition.js"></script>
 <script src="theme.js"></script>
+<script src="help.js"></script>
 </body></html>

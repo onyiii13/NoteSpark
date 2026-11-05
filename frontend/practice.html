@@ -60,8 +60,7 @@ tailwind.config = {
     <a class="flex items-center gap-3 px-4 py-3 text-violet-300 bg-violet-500/10 rounded-lg font-bold" href="practice.html"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">quiz</span><span class="text-sm font-medium">Practice</span></a>
   </nav>
   <div class="pt-4 border-t border-outline-variant/10 space-y-2">
-    <a data-theme-settings-trigger class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#"><span class="material-symbols-outlined">settings</span><span class="text-sm font-medium">Settings</span></a>
-    <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg" href="#"><span class="material-symbols-outlined">help</span><span class="text-sm font-medium">Get Help</span></a>
+    <button data-help-trigger type="button" class="w-full flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg text-left"><span class="material-symbols-outlined" aria-hidden="true">help</span><span class="text-sm font-medium">Get Help</span></button>
   </div>
 </aside>
 
@@ -406,9 +405,15 @@ async function saveResult(byConcept) {
     status.textContent = "Result saved to your progress.";
   } catch (e) {
     console.error("Save failed:", e);
-    const local = JSON.parse(localStorage.getItem("quizResults") || "[]");
+    const uid = auth.currentUser?.uid;
+    if (!uid) {
+      status.textContent = "Could not save your result. Please sign in and try again.";
+      return;
+    }
+    const key = `quizResults_${uid}`;
+    const local = JSON.parse(localStorage.getItem(key) || "[]");
     local.push({ ...payload, createdAt:Date.now() });
-    localStorage.setItem("quizResults", JSON.stringify(local));
+    localStorage.setItem(key, JSON.stringify(local));
     status.textContent = "Saved on this device only. Enable Firestore to sync your progress.";
   }
 }
@@ -465,18 +470,22 @@ function drawRecent(rows) {
 }
 
 async function renderRecent() {
+  const uid = auth.currentUser?.uid;
+  if (!uid) return;
+
   let rows = [];
-  try { rows = JSON.parse(localStorage.getItem("quizResults") || "[]"); } catch {}
+  try { rows = JSON.parse(localStorage.getItem(`quizResults_${uid}`) || "[]"); } catch (error) {
+    console.error("Unable to read local quiz results:", error);
+  }
   drawRecent(rows); // show local results (or the empty state) straight away
   try {
     const snap = await Promise.race([
-      getDocs(query(collection(db, "quizResults"), where("uid", "==", auth.currentUser.uid))),
+      getDocs(query(collection(db, "quizResults"), where("uid", "==", uid))),
       new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 4000))
     ]);
-    if (snap.docs.length) {
-      snap.docs.forEach(d => { const x = d.data(); rows.push({ ...x, createdAt: x.createdAt?.toMillis ? x.createdAt.toMillis() : Date.now() }); });
-      drawRecent(rows);
-    }
+    if (auth.currentUser?.uid !== uid) return;
+    snap.docs.forEach(d => { const x = d.data(); rows.push({ ...x, createdAt: x.createdAt?.toMillis ? x.createdAt.toMillis() : Date.now() }); });
+    drawRecent(rows);
   } catch (e) { /* Firestore not enabled yet: local results only */ }
 }
 
@@ -486,4 +495,5 @@ $("quit-btn").addEventListener("click", () => show("select"));
 </script>
 <script src="page-transition.js"></script>
 <script src="theme.js"></script>
+<script src="help.js"></script>
 </body></html>
