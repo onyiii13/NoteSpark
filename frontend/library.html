@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html class="dark overflow-x-hidden library-page" lang="en"><head>
+<meta charset="utf-8"/>
+<link rel="icon" type="image/svg+xml" href="spark-favicon.svg"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>if(localStorage.getItem("notespark-theme")==="light"){document.documentElement.classList.add("light");document.documentElement.classList.remove("dark")}</script>
+<link href="theme.css" rel="stylesheet"/>
+<title>NoteSpark | Explore Lessons</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-background": "#dee5ff",
+                "surface-container-highest": "#192540",
+                "on-tertiary-fixed-variant": "#00695e",
+                "inverse-primary": "#6e3bd7",
+                "on-secondary-fixed-variant": "#7f3f00",
+                "primary-fixed": "#ae8dff",
+                "inverse-surface": "#faf8ff",
+                "surface-container": "#0f1930",
+                "secondary": "#fd933d",
+                "tertiary-container": "#65fde6",
+                "on-surface": "#dee5ff",
+                "secondary-fixed": "#ffc69f",
+                "on-primary-fixed": "#000000",
+                "on-error": "#490013",
+                "outline": "#6d758c",
+                "background": "#060e20",
+                "tertiary": "#c6fff3",
+                "on-tertiary-fixed": "#004a41",
+                "surface-bright": "#1f2b49",
+                "on-secondary-container": "#fff6f2",
+                "error-dim": "#d73357",
+                "error-container": "#a70138",
+                "surface-container-high": "#141f38",
+                "primary": "#ba9eff",
+                "inverse-on-surface": "#4d556b",
+                "outline-variant": "#40485d",
+                "on-secondary": "#4c2300",
+                "tertiary-fixed": "#65fde6",
+                "surface-container-lowest": "#000000",
+                "primary-fixed-dim": "#a27cff",
+                "primary-dim": "#8455ef",
+                "on-primary-fixed-variant": "#370086",
+                "surface": "#060e20",
+                "surface-dim": "#060e20",
+                "surface-tint": "#ba9eff",
+                "secondary-dim": "#ec8731",
+                "tertiary-dim": "#48e5d0",
+                "secondary-container": "#944a00",
+                "surface-container-low": "#091328",
+                "tertiary-fixed-dim": "#54eed8",
+                "primary-container": "#ae8dff",
+                "on-tertiary-container": "#005e54",
+                "on-tertiary": "#00685c",
+                "on-primary": "#39008c",
+                "error": "#ff6e84",
+                "on-secondary-fixed": "#552800",
+                "on-primary-container": "#2b006e",
+                "on-surface-variant": "#a3aac4",
+                "secondary-fixed-dim": "#ffb37c",
+                "on-error-container": "#ffb2b9",
+                "surface-variant": "#192540"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Space Grotesk"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #060e20; color: #dee5ff; overflow-x: hidden; }
+        .font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { backdrop-filter: blur(24px); }
+        .plasma-gradient { background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%); }
+        .shader-background {
+            background:
+                radial-gradient(ellipse at 18% 12%, rgba(132, 85, 239, 0.18), transparent 42%),
+                radial-gradient(ellipse at 82% 34%, rgba(132, 85, 239, 0.10), transparent 38%),
+                radial-gradient(ellipse at 68% 90%, rgba(59, 92, 170, 0.07), transparent 42%),
+                #060e20;
+        }
+
+        /* ---------- Course colours ----------
+           Circuit Theory = green, Physical Electronics = orange, Digital Electronics = purple.
+           --c is the course colour, --c-ink is the text colour that sits on top of it. */
+        .cat-circuit  { --c: #34d399; --c-ink: #032b1c; }
+        .cat-physical { --c: #fd933d; --c-ink: #3a1a00; }
+        .cat-digital  { --c: #ba9eff; --c-ink: #1e0057; }
+        .cat-generated { --c: #67e8f9; --c-ink: #083344; }
+        .cat-all      { --c: #dee5ff; --c-ink: #060e20; }
+        html.light .cat-circuit  { --c: #15803d; --c-ink: #ffffff; }
+        html.light .cat-physical { --c: #c2570c; --c-ink: #ffffff; }
+        html.light .cat-digital  { --c: #6d3fd0; --c-ink: #ffffff; }
+        html.light .cat-generated { --c: #0e7490; --c-ink: #ffffff; }
+        html.light .cat-all      { --c: #1e293b; --c-ink: #ffffff; }
+
+        /* ---------- Filter chips ----------
+           Neutral by default in both themes. Only hover, keyboard focus or the
+           selected filter get the course colour. */
+        :root { --chip-bg: #0f1930; --chip-border: #40485d; --chip-fg: #a3aac4; }
+        html.light { --chip-bg: #ffffff; --chip-border: #cbd5e1; --chip-fg: #475569; }
+        .chip {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.5rem 1.5rem; border-radius: 9999px;
+            font-size: 0.875rem; font-weight: 600; cursor: pointer;
+            background: var(--chip-bg); border: 1px solid var(--chip-border); color: var(--chip-fg);
+            transition: background-color .25s, color .25s, border-color .25s;
+        }
+        .chip .chip-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--c); }
+        .chip:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+        .chip[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--c-ink); }
+        .chip[aria-pressed="true"] .chip-dot { background: var(--c-ink); }
+        @media (hover: hover) {
+            .chip:hover { background: var(--c); border-color: var(--c); color: var(--c-ink); }
+            .chip:hover .chip-dot { background: var(--c-ink); }
+        }
+
+        /* ---------- Lesson cards ---------- */
+        .lesson-badge { background: var(--c); color: var(--c-ink); }
+        .lesson-accent { color: var(--c); }
+        .lesson-ring { border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); color: var(--c); }
+        .lesson-play { background: var(--c); color: var(--c-ink); }
+        .lesson-card:hover .lesson-title { color: var(--c); }
+        .lesson-card:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+        .lesson-thumb {
+            color: var(--c);
+            background:
+                radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--c) 26%, transparent), transparent 62%),
+                linear-gradient(color-mix(in srgb, var(--c) 9%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+                linear-gradient(90deg, color-mix(in srgb, var(--c) 9%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+                color-mix(in srgb, var(--c) 6%, var(--chip-bg));
+        }
+        .lesson-thumb svg { width: 100%; height: 100%; opacity: .92; transition: transform .6s ease, opacity .3s; }
+        .lesson-card:hover .lesson-thumb svg { transform: scale(1.05); opacity: 1; }
+        html.light.library-page .lesson-thumb { background:
+                radial-gradient(circle at 28% 22%, color-mix(in srgb, var(--c) 18%, transparent), transparent 62%),
+                linear-gradient(color-mix(in srgb, var(--c) 10%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+                linear-gradient(90deg, color-mix(in srgb, var(--c) 10%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+                color-mix(in srgb, var(--c) 5%, #ffffff); }
+    </style>
+</head>
+<body class="bg-background min-h-screen">
+<div aria-hidden="true" class="shader-background fixed inset-0 z-0 pointer-events-none">
+<canvas class="block h-full w-full" data-webgl-background></canvas>
+</div>
+<div aria-hidden="true" class="fixed inset-0 z-0 bg-[#060e20]/60 backdrop-blur-[2px] pointer-events-none"></div>
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900/80 backdrop-blur-lg flex flex-col h-full p-4 space-y-6 z-40 hidden md:flex border-r border-outline-variant/15">
+<a class="flex items-center gap-3 mb-6" href="landing.html">
+<div class="w-10 h-10 rounded-lg plasma-gradient flex items-center justify-center shadow-[0_0_20px_rgba(186,158,255,0.3)]">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h2 class="font-space-grotesk font-bold text-orange-400 leading-none">SPARK</h2>
+</div>
+</a>
+<nav class="flex-grow space-y-2">
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all group" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-manrope medium text-sm">My Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-violet-300 bg-violet-500/10 rounded-lg font-bold" href="library.html">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-manrope medium text-sm">Library</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" href="history.html">
+<span class="material-symbols-outlined">history</span>
+<span class="font-manrope medium text-sm">History</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all" href="practice.html">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-manrope medium text-sm">Practice</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-white/5 space-y-2">
+<button data-help-trigger class="w-full flex items-center space-x-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all text-left" type="button">
+<span class="material-symbols-outlined" aria-hidden="true">help</span>
+<span class="font-manrope medium text-sm">Get Help</span>
+</button>
+</div>
+</aside>
+<!-- Top App Bar Shell -->
+<header class="fixed top-0 left-0 w-full md:left-64 md:w-[calc(100%-16rem)] z-50 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-6 py-4">
+<div class="flex items-center space-x-8">
+<a class="text-2xl font-bold bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent font-space-grotesk tracking-tight" href="landing.html">NoteSpark</a>
+<div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+<a class="text-violet-400 border-b-2 border-violet-500 pb-1" href="library.html">Browse</a>
+<a class="text-slate-400 hover:text-violet-300 transition-colors" href="lessons.html">Lessons</a>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative">
+<button id="notification-button" aria-label="Notifications" class="p-2 text-slate-400 hover:text-violet-300 transition-colors relative" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span id="notification-dot" aria-hidden="true" class="hidden absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<div id="notification-dropdown" class="hidden absolute right-0 mt-3 w-80 max-w-[90vw] bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-[60]"></div>
+</div>
+<div class="relative" data-account-menu>
+<button aria-expanded="false" aria-label="Profile menu" class="w-10 h-10 rounded-full border border-primary/20 overflow-hidden object-cover" data-account-menu-button type="button">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close up portrait of a young creative engineer with thoughtful expression in a neon lit studio environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0gSUAQzoRFGNZdsrag9mWJXD9B_gpC0SbfYHpkT3_az3_7kCG14pslSXn9lmt9BlOuMzns4z62wTs34hKiPZcmIpI8kvvjPk5W1X4mtDzXgU9DB0Bt6famf-fMQmGztQqol1uZPpRu_DnYleXIfYUJjjI4obW-jGIg-axsxc0VJ-x54t9ZyKdkdmT0DcpfswDWEzJumT9AyNeOayL-3tV8dpxfmADAcJsvD-tprG9JRM_40IMnGvoonVH6qiJ4voeJpqcp1jb1819"/>
+</button>
+<div class="hidden absolute right-0 mt-3 w-48 bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-[60]" data-account-menu-panel>
+<p class="hidden px-4 pt-3 text-xs text-error" data-auth-error></p>
+<a class="block px-4 py-3 text-sm text-on-surface hover:bg-surface-container-high transition-colors" data-auth-action href="index-login.html">Login</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 pt-24 md:ml-64 min-h-screen px-4 sm:px-6 pb-28 md:pb-12">
+<!-- Search & Header Section -->
+<section class="max-w-7xl mx-auto mt-8 mb-12">
+<div class="mb-10 text-left">
+<h1 class="text-4xl sm:text-5xl md:text-7xl font-space-grotesk font-bold tracking-tighter text-on-surface mb-4 leading-tight">
+                Explore <span class="text-primary italic">Lessons</span>
+</h1>
+<p class="text-on-surface-variant max-w-2xl font-body text-lg">
+                Discover easy-to-follow guides for all your subjects. Learn faster with clear visuals and smart summaries.
+            </p>
+</div>
+<!-- Glowing Search Bar -->
+<div class="relative max-w-3xl group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-xl blur opacity-75 group-focus-within:opacity-100 transition duration-500"></div>
+<div class="relative flex items-center bg-surface-container-highest rounded-xl p-2 shadow-2xl">
+<span class="material-symbols-outlined ml-4 text-on-surface-variant">search</span>
+<input id="lesson-search" class="bg-transparent border-none focus:ring-0 w-full px-4 py-4 text-on-surface placeholder:text-on-surface-variant/50 font-body" placeholder="Search lessons, topics, or teachers..." type="text" autocomplete="off"/>
+<button id="lesson-search-btn" type="button" class="hidden sm:block px-6 py-3 bg-primary/10 text-primary rounded-lg font-bold text-sm mr-2 hover:bg-primary/20 transition-all uppercase tracking-widest">Search</button>
+</div>
+</div>
+<!-- Filter Chips: neutral until hovered or selected -->
+<div class="flex flex-wrap gap-4 mt-12" id="filter-chips" role="group" aria-label="Filter lessons by course">
+<button type="button" class="chip cat-all" data-filter="all" aria-pressed="true">
+<span class="chip-dot"></span><span>Everything</span>
+</button>
+<button type="button" class="chip cat-circuit" data-filter="circuit" aria-pressed="false">
+<span class="chip-dot"></span><span>Circuit Theory</span>
+</button>
+<button type="button" class="chip cat-physical" data-filter="physical" aria-pressed="false">
+<span class="chip-dot"></span><span>Physical Electronics</span>
+</button>
+<button type="button" class="chip cat-digital" data-filter="digital" aria-pressed="false">
+<span class="chip-dot"></span><span>Digital Electronics</span>
+</button>
+<button type="button" class="chip cat-generated" data-filter="generated" aria-pressed="false">
+<span class="chip-dot"></span><span>Generated</span>
+</button>
+</div>
+</section>
+<!-- Video Grid -->
+<section class="max-w-7xl mx-auto">
+<div id="lesson-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+<p id="empty-state" class="hidden text-center text-on-surface-variant py-16">No lessons match your search. Try a different word or choose another course.</p>
+<p class="mt-5 text-center text-xs text-on-surface-variant/60">Videos created with Google NotebookLM.</p>
+</section>
+<!-- Pagination / Footer Actions -->
+<section class="max-w-7xl mx-auto mt-20 flex flex-col sm:flex-row items-center justify-between gap-6">
+<div id="pager" class="flex items-center space-x-2"></div>
+<p id="lesson-count" class="text-on-surface-variant font-body text-sm italic"></p>
+</section>
+</main>
+<!-- Mobile Navigation Shell -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/80 backdrop-blur-xl border-t border-white/5 flex justify-around items-center py-4 z-50">
+<a class="flex flex-col items-center text-slate-400" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Feed</span>
+</a>
+<a class="flex flex-col items-center text-violet-400" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Library</span>
+</a>
+<a class="flex flex-col items-center text-slate-400" href="practice.html">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Practice</span>
+</a>
+<a class="flex flex-col items-center text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold mt-1 uppercase">Me</span>
+</a>
+</nav>
+
+<script src="api-config.js"></script>
+<script src="videos.js"></script>
+<script type="module" src="backend-catalog.js"></script>
+<script src="library-store.js"></script>
+<script>
+(function () {
+  /* ------------------------------------------------------------------
+     Video-backed lessons are generated from videos.js so their cards,
+     titles, durations, thumbnails, and player links stay in sync.
+  ------------------------------------------------------------------ */
+  var videosById = {};
+  var videoLessons = [];
+  var LESSONS = [];
+
+  var CATS = {
+    circuit:  { label: 'Circuits',  cls: 'cat-circuit'  },
+    physical: { label: 'Physical', cls: 'cat-physical' },
+    digital:  { label: 'Digital',   cls: 'cat-digital'  },
+    generated: { label: 'Generated', cls: 'cat-generated' }
+  };
+
+  /* Course-specific illustrations (inline SVG, so nothing to download) */
+  var S = '<svg viewBox="0 0 400 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">';
+  var G = '<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">';
+  var T = 'fill="currentColor" font-family="Space Grotesk, sans-serif" font-weight="700"';
+  var ART = {
+    circuit: [
+      // series loop: battery + resistor
+      S + G + '<path d="M70 60V102M50 102H90M58 118H82M70 118V164H330V60H220M70 60H140l10-20 20 40 20-40 20 40 10-20"/></g>' +
+          '<text x="100" y="98" font-size="18" ' + T + '>+</text><text x="104" y="144" font-size="18" ' + T + '>\u2212</text></svg>',
+      // parallel branches: resistors + capacitor
+      S + G + '<path d="M60 60H320M60 164H320M60 60V100M44 100H76M52 116H68M60 116V164"/>' +
+          '<path d="M130 60V84l-14 8 28 16-28 16 28 16-14 8V164"/><path d="M210 60V84l-14 8 28 16-28 16 28 16-14 8V164"/>' +
+          '<path d="M290 60V102M268 102H312M268 122H312M290 122V164"/></g></svg>',
+      // RC charging curve
+      S + G + '<path d="M60 190H350M60 190V34"/><path d="M60 190C100 80 160 52 350 48"/>' +
+          '<path stroke-dasharray="6 7" opacity=".6" d="M60 48H350M128 190V96"/></g>' +
+          '<text x="334" y="208" font-size="16" ' + T + '>t</text><text x="70" y="44" font-size="16" ' + T + '>V</text><text x="118" y="210" font-size="16" ' + T + '>\u03C4</text></svg>'
+    ],
+    physical: [
+      // energy bands
+      S + '<g fill="currentColor"><rect x="60" y="34" width="280" height="40" rx="4" opacity=".28"/><rect x="60" y="150" width="280" height="40" rx="4" opacity=".28"/>' +
+          '<circle cx="110" cy="54" r="6"/><circle cx="170" cy="46" r="6"/><circle cx="250" cy="58" r="6"/><circle cx="305" cy="48" r="6"/></g>' + G +
+          '<circle cx="130" cy="170" r="6"/><circle cx="210" cy="176" r="6"/><circle cx="280" cy="166" r="6"/><path d="M200 82V142M192 90l8-10 8 10M192 134l8 10 8-10"/></g>' +
+          '<text x="218" y="118" font-size="20" ' + T + '>Eg</text></svg>',
+      // PN junction
+      S + '<g fill="currentColor"><rect x="60" y="70" width="140" height="90" rx="4" opacity=".2"/><rect x="200" y="70" width="140" height="90" rx="4" opacity=".34"/><rect x="170" y="70" width="60" height="90" opacity=".3"/></g>' + G +
+          '<path d="M30 115H60M340 115H370"/><rect x="60" y="70" width="280" height="90" rx="4"/></g>' +
+          '<text x="104" y="128" font-size="36" ' + T + '>P</text><text x="268" y="128" font-size="36" ' + T + '>N</text>' +
+          '<text x="176" y="124" font-size="24" ' + T + '>\u2212</text><text x="206" y="124" font-size="24" ' + T + '>+</text></svg>',
+      // MOSFET cross-section
+      S + '<g fill="currentColor"><rect x="50" y="130" width="300" height="60" rx="4" opacity=".18"/><rect x="80" y="112" width="70" height="40" rx="3" opacity=".42"/><rect x="250" y="112" width="70" height="40" rx="3" opacity=".42"/><rect x="160" y="108" width="80" height="8" opacity=".5"/></g>' + G +
+          '<rect x="160" y="78" width="80" height="30" rx="3"/><path d="M200 78V52M115 112V52M285 112V52" /><path stroke-dasharray="5 6" opacity=".7" d="M150 124H250"/></g>' +
+          '<text x="104" y="44" font-size="20" ' + T + '>S</text><text x="192" y="44" font-size="20" ' + T + '>G</text><text x="274" y="44" font-size="20" ' + T + '>D</text></svg>'
+    ],
+    digital: [
+      // AND gate
+      S + G + '<path d="M150 60H190A52 52 0 0 1 190 164H150Z"/><path d="M90 84H150M90 140H150M242 112H320"/></g>' +
+          '<text x="100" y="78" font-size="16" ' + T + '>A</text><text x="100" y="134" font-size="16" ' + T + '>B</text><text x="268" y="102" font-size="16" ' + T + '>Y</text></svg>',
+      // binary stream
+      S + '<g ' + T + ' font-size="32" font-family="monospace"><text x="56" y="76" opacity=".95">1 0 1 1 0 0 1 0</text><text x="56" y="124" opacity=".55">0 1 0 1 1 1 0 1</text><text x="56" y="172" opacity=".3">1 1 0 0 1 0 1 1</text></g></svg>',
+      // D flip-flop
+      S + G + '<rect x="130" y="46" width="110" height="132" rx="6"/><path d="M80 88H130M80 148H130M240 88H300M130 140l16 8-16 8"/></g>' +
+          '<text x="146" y="98" font-size="22" ' + T + '>D</text><text x="210" y="98" font-size="22" ' + T + '>Q</text><text x="86" y="140" font-size="14" ' + T + '>CLK</text></svg>'
+    ]
+  };
+
+  var MIXED = [];
+  var order = ['circuit', 'physical', 'digital'];
+  function rebuildMixed() {
+    var byCat = {};
+    order.forEach(function (category) {
+      byCat[category] = LESSONS.filter(function (lesson) { return lesson.cat === category; });
+    });
+    MIXED.length = 0;
+    var maxPerCategory = order.reduce(function (max, category) {
+      return Math.max(max, byCat[category].length);
+    }, 0);
+    for (var i = 0; i < maxPerCategory; i++) {
+      order.forEach(function (category) {
+        if (byCat[category][i]) MIXED.push(byCat[category][i]);
+      });
+    }
+  }
+
+  function syncVideoLessons() {
+    videosById = {};
+    window.VIDEOS.forEach(function (video) { videosById[video.id] = video; });
+    videoLessons = window.VIDEOS
+      .filter(function (video) {
+        return video.course === 'digital-electronics'
+          || video.course === 'physical-electronics'
+          || video.course === 'circuit-theory'
+          || video.course === 'generated';
+      })
+      .map(function (video) {
+        var minutes = Math.floor((Number(video.duration) || 0) / 60);
+        var seconds = ('0' + ((Number(video.duration) || 0) % 60)).slice(-2);
+        var category = video.course === 'generated'
+          ? 'generated'
+          : video.course === 'digital-electronics'
+          ? 'digital'
+          : video.course === 'physical-electronics' ? 'physical' : 'circuit';
+        return {
+          id: video.id,
+          cat: category,
+          art: typeof video.art === 'number' ? video.art : 0,
+          icon: video.icon || 'play_circle',
+          title: video.title || 'Generated video',
+          desc: video.desc || '',
+          time: minutes + ':' + seconds,
+          lesson: video.lesson || '',
+          thumbnail: video.thumbnail || ''
+        };
+      });
+    LESSONS = videoLessons.slice();
+    rebuildMixed();
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function (character) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character];
+    });
+  }
+
+  var PAGE_SIZE = 9;
+  var state = { cat: 'all', q: '', page: 1 };
+
+  var grid = document.getElementById('lesson-grid');
+  var pager = document.getElementById('pager');
+  var countEl = document.getElementById('lesson-count');
+  var emptyEl = document.getElementById('empty-state');
+  var chips = document.querySelectorAll('#filter-chips .chip');
+  var searchEl = document.getElementById('lesson-search');
+
+  function cardHTML(l) {
+    var c = CATS[l.cat];
+    var video = videosById[l.id];
+    var thumbnail = l.thumbnail || (video && video.thumbnail);
+    var safeTitle = escapeHTML(l.title);
+    var safeDescription = escapeHTML(l.desc);
+    var art = ART[l.cat];
+    var thumbnailContent = thumbnail
+      ? '<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="' + escapeHTML(thumbnail) + '" alt="" aria-hidden="true" loading="lazy">'
+      : art ? art[l.art] || art[0]
+        : '<div class="h-full w-full flex items-center justify-center bg-surface-container"><span class="material-symbols-outlined text-primary" style="font-size:64px">' + escapeHTML(l.icon) + '</span></div>';
+    return '' +
+      '<article class="relative">' +
+        '<a class="lesson-card group relative block bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-highest transition-all duration-500 ' + c.cls + '" href="watch.html?id=' + encodeURIComponent(l.id) + '" aria-label="Watch ' + safeTitle + '" data-category="' + l.cat + '" data-video-id="' + escapeHTML(l.id) + '">' +
+          '<div class="relative h-56 overflow-hidden lesson-thumb">' + thumbnailContent +
+            '<div class="lesson-badge absolute top-4 left-4 px-3 py-1 rounded text-[10px] font-bold tracking-widest uppercase">' + c.label + '</div>' +
+            '<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">' +
+              '<div class="lesson-play w-16 h-16 rounded-full flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-transform">' +
+                '<span class="material-symbols-outlined text-4xl" style="font-variation-settings: \'FILL\' 1;">play_arrow</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="p-6 relative">' +
+            '<div class="lesson-ring absolute -top-10 right-6 w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">' +
+              '<span class="material-symbols-outlined">' + escapeHTML(l.icon) + '</span>' +
+            '</div>' +
+            '<h3 class="lesson-title text-xl font-space-grotesk font-bold text-on-surface mb-2 transition-colors">' + safeTitle + '</h3>' +
+            '<p class="text-sm text-on-surface-variant mb-6 line-clamp-2">' + safeDescription + '</p>' +
+            '<div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-widest">' +
+              '<span class="flex items-center"><span class="material-symbols-outlined text-sm mr-1">schedule</span> ' + escapeHTML(l.time) + '</span>' +
+              '<span class="lesson-accent">' + (l.lesson ? 'Lesson ' + escapeHTML(l.lesson) : '') + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</a>' +
+      '</article>';
+  }
+
+  function matches(l) {
+    if (state.cat !== 'all' && l.cat !== state.cat) return false;
+    if (!state.q) return true;
+    var hay = (l.title + ' ' + l.desc + ' ' + CATS[l.cat].label + ' ' + l.cat).toLowerCase();
+    return hay.indexOf(state.q) !== -1;
+  }
+
+  function pageBtn(label, cls, onClick, disabled, isIcon) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls;
+    if (isIcon) { b.innerHTML = '<span class="material-symbols-outlined">' + label + '</span>'; b.setAttribute('aria-label', label === 'chevron_left' ? 'Previous page' : 'Next page'); }
+    else b.textContent = label;
+    if (disabled) { b.disabled = true; b.style.opacity = '.4'; b.style.cursor = 'not-allowed'; }
+    else b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function render() {
+    var list = MIXED.filter(matches);
+    var pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if (state.page > pages) state.page = pages;
+    var slice = list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+
+    grid.innerHTML = slice.map(cardHTML).join('');
+    emptyEl.classList.toggle('hidden', list.length > 0);
+
+    var base = 'w-10 h-10 rounded-md border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-highest transition-colors';
+    pager.innerHTML = '';
+    if (pages > 1) {
+      pager.appendChild(pageBtn('chevron_left', base, function () { state.page--; render(); }, state.page === 1, true));
+      for (var p = 1; p <= pages; p++) (function (n) {
+        var active = n === state.page;
+        pager.appendChild(pageBtn(String(n), active ? 'w-10 h-10 rounded-md bg-primary text-on-primary font-bold' : base, function () { state.page = n; render(); }, false, false));
+      })(p);
+      pager.appendChild(pageBtn('chevron_right', base, function () { state.page++; render(); }, state.page === pages, true));
+    }
+    countEl.textContent = list.length
+      ? 'Showing ' + slice.length + ' of ' + list.length + ' lesson' + (list.length === 1 ? '' : 's')
+      : '';
+  }
+
+  syncVideoLessons();
+  window.addEventListener('notespark:catalog-updated', function () {
+    syncVideoLessons();
+    render();
+  });
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      state.cat = chip.getAttribute('data-filter');
+      state.page = 1;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      render();
+    });
+  });
+
+  function runSearch() { state.q = searchEl.value.trim().toLowerCase(); state.page = 1; render(); }
+  searchEl.addEventListener('input', runSearch);
+  searchEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') runSearch(); });
+  document.getElementById('lesson-search-btn').addEventListener('click', runSearch);
+
+  render();
+
+})();
+</script>
+<script src="webgl-background.js"></script>
+<script src="notifications.js"></script>
+<script type="module" src="account-menu.js"></script>
+<script src="page-transition.js"></script>
+<script src="theme.js"></script>
+<script src="help.js"></script>
+</body></html>

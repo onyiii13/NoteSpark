@@ -1,0 +1,18 @@
+{
+  "concepts": [
+    {
+      "title": "RC Charging: Exponential Rise of Capacitor Voltage with Time Constant τ = RC",
+      "explanation": "When a capacitor charges, its voltage increases exponentially according to Vc(t) = Vs(1 - exp(-t/RC)), where Vs is the source voltage, R is the resistance, C is the capacitance, and t is time. The time constant is defined as τ = RC.",
+      "start_unit": 2,
+      "end_unit": 2,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "RC Discharging: Exponential Decay of Capacitor Voltage Through a Resistor",
+      "explanation": "When a charged capacitor discharges through a resistor, its voltage decreases exponentially over time. The document does not provide an explicit discharge equation, so this concept is limited to the qualitative exponential decay behavior stated in the source.",
+      "start_unit": 3,
+      "end_unit": 3,
+      "visualization_hint": "graph"
+    }
+  ]
+}

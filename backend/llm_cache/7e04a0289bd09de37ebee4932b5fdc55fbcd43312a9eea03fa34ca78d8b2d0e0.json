@@ -1,0 +1,46 @@
+{
+  "concepts": [
+    {
+      "title": "Ohm's Law: Linear Resistor Voltage-Current Relationship",
+      "explanation": "Ohm's Law describes the relationship between voltage, current, and resistance in a linear resistor. The voltage across a resistor is proportional to the current flowing through it, provided its resistance remains constant. The relation is V = IR. Example from the document: a 10-ohm resistor carrying 2 amperes has a voltage drop of 20 volts.",
+      "start_unit": 5,
+      "end_unit": 7,
+      "visualization_hint": "equation"
+    },
+    {
+      "title": "Kirchhoff's Current Law (KCL) at a Node",
+      "explanation": "Kirchhoff's Current Law states that the algebraic sum of currents entering and leaving a node is zero. This follows from conservation of electric charge. The document expresses this as I1 + I2 = I3. Example from the document: if currents of 3 A and 2 A enter a node, the total current leaving is 5 A.",
+      "start_unit": 8,
+      "end_unit": 10,
+      "visualization_hint": "circuit"
+    },
+    {
+      "title": "Kirchhoff's Voltage Law (KVL) Around a Closed Loop",
+      "explanation": "Kirchhoff's Voltage Law states that the algebraic sum of voltage rises and drops around any closed circuit loop is zero. It follows from conservation of energy in lumped circuit models, and is expressed as ΣV = 0. Example from the document: for a loop containing a 12 V source and two resistor voltage drops, the drops must add up to 12 V.",
+      "start_unit": 11,
+      "end_unit": 13,
+      "visualization_hint": "circuit"
+    },
+    {
+      "title": "Capacitor Charge Storage and Stored Energy",
+      "explanation": "A capacitor stores energy in an electric field between its plates. The charge stored is proportional to the voltage across it, given by Q = CV. The energy stored in the capacitor is E = (1/2)CV².",
+      "start_unit": 14,
+      "end_unit": 17,
+      "visualization_hint": "equation"
+    },
+    {
+      "title": "Capacitor Voltage Continuity in Ideal Circuits",
+      "explanation": "In an ideal circuit, capacitor voltage cannot change instantaneously when the current remains finite. This condition governs how the capacitor voltage behaves at switching instants.",
+      "start_unit": 18,
+      "end_unit": 18,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "RC Circuit Transient Response: Charging and Discharging with Time Constant τ = RC",
+      "explanation": "An RC circuit contains a resistor and capacitor. When a DC voltage source is connected to an initially uncharged capacitor through a resistor, the capacitor voltage increases exponentially toward the supply voltage according to Vc(t) = Vs(1 - e^(-t/RC)). The time constant is τ = RC; after one time constant the capacitor reaches approximately 63.2% of its final voltage. When the source is removed and the capacitor discharges through the resistor, its voltage decreases exponentially according to Vc(t) = V0 e^(-t/RC). After one time constant, approximately 36.8% of the initial voltage remains.",
+      "start_unit": 19,
+      "end_unit": 24,
+      "visualization_hint": "graph"
+    }
+  ]
+}

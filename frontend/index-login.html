@@ -1,0 +1,387 @@
+<!DOCTYPE html><html class="dark overflow-x-hidden" lang="en"><head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/svg+xml" href="spark-favicon.svg">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <script>if(localStorage.getItem("notespark-theme")==="light"){document.documentElement.classList.add("light");document.documentElement.classList.remove("dark")}</script>
+    <link href="theme.css" rel="stylesheet">
+    <title>NoteSpark | Login</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#dee5ff",
+                        "surface-container-highest": "#192540",
+                        "on-tertiary-fixed-variant": "#00695e",
+                        "inverse-primary": "#6e3bd7",
+                        "on-secondary-fixed-variant": "#7f3f00",
+                        "primary-fixed": "#ae8dff",
+                        "inverse-surface": "#faf8ff",
+                        "surface-container": "#0f1930",
+                        "secondary": "#fd933d",
+                        "tertiary-container": "#65fde6",
+                        "on-surface": "#dee5ff",
+                        "secondary-fixed": "#ffc69f",
+                        "on-primary-fixed": "#000000",
+                        "on-error": "#490013",
+                        "outline": "#6d758c",
+                        "background": "#060e20",
+                        "tertiary": "#c6fff3",
+                        "on-tertiary-fixed": "#004a41",
+                        "surface-bright": "#1f2b49",
+                        "on-secondary-container": "#fff6f2",
+                        "error-dim": "#d73357",
+                        "error-container": "#a70138",
+                        "surface-container-high": "#141f38",
+                        "primary": "#ba9eff",
+                        "inverse-on-surface": "#4d556b",
+                        "outline-variant": "#40485d",
+                        "on-secondary": "#4c2300",
+                        "tertiary-fixed": "#65fde6",
+                        "surface-container-lowest": "#000000",
+                        "primary-fixed-dim": "#a27cff",
+                        "primary-dim": "#8455ef",
+                        "on-primary-fixed-variant": "#370086",
+                        "surface": "#060e20",
+                        "surface-dim": "#060e20",
+                        "surface-tint": "#ba9eff",
+                        "secondary-dim": "#ec8731",
+                        "tertiary-dim": "#48e5d0",
+                        "secondary-container": "#944a00",
+                        "surface-container-low": "#091328",
+                        "tertiary-fixed-dim": "#54eed8",
+                        "primary-container": "#ae8dff",
+                        "on-tertiary-container": "#005e54",
+                        "on-tertiary": "#00685c",
+                        "on-primary": "#39008c",
+                        "error": "#ff6e84",
+                        "on-secondary-fixed": "#552800",
+                        "on-primary-container": "#2b006e",
+                        "on-surface-variant": "#a3aac4",
+                        "secondary-fixed-dim": "#ffb37c",
+                        "on-error-container": "#ffb2b9",
+                        "surface-variant": "#192540"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(25, 37, 64, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .plasma-gradient {
+            background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%);
+        }
+        .secondary-flare {
+            background: linear-gradient(135deg, #fd933d 0%, #ff6e84 100%);
+        }
+        .ink-glow {
+            box-shadow: 0 0 40px rgba(186, 158, 255, 0.1);
+        }
+        input:focus + label, input:not(:placeholder-shown) + label {
+            transform: translateY(-1.5rem) scale(0.85);
+            color: #c6fff3;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<main class="flex min-h-screen w-full flex-col lg:flex-row">
+    <!-- Left Side: Visual Schematic (60% Width on Desktop) -->
+    <section class="relative h-[40vh] lg:h-auto lg:w-3/5 overflow-hidden bg-surface-container-lowest flex shrink-0">
+        <!-- Fluid/Abstract Background -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-[-10%] left-[-10%] w-[120%] h-[120%] opacity-20">
+                <img alt="Abstract neural network schematic" class="w-full h-full object-cover grayscale brightness-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmexrELAzmg-1C3tdef866xfdvtE3c_8dNrs3604iDAY1ybgLc3uBWdJVtBXBFvOB6gDNfFYa_rco4fELYRYLiOkbowzd-xy4UC7N55XYad2UT4ytTCcw7iBRmn958YEqbdmAxNUfBDgJUaaSMcTS1S-mXBZFYE852kKlhdV9oOcPV9BoAfnfO98CFXoihB3bPtOSb4RqXNpwqoP9kDvdfR5duApNkIvOCYWIRWIhEaABkAIpwtbm4Z2vwwUOGaQlG_OocnIsMXjGz">
+            </div>
+            <!-- Dynamic Overlay Gradients -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-surface via-transparent to-primary/20"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(186,158,255,0.15),transparent_50%)]"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(253,147,61,0.1),transparent_50%)]"></div>
+        </div>
+        <!-- Content Overlay -->
+        <div class="relative z-10 flex flex-col justify-between p-8 lg:p-16 w-full h-full">
+            <div>
+                <a href="landing.html" class="text-2xl lg:text-3xl font-bold font-headline bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent tracking-tight">
+                    NOTESPARK
+                </a>
+            </div>
+            <div class="max-w-2xl mt-auto lg:mt-0">
+                <h2 class="text-3xl lg:text-6xl font-bold font-headline leading-tight tracking-tighter mb-4 lg:mb-6">
+                    Turn your notes into <span class="text-secondary">pure genius.</span>
+                </h2>
+                <p class="text-on-surface-variant text-base lg:text-xl leading-relaxed font-light hidden lg:block">
+                    The ultimate study companion. Use AI-powered insights to master any subject and ace your exams with ease.
+                </p>
+            </div>
+            <div class="flex items-center gap-4 lg:gap-8 mt-4 lg:mt-0">
+                <div class="flex -space-x-3 lg:-space-x-4">
+                    <img class="w-10 h-10 lg:w-12 lg:h-12 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDoDpVcXa9MgGX6NrD56kE0gdligoglJIy3CDeHqquYcflDCh8TaylEzv1ZLSLbH1vKn1h_svjm2Ik46WLmIzV3a8p8kbi72h_GL6eYT6yckFE54Pa1156xbZyN3dGOp8NSuXmtkDMK8ZlGgUeF4mgl0LFpy3terZ1exqJX2bgws7qOxw3oCOyuTUNaTsqo83XnMorq_0RoxzSC_eLJ-VuYbYNtEHdy6YswzZSMKSZK_rgo-thPBHotnJnvWHgvvVXcjTB0BpaNMTP">
+                    <img class="w-10 h-10 lg:w-12 lg:h-12 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuTREy5YRRR-rYac-AQt6kvsNVx3CZKrbSQ-5khLzwRYDZBUaOIdbySc2a3CNozhc3lI_Wo8kBShkxXmY67o7eK15AqKePe4lVzXlt7WM87bPXo7_9hC6jeeCV6bW-UuF9_UprKv8khuPbZkG-jNgq84tjFhCOPHRe55aWe-g7BLpDdD1hHC2Sm71ZZEJtLhhIx0GzkXMNQG4t4wbHptY2_ZZomXJq2Xs8mIktXLHrNEHLibrbl3kc16LE_5gogs9SqdKuvvPWM1Gu">
+                    <img class="w-10 h-10 lg:w-12 lg:h-12 rounded-full border-2 border-surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOq2hjyHSKX9AG4mUG9zwQkz5EPH_AbPWaTpkDrdroqNbqKlRuE0jhxHUNwOTNglortI3oCKyNm6umcRgEDkWUe88yRep8QZZbIH_KU3ubJjCFqqOAv5Y2u0KWJ4Rven9c30_Jr2XPctIG8mYuulC9UYiLKA4o_6p40ENEoVAL78ysndX3PE35FlgChda8J39tRaQCDLMYWiXpwrSzi6eoU5Wxc_ySoibHga0WMrfKQbG_iNmUWBFgaG8_M2ccohFKenm9gfgSil-Z">
+                </div>
+                <div class="text-[10px] lg:text-sm font-label text-on-surface-variant uppercase tracking-widest">
+                    Used by <span class="text-tertiary">12,000+</span> students
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Right Side: Login Form (40% Width on Desktop) -->
+    <section class="w-full lg:w-2/5 flex flex-col items-center justify-center p-8 lg:p-12 bg-surface-container-low relative">
+        <div class="w-full max-w-md space-y-8">
+            <div class="flex items-center justify-between">
+                <div class="space-y-1">
+                    <h3 class="text-3xl lg:text-4xl font-headline font-bold text-on-surface tracking-tight">Welcome Back!</h3>
+                    <p class="text-on-surface-variant font-label text-sm lg:text-base">Sign in to start learning.</p>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="glass-card rounded-xl p-6 lg:p-8 space-y-6 relative border border-outline-variant/15 ink-glow">
+
+                <!-- Error / status message -->
+                <p id="auth-message" class="hidden text-sm text-error bg-error-container/20 border border-error/30 rounded-lg px-4 py-3 font-label"></p>
+
+                <!-- Email Field -->
+                <div class="relative group">
+                    <div class="absolute -inset-0.5 plasma-gradient rounded-lg opacity-0 group-focus-within:opacity-30 transition duration-500"></div>
+                    <div class="relative">
+                        <input class="w-full bg-surface-container-highest border-none rounded-lg py-4 px-4 text-on-surface placeholder-transparent focus:ring-1 focus:ring-tertiary transition-all duration-300" id="email" placeholder=" " type="email">
+                        <label class="absolute left-4 top-4 text-on-surface-variant transition-all duration-300 pointer-events-none font-label" for="email">School Email</label>
+                    </div>
+                </div>
+                <!-- Password Field -->
+                <div class="relative group">
+                    <div class="absolute -inset-0.5 plasma-gradient rounded-lg opacity-0 group-focus-within:opacity-30 transition duration-500"></div>
+                    <div class="relative">
+                        <input class="w-full bg-surface-container-highest border-none rounded-lg py-4 px-4 text-on-surface placeholder-transparent focus:ring-1 focus:ring-tertiary transition-all duration-300" id="password" placeholder=" " type="password">
+                        <label class="absolute left-4 top-4 text-on-surface-variant transition-all duration-300 pointer-events-none font-label" for="password">Password</label>
+                    </div>
+                </div>
+                <div id="remember-row" class="flex items-center justify-between text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer text-on-surface-variant hover:text-on-surface transition-colors">
+                        <input class="w-4 h-4 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary focus:ring-offset-surface" type="checkbox">
+                        <span class="font-label">Remember me</span>
+                    </label>
+                    <a class="text-tertiary hover:text-tertiary-dim font-medium transition-colors" href="#">Forgot Password?</a>
+                </div>
+                <button id="sign-in-button" type="button" class="w-full plasma-gradient text-on-primary-fixed py-4 rounded-lg font-bold font-headline tracking-widest text-sm hover:opacity-90 transform active:scale-95 transition-all duration-200 shadow-lg shadow-primary/20">
+                    SIGN IN
+                </button>
+                <div class="relative flex items-center py-2">
+                    <div class="flex-grow border-t border-outline-variant/20"></div>
+                    <span class="flex-shrink mx-4 text-xs font-label text-on-surface-variant uppercase tracking-widest">or sign in with</span>
+                    <div class="flex-grow border-t border-outline-variant/20"></div>
+                </div>
+                <!-- Social Logins -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button id="microsoft-login" type="button" class="flex items-center justify-center gap-2 bg-surface-container hover:bg-surface-container-highest border border-outline-variant/15 py-3 rounded-lg transition-all font-label text-sm">
+                        <span class="material-symbols-outlined text-base">school</span>
+                        Microsoft
+                    </button>
+                    <button id="google-login" type="button" class="flex items-center justify-center gap-2 bg-surface-container hover:bg-surface-container-highest border border-outline-variant/15 py-3 rounded-lg transition-all font-label text-sm">
+                        <span class="material-symbols-outlined text-base">cloud</span>
+                        Google
+                    </button>
+                </div>
+            <div class="text-center pt-2">
+    <p id="toggle-prompt" class="text-on-surface-variant font-label text-xs uppercase tracking-wider mb-1">New here?</p>
+    <a id="toggle-mode" class="text-secondary font-bold hover:underline underline-offset-4 text-sm" href="#">Create Account</a>
+</div></div>
+
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[10px] font-label text-outline uppercase tracking-[0.2em] opacity-50">
+                <span class="">v2.4-STUDENT</span>
+                <span class="">System Status: Online</span>
+            </div>
+        </div>
+    </section>
+</main>
+<!-- Background Ambient Glows -->
+<div class="fixed top-0 right-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 left-0 w-[500px] h-[500px] bg-secondary/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+
+
+<!-- Firebase Authentication -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+    import {
+        getAuth,
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword,
+        signInWithPopup,
+        GoogleAuthProvider,
+        OAuthProvider
+    } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+    /*
+     * REPLACE THESE VALUES WITH YOUR FIREBASE WEB APP CONFIG.
+     * Firebase Console:
+     * Project settings -> Your apps -> Web app -> SDK setup and configuration
+     */
+    const firebaseConfig = {
+        apiKey: "AIzaSyBL53l6q8iLenPMR1I52GEfLgODOVYXS80",
+        authDomain: "notespark-968cc.firebaseapp.com",
+        projectId: "notespark-968cc",
+        storageBucket: "notespark-968cc.firebasestorage.app",
+        messagingSenderId: "956755787523",
+        appId: "1:956755787523:web:8ca8aee0e6a69630b87336",
+        measurementId: "G-R9TNEXXQ78"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const signInButton = document.getElementById("sign-in-button");
+    const googleButton = document.getElementById("google-login");
+    const microsoftButton = document.getElementById("microsoft-login");
+    const authMessage = document.getElementById("auth-message");
+    const toggleModeLink = document.getElementById("toggle-mode");
+    const toggleModePrompt = document.getElementById("toggle-prompt");
+    const rememberRow = document.getElementById("remember-row");
+
+    // Track whether the form is in "sign in" or "create account" mode
+    let isSignUpMode = false;
+
+    function setMode(signUp) {
+        isSignUpMode = signUp;
+        clearMessage();
+
+        if (isSignUpMode) {
+            signInButton.textContent = "CREATE ACCOUNT";
+            toggleModePrompt.textContent = "Already have an account?";
+            toggleModeLink.textContent = "Sign In";
+            rememberRow.classList.add("hidden");
+        } else {
+            signInButton.textContent = "SIGN IN";
+            toggleModePrompt.textContent = "New here?";
+            toggleModeLink.textContent = "Create Account";
+            rememberRow.classList.remove("hidden");
+        }
+    }
+
+    toggleModeLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        setMode(!isSignUpMode);
+    });
+
+    function showMessage(message) {
+        authMessage.textContent = message;
+        authMessage.classList.remove("hidden");
+    }
+
+    function clearMessage() {
+        authMessage.textContent = "";
+        authMessage.classList.add("hidden");
+    }
+
+    function goToLandingPage() {
+        window.navigateWithLoading("landing.html");
+    }
+
+    // Email + password (sign in OR create account, depending on mode)
+    signInButton.addEventListener("click", async () => {
+        clearMessage();
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+            showMessage("Please enter your email and password.");
+            return;
+        }
+
+        if (isSignUpMode && password.length < 6) {
+            showMessage("Password must be at least 6 characters.");
+            return;
+        }
+
+        signInButton.disabled = true;
+        signInButton.textContent = isSignUpMode ? "CREATING ACCOUNT..." : "SIGNING IN...";
+
+        try {
+            if (isSignUpMode) {
+                await createUserWithEmailAndPassword(auth, email, password);
+            } else {
+                await signInWithEmailAndPassword(auth, email, password);
+            }
+            goToLandingPage();
+        } catch (error) {
+            console.error(error);
+
+            const messages = {
+                "auth/invalid-credential": "Incorrect email or password.",
+                "auth/invalid-email": "Please enter a valid email address.",
+                "auth/user-disabled": "This account has been disabled.",
+                "auth/too-many-requests": "Too many attempts. Please try again later.",
+                "auth/email-already-in-use": "An account with this email already exists.",
+                "auth/weak-password": "Password must be at least 6 characters."
+            };
+
+            showMessage(messages[error.code] || "Something went wrong. Please try again.");
+        } finally {
+            signInButton.disabled = false;
+            signInButton.textContent = isSignUpMode ? "CREATE ACCOUNT" : "SIGN IN";
+        }
+    });
+
+    // Google
+    googleButton.addEventListener("click", async () => {
+        clearMessage();
+
+        try {
+            const provider = new GoogleAuthProvider();
+            await signInWithPopup(auth, provider);
+            goToLandingPage();
+        } catch (error) {
+            console.error(error);
+
+            if (error.code !== "auth/popup-closed-by-user") {
+                showMessage("Google sign-in was unsuccessful. Please try again.");
+            }
+        }
+    });
+
+    // Microsoft
+    microsoftButton.addEventListener("click", async () => {
+        clearMessage();
+
+        try {
+            const provider = new OAuthProvider("microsoft.com");
+            await signInWithPopup(auth, provider);
+            goToLandingPage();
+        } catch (error) {
+            console.error(error);
+
+            if (error.code !== "auth/popup-closed-by-user") {
+                showMessage("Microsoft sign-in was unsuccessful. Please try again.");
+            }
+        }
+    });
+</script>
+
+<script src="page-transition.js"></script>
+<script src="theme.js"></script>
+</body></html>

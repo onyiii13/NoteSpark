@@ -1,0 +1,60 @@
+{
+  "concepts": [
+    {
+      "title": "Fundamental Digital Filter Building Blocks: Adder, Multiplier, and Delay Element",
+      "explanation": "Digital filters are implemented using three fundamental building blocks. The adder has two inputs and one output and adds the two inputs together, z(n) = x(n) + y(n). The multiplier is a gain element that multiplies the input signal by a constant, ax(n). The delay element delays the incoming signal by one sample, producing x(n-1) (represented as z^-1). Digital filters can be represented using either a block diagram or a signal flow graph, and the document presents these three elements in both forms (Figures 1 and 2). The document states that these three elements are needed to completely describe digital filters.",
+      "start_unit": 2,
+      "end_unit": 4,
+      "visualization_hint": "block_diagram"
+    },
+    {
+      "title": "IIR Filter Structure and Bilinear Transformation Design",
+      "explanation": "Infinite Impulse Response (IIR) filters are defined by the form of their response to a unit pulse input and are commonly implemented with a feedback (recursive) structure. A commonly used IIR design approach is the bilinear transformation, which begins with the transfer function of an analog filter and maps it from the s-domain to the z-domain using the mapping s = (2/T)(z-1)/(z+1), derived via differential equations (citing Proakis). This mapping yields a general IIR form with an arbitrary number of poles and zeros, H(z) = B(z)/A(z), with the corresponding difference equation y(n) = sum_{m=0}^{M} b_m x(n-m) - sum_{m=1}^{N} a_m y(n-m) (citing Ingle). The system is realized with a signal flow graph using feedforward coefficients b0 through b4, feedback coefficients -a1 through -a4, and z^-1 delay elements (Figure 3).",
+      "start_unit": 5,
+      "end_unit": 5,
+      "visualization_hint": "equation"
+    },
+    {
+      "title": "FIR Filter Structure and Non-Recursive Realization",
+      "explanation": "Finite Impulse Response (FIR) filters are defined by the form of their response to a unit pulse input and usually require no feedback (non-recursive). An FIR filter has the difference equation y(n) = sum_{k=0}^{M} b_k x(n-k) (citing Proakis). Taking the z-transform gives the system response H(z) = b0 + b1 z^-1 + ... + bM z^-M, which is a polynomial in z^-1 (citing Ingle). Its signal flow graph is straightforward: the input x(n) passes through a chain of z^-1 delay elements, each tap is weighted by a coefficient b0 through b4, and the weighted terms are summed to form y(n) (Figure 4).",
+      "start_unit": 5,
+      "end_unit": 6,
+      "visualization_hint": "block_diagram"
+    },
+    {
+      "title": "Matlab Digital Filter Design Algorithm Families for IIR and FIR Filters",
+      "explanation": "Matlab provides several design algorithms for creating and analyzing both IIR and FIR digital filters. The IIR algorithms available are Butterworth, Chebyshev type 1 and type 2, and elliptic. The FIR algorithms are equiripple, least squares, and Kaiser window. The Matlab code for these IIR filters involves bilinear transformations and function calls to analog prototype filters.",
+      "start_unit": 6,
+      "end_unit": 6,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Matlab Filter Design Approaches: Function-Call Code Versus Sptool GUI",
+      "explanation": "Matlab offers two options for digital filter design: writing code that calls built-in filter design functions, or designing filters in Sptool, a graphical user interface. The document reports that Sptool is a quicker and simpler option than making function calls. Sptool is more user-friendly because the filter spectrum is displayed immediately, and the user can zoom into areas of interest such as the passband. Its main shortcoming is that it displays only the magnitude response, not the phase response. The function-call approach requires writing code but provides the full set of algorithm outputs, including phase response.",
+      "start_unit": 2,
+      "end_unit": 4,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Lowpass IIR Filter Design Procedure Using Analog Prototypes, Prewarping, and Bilinear Transformation",
+      "explanation": "A lowpass digital filter is designed in Matlab using analog prototypes (Chebyshev, Butterworth, or Elliptic) with the specifications: cutoff frequency 1000 Hz, sample frequency 8000 Hz, passband ripple 0.5 dB, stopband attenuation 60 dB, and transition band 100 Hz. The procedure in the Chebyshev example normalizes the digital passband and stopband frequencies (wp = 0.125*2*pi, ws = 0.1375*2*pi), prewarps them to analog prototype frequencies using OmegaP = (2/T)tan(wp/2) and OmegaS = (2/T)tan(ws/2) with T = 1/Fs, computes the analog prototype with chb1(OmegaP, OmegaS, Rp, As), converts it to a digital filter with bilinear(cs, ds, Fs), and evaluates the response with freqz. The magnitude response is plotted against frequency in Hz. The same code is used for elliptic and Butterworth designs, changing only the prototype function (elliptic() or butterworth()). Resulting magnitude and phase responses are shown in Figures 8 to 10.",
+      "start_unit": 7,
+      "end_unit": 8,
+      "visualization_hint": "process_flow"
+    },
+    {
+      "title": "Trade-offs Among Chebyshev, Butterworth, and Elliptic Lowpass Filters",
+      "explanation": "For the same lowpass design constraints, the filter orders were Chebyshev 9, elliptic 5, and Butterworth 32. The elliptic design generally yields the simplest filter (lowest complexity). The Butterworth filter is the most complex but gives the best passband ripple performance, with almost no ripple in the passband (monotonic). The elliptic and Chebyshev filters show much more passband ripple. Considering magnitude response and complexity together, the elliptic filter is most likely the optimum choice, but its phase response is more nonlinear than the Chebyshev and Butterworth responses. If a sharp cutoff with relatively low complexity is required, the elliptic filter is preferred; if a more linear phase response is needed, a Chebyshev or Butterworth filter should be chosen.",
+      "start_unit": 8,
+      "end_unit": 11,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "Highpass and Bandpass IIR Filter Design Using Matlab Order Estimation and Design Functions",
+      "explanation": "Matlab provides functions for lowpass-to-highpass and lowpass-to-bandpass conversions. For a Chebyshev highpass design, the filter order is found with cheb1ord() and the filter is designed with cheby1(N, Rp, wn, 'high') using the passband ripple and 3 dB cutoff frequency. The Butterworth prototype uses butter() and buttord(), and the elliptic prototype uses ellip() and ellipord(). The example highpass filter has a passband around 1100 Hz with a 100 Hz transition band, and its magnitude response is plotted from 800 Hz to 1200 Hz. For bandpass filters, the passband and stopband frequencies (wp and ws) are two-element vectors, since there are two passband and two stopband edges. The elliptic bandpass example uses ellipord(wp/pi, ws/pi, Rp, As) to find the order and wn, then ellip(N, Rp, As, wn) to design the filter, and plots the magnitude response from 500 Hz to 3500 Hz.",
+      "start_unit": 11,
+      "end_unit": 12,
+      "visualization_hint": "process_flow"
+    }
+  ]
+}

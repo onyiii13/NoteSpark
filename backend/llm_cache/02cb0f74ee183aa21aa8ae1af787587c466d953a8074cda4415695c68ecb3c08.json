@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Reverse-Biased PN Junction: Bias Condition and Effect on Potential Barrier and Depletion Region",
+      "explanation": "A PN junction is reverse biased when the p-type side is connected to a lower electrical potential than the n-type side. Under this condition, reverse bias increases the potential barrier and generally widens the depletion region.",
+      "start_unit": 23,
+      "end_unit": 25,
+      "visualization_hint": "circuit"
+    }
+  ]
+}

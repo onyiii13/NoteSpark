@@ -1,0 +1,74 @@
+{
+  "concepts": [
+    {
+      "title": "Radar Ranging by Pulse Echo Time-of-Flight",
+      "explanation": "Radar (Radio Detection and Ranging) is an electromagnetic system for detecting and locating objects. It determines distance to an object by measuring the time required for a radio signal to travel from a transmitter to the object and return. The transmitter sends pulses of radio waves through an antenna or radar dish. When a pulse strikes a target, it bounces off as an echo signal, and the receiving antenna detects and amplifies this reflected pulse. The echo gives information about the object's location and speed. Locating an object generally requires measuring three coordinates: range, angle of azimuth (horizontal direction), and angle of elevation. Radar can detect range, altitude, direction, or speed using reflection of radio waves.",
+      "start_unit": 1,
+      "end_unit": 2,
+      "visualization_hint": "process_flow"
+    },
+    {
+      "title": "Functional Blocks of a Pulse Radar System: Transmitter, Receiver, and Power Supply",
+      "explanation": "A radar set consists fundamentally of a transmitter and a receiver, and the operation of a typical pulse radar is described by a basic block diagram. The transmitter creates the radio wave to be sent, modulates it to form the pulse train, and amplifies the signal to a high power level to provide adequate range. The receiver intercepts the returned radio signal and amplifies it. It must be sensitive to the range of frequencies being transmitted, and to provide the greatest range it must be very sensitive without introducing excessive noise. The power supply provides electrical power for all components. The transmitter is the largest power consumer and may require several kW of average power. The power supply only needs to supply the average power consumed, not the high power level during the actual pulse transmission.",
+      "start_unit": 1,
+      "end_unit": 2,
+      "visualization_hint": "block_diagram"
+    },
+    {
+      "title": "Synchronizer Timing Control of Pulse Repetition and Range Measurement",
+      "explanation": "The synchronizer coordinates the timing for range determination. It regulates the rate at which pulses are sent, which sets the pulse repetition frequency (PRF), and it resets the timing clock for range determination for each pulse. Signals from the synchronizer are sent simultaneously to the transmitter, which sends a new pulse, and to the display, which resets the return sweep.",
+      "start_unit": 2,
+      "end_unit": 2,
+      "visualization_hint": "process_flow"
+    },
+    {
+      "title": "Duplexer Transmit/Receive Switching with a Shared Antenna",
+      "explanation": "The duplexer is a switch that alternately connects the transmitter or the receiver to the antenna. During transmission of an outgoing pulse, the duplexer is aligned to the transmitter for the duration of the pulse, denoted PW. After the pulse has been sent, the duplexer aligns the antenna to the receiver to receive the echo. When the next pulse is sent, the duplexer shifts back to the transmitter. The cycle thus allows one antenna to serve both transmission and reception in sequence.",
+      "start_unit": 2,
+      "end_unit": 2,
+      "visualization_hint": "process_flow"
+    },
+    {
+      "title": "Antenna Beam Focusing and Servo-Controlled Beam Positioning",
+      "explanation": "The antenna takes the radar pulse from the transmitter and radiates it into the air. It must focus the energy into a well-defined beam, which increases the power and permits determination of the target's direction. The servo unit positions the orientation of the antenna beam in response to control signals from an operator, a control unit with preset functions, or a control unit commanded by another system.",
+      "start_unit": 3,
+      "end_unit": 3,
+      "visualization_hint": "block_diagram"
+    },
+    {
+      "title": "Historical Use of Waveguides in High-Power Radar",
+      "explanation": "The first practical use of waveguides occurred with the development of radar during World War II. The high powers and high frequencies involved in radar systems are carried much more efficiently by waveguides than by transmission lines.",
+      "start_unit": 1,
+      "end_unit": 1,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Radar Applications in Air Traffic Control and Aircraft Navigation",
+      "explanation": "Radars are employed throughout the world to control air traffic safely, both en route and in the vicinity of airports. High-resolution radar monitors aircraft and ground vehicular traffic at large airports. Radar has been used with ground-control approach (GCA) systems to guide aircraft to a safe landing in bad weather. On aircraft, weather avoidance radar outlines regions of precipitation to the pilot and can also be used for terrain avoidance. Airborne radar may detect other aircraft, ships, or land vehicles, and may be used for mapping of land, storm avoidance, terrain avoidance, and navigation.",
+      "start_unit": 3,
+      "end_unit": 3,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Radar Applications in Ship Safety and Maritime Navigation",
+      "explanation": "Shipboard radar is used as a navigation aid and safety device to locate buoys, shorelines, and other ships. Radar enhances ship travel safety by warning of potential collisions with other ships and by detecting navigation buoys, especially in poor visibility. Automatic detection and tracking equipment, also called plot extractors, is commercially available for use with such radars for collision avoidance. Shore-based radar of moderately high resolution is used for surveillance of harbors as an aid to navigation.",
+      "start_unit": 3,
+      "end_unit": 3,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Radar Applications in Space Operations and Remote Sensing",
+      "explanation": "Space vehicles have used radar for rendezvous and docking and for landing on the moon, as well as for remote sensing of the earth's environment and planetary exploration. Radar has been used as a remote sensor of weather and to probe the moon and planets (radar astronomy). The ionospheric sounder, an important adjunct for HF (short wave) communications, is a radar. Remote sensing with radar also covers Earth resources, including measurement and mapping of sea conditions, water resources, ice cover, agriculture, forestry, geological formations, and environmental pollution. Platforms for these radars include satellites as well as aircraft.",
+      "start_unit": 4,
+      "end_unit": 4,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Radar Applications in Law Enforcement and Military Systems",
+      "explanation": "Radar is widely used to measure the speed of automobile traffic by highway police and has also been employed to detect intruders. Many civilian radar applications are also used by the military. The traditional military role of radar has been surveillance, navigation, and the control and guidance of weapons.",
+      "start_unit": 4,
+      "end_unit": 4,
+      "visualization_hint": "general"
+    }
+  ]
+}

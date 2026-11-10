@@ -1,0 +1,6 @@
+{
+  "merge": true,
+  "title": "RC Discharging: Exponential Decay of Capacitor Voltage Through a Resistor",
+  "explanation": "When a charged capacitor discharges through a resistor, its voltage decreases exponentially over time. The discharge voltage follows Vc(t) = V0 exp(-t/RC), where V0 is the initial capacitor voltage, t is time, R is the resistance, and C is the capacitance. The time constant RC determines how quickly the voltage decreases.",
+  "visualization_hint": "graph"
+}

@@ -1,0 +1,906 @@
+[
+  {
+    "id": "circuit-theory-1",
+    "title": "Circuit Analysis Made Easy",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/circuit-theory-1.mp4",
+    "description": "Learn how to solve complex circuits step-by-step using simple methods.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-analog-to-digital-math",
+    "title": "Analog to Digital Math",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Analog_to_Digital_Math.mp4",
+    "description": "Follow the maths behind converting analogue signals into digital samples.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-beyond-the-binary",
+    "title": "Beyond the Binary",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Beyond_the_Binary.mp4",
+    "description": "Explore how digital systems represent information beyond simple binary values.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-complements-binary-math",
+    "title": "Complements and Binary Math",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Complements___Binary_Math.mp4",
+    "description": "Learn how complements represent values and simplify binary arithmetic.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-data-and-number-systems",
+    "title": "Data and Number Systems",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Data_and_Number_Systems.mp4",
+    "description": "Understand how number systems encode numeric data in digital devices.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-decoding-alphanumeric-codes",
+    "title": "Decoding Alphanumeric Codes",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Decoding_Alphanumeric_Codes.mp4",
+    "description": "See how digital codes encode letters, numbers, and symbols.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-decoding-digital-numbers",
+    "title": "Decoding Digital Numbers",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Decoding_Digital_Numbers.mp4",
+    "description": "Learn how encoded bit patterns are interpreted as numeric values.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-digital-logic-basics",
+    "title": "Digital Logic Basics",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Digital_Logic_Basics.mp4",
+    "description": "Explore logic gates, truth tables, and foundational digital circuits.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-error-detection-codes",
+    "title": "Error-Detection Codes",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Error-Detection_Codes.mp4",
+    "description": "Learn how extra bits help detect errors in transmitted or stored data.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-how-computers-subtract-by-adding",
+    "title": "How Computers Subtract by Adding",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/How_Computers_Subtract_By_Adding.mp4",
+    "description": "Understand how binary complements let computers perform subtraction through addition.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-programmable-logic-arrays",
+    "title": "How Programmable Logic Arrays Work",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/How_Programmable_Logic_Arrays_Work.mp4",
+    "description": "See how programmable logic arrays implement combinational logic.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-counters-and-circuit-glitches",
+    "title": "Inside Digital Counters and Circuit Glitches",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Inside_Digital_Counters_and_Circuit_Glitches.mp4",
+    "description": "Learn how digital counters work and why circuit transitions can cause glitches.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-number-systems-binary-math",
+    "title": "Number Systems and Binary Math",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Number_Systems___Binary_Math.mp4",
+    "description": "Learn how number systems connect to binary arithmetic.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-hamming-code-mystery",
+    "title": "The Hamming Code Mystery",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/The_Hamming_Code_Mystery.mp4",
+    "description": "Explore how Hamming codes locate and correct bit errors.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-boolean-algebra",
+    "title": "Boolean Algebra",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Boolean_Algebra.mp4",
+    "description": "Simplify Boolean expressions and see how algebra makes logic circuits more efficient.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-combinational-logic",
+    "title": "Combinational Logic",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Combinational_Logic.mp4",
+    "description": "Learn how logic gates combine to produce outputs from their current inputs.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-digital-translator",
+    "title": "The Digital Translator",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/The_Digital_Translator.mp4",
+    "description": "Discover how digital systems translate information between codes and formats.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-canonical-forms",
+    "title": "Canonical Forms",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Canonical_Forms.mp4",
+    "description": "Explore canonical Boolean forms and how they represent logic functions.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-clocked-sr-flip-flops",
+    "title": "Basic Clocked SR Flip-Flops",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Basic___Clocked_SR_Flip-Flops.mp4",
+    "description": "Learn how clocked SR flip-flops store a bit and respond to set and reset inputs.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-building-digital-memory",
+    "title": "Building Digital Memory",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Building_Digital_Memory.mp4",
+    "description": "See how digital memory is built from circuits that store binary information.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-decoders-and-encoders",
+    "title": "Decoders and Encoders",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Decoders_and_Encoders.mp4",
+    "description": "Understand how decoders and encoders translate between digital input and output patterns.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-logic-gates",
+    "title": "Digital Logic Gates",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Digital_Logic_Gates.mp4",
+    "description": "Explore the logic gates that form the building blocks of digital circuits.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-logic-upgrades",
+    "title": "Digital Logic Upgrades",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Digital_Logic_Upgrades.mp4",
+    "description": "Learn how digital logic circuits can be improved and combined into more capable designs.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-magnitude-comparators",
+    "title": "Magnitude Comparators",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Magnitude_Comparators.mp4",
+    "description": "See how digital circuits compare two binary values to determine which is greater.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-mux-demux",
+    "title": "MUX and DEMUX Explained",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/MUX___DEMUX_Explained.mp4",
+    "description": "Understand how multiplexers and demultiplexers route digital signals.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-universal-gates",
+    "title": "Universal Gates",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Universal_Gates.mp4",
+    "description": "Learn why NAND and NOR gates can be used to build any digital logic function.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "physical-electronics-architecture-of-solids",
+    "title": "Architecture of Solids",
+    "course": "physical-electronics",
+    "src": "videos/physical_electronics/Architecture_of_Solids.mp4",
+    "description": "Explore how the structure of solids shapes their electrical properties.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "physical-electronics-bohr-atomic-model",
+    "title": "Bohr's Atomic Model",
+    "course": "physical-electronics",
+    "src": "videos/physical_electronics/Bohr_s_Atomic_Model.mp4",
+    "description": "Understand Bohr's model of the atom and its electron energy levels.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "physical-electronics-classification-of-solids",
+    "title": "Classification of Solids",
+    "course": "physical-electronics",
+    "src": "videos/physical_electronics/Classification_of_Solids.mp4",
+    "description": "Compare conductors, semiconductors, and insulators by their material properties.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "digital-electronics-memory-building-blocks",
+    "title": "Memory Building Blocks",
+    "course": "digital-electronics",
+    "src": "videos/digital_electronics/Memory_Building_Blocks.mp4",
+    "description": "Explore the basic circuits and components used to build digital memory.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "physical-electronics-silicon-showdown",
+    "title": "The Silicon Showdown",
+    "course": "physical-electronics",
+    "src": "videos/physical_electronics/The_Silicon_Showdown.mp4",
+    "description": "Discover why silicon became the defining material for modern electronics.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "circuit-theory-basic-laws-topology-kcl",
+    "title": "Basic Laws, Topology, and KCL",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/Basic Laws, Topology, KCL.mp4",
+    "description": "Review fundamental circuit laws, network topology, and Kirchhoff's Current Law.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "circuit-theory-circuit-theorems",
+    "title": "Circuit Theorems",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/Circuit_Theorems.mp4",
+    "description": "Explore the core theorems used to simplify and solve electrical circuits.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "circuit-theory-fundamentals-of-circuits",
+    "title": "Fundamentals of Circuits",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/Fundamentals_of_Circuits.mp4",
+    "description": "Build a foundation in circuit variables, elements, and basic analysis.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "circuit-theory-network-topology-energy-storage",
+    "title": "Network Topology, Energy Storage, and Op-Amps",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/Network Topology, Energy Storage, First and Second Order Circuits, Operational Amplifiers.mp4",
+    "description": "Connect network topology and energy-storage circuits to first- and second-order responses and operational amplifiers.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "circuit-theory-passive-active-elements-analysis",
+    "title": "Circuit Elements, Analysis, and Electronics Careers",
+    "course": "circuit-theory",
+    "src": "videos/circuit_theory/Passive Elements, Active Elements, Time and Frequency Analysis, Careers in Electronics.mp4",
+    "description": "Compare passive and active elements, explore time- and frequency-domain analysis, and learn about careers in electronics.",
+    "keywords": [],
+    "concepts": [],
+    "source": "predefined"
+  },
+  {
+    "id": "generated-notespark_d01dd8f5c3b14821b12a5f466cddea9b.mp4",
+    "title": "PN Junction Formation and Depletion Region",
+    "course": "generated",
+    "src": "/videos/notespark_d01dd8f5c3b14821b12a5f466cddea9b.mp4",
+    "description": "Physical Electronics: Semiconductor Fundamentals and PN Junctions",
+    "keywords": [
+      "Physical Electronics: Semiconductor Fundamentals and PN Junctions"
+    ],
+    "concepts": [
+      "Physical Electronics: Semiconductor Fundamentals and PN Junctions"
+    ],
+    "duration_seconds": 26.833333333333332,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_02115a8af8234a9999924a9db35069a3.mp4",
+    "title": "Introduction to Electronic Systems",
+    "course": "generated",
+    "src": "/videos/notespark_02115a8af8234a9999924a9db35069a3.mp4",
+    "description": "Introduction",
+    "keywords": [
+      "Introduction"
+    ],
+    "concepts": [
+      "Introduction"
+    ],
+    "duration_seconds": 25.53333333333333,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_27db31ae7c7c4bf28eb1367924d86c6f.mp4",
+    "title": "Semiconductors: Intermediate Conductivity",
+    "course": "generated",
+    "src": "/videos/notespark_27db31ae7c7c4bf28eb1367924d86c6f.mp4",
+    "description": "Semiconductors are materials whose electrical conductivity lies between that of conductors and insulators. Silicon and germanium are given as common examples. Their electrical properties depend on temperature, impurities, and the availability of mobile charge carriers.",
+    "keywords": [
+      "Semiconductor Definition: Intermediate Electrical Conductivity and Its Dependence on Temperature, Impurities, and Charge Carriers"
+    ],
+    "concepts": [
+      "Semiconductor Definition: Intermediate Electrical Conductivity and Its Dependence on Temperature, Impurities, and Charge Carriers"
+    ],
+    "duration_seconds": 34.4,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_0358b1cf033644e7a111843b7887db9c.mp4",
+    "title": "Electrons and Holes in Intrinsic Semiconductors",
+    "course": "generated",
+    "src": "/videos/notespark_0358b1cf033644e7a111843b7887db9c.mp4",
+    "description": "In an intrinsic semiconductor, electrical conduction occurs through two types of carriers generated within the material: electrons and holes. Electrons contribute to conduction in the conduction band. Holes are vacancies in the valence band that behave as positive charge carriers.",
+    "keywords": [
+      "Charge Carriers in Intrinsic Semiconductors: Electrons and Holes"
+    ],
+    "concepts": [
+      "Charge Carriers in Intrinsic Semiconductors: Electrons and Holes"
+    ],
+    "duration_seconds": 24.833333333333336,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_0b85a9a99fd24194b7db910edbd78009.mp4",
+    "title": "Semiconductor Doping: Modifying Conductivity with Controlled Impurities",
+    "course": "generated",
+    "src": "/videos/notespark_0b85a9a99fd24194b7db910edbd78009.mp4",
+    "description": "Doping is the process of modifying the conductivity of a semiconductor by introducing controlled amounts of impurities into it. The source defines doping in these terms and does not provide further detail on the specific impurity types, resulting carrier behavior, or doping profiles.",
+    "keywords": [
+      "Semiconductor Doping: Modifying Conductivity with Controlled Impurities"
+    ],
+    "concepts": [
+      "Semiconductor Doping: Modifying Conductivity with Controlled Impurities"
+    ],
+    "duration_seconds": 24.93333333333333,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_lesson_f17c4e416dbf430e94b72736840cf0fb.mp4",
+    "title": "Lesson: new test.docx",
+    "course": "generated",
+    "src": "/videos/notespark_lesson_f17c4e416dbf430e94b72736840cf0fb.mp4",
+    "description": "5 chapters • 5 newly generated • 0 reused from library",
+    "keywords": [
+      "Lesson: new test.docx"
+    ],
+    "concepts": [
+      "Lesson: new test.docx"
+    ],
+    "duration_seconds": 0,
+    "scene_count": 12,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_4699ecaa2bb2414c8b0cdef67345c1e6.mp4",
+    "title": "Excess-3 Code Construction and Self-Complementary Property",
+    "course": "generated",
+    "src": "/videos/notespark_4699ecaa2bb2414c8b0cdef67345c1e6.mp4",
+    "description": "Excess-3 is a nonweighted decimal code used in some older computers. Each decimal digit is encoded by taking the 4-bit binary value of the digit after adding 3 to it. Because the maximum decimal digit is 9, the largest value needed is 9 + 3 = 12, which is 1100 in 4-bit binary, so the maximum code value is 1100. Conversion proceeds digit by digit: add 3 to each decimal digit, then write each sum as its 4-bit binary equivalent. Example 2.3 converts (367)10: adding 3 to 3, 6, and 7 gives 6, 9, and 10, which become 0110, 1001, and 1010, so the Excess-3 code is 0110 1001 1010. Example 2.4 converts (58.43)10: adding 3 to 5, 8, 4, and 3 gives 8, 11, 7, and 6, which become 1000, 1011, 0111, and 0110, so the code is 1000 1011.0111 0110 (the fractional digits follow the decimal point). Excess-3 is described as a self-complementary code: the 9's complement of a decimal number is obtained by changing 1s to 0s and 0s to 1s in its code. The document states that this property helps considerably in performing subtraction in digital systems.",
+    "keywords": [
+      "Excess-3 Code Construction and Self-Complementary Property"
+    ],
+    "concepts": [
+      "Excess-3 Code Construction and Self-Complementary Property"
+    ],
+    "duration_seconds": 28.53333333333333,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_lesson_a8fb3a529a3044d6b697b290d68b1e15.mp4",
+    "title": "Lesson: digital_electronics test.docx",
+    "course": "generated",
+    "src": "/videos/notespark_lesson_a8fb3a529a3044d6b697b290d68b1e15.mp4",
+    "description": "2 chapters • 1 newly generated • 1 reused from library",
+    "keywords": [
+      "Lesson: digital_electronics test.docx"
+    ],
+    "concepts": [
+      "Lesson: digital_electronics test.docx"
+    ],
+    "duration_seconds": 0,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_2fc5e7e8834a47959fef5789bbd6f691.mp4",
+    "title": "Forward Bias and the Ideal Diode Equation",
+    "course": "generated",
+    "src": "/videos/notespark_2fc5e7e8834a47959fef5789bbd6f691.mp4",
+    "description": "A PN junction is forward biased when the p-type side is connected to a higher electrical potential than the n-type side. Forward bias reduces the junction's potential barrier and generally narrows the depletion region, allowing greater injection of majority carriers across the junction. The resulting diode current increases rapidly as the applied forward voltage increases. Under ideal assumptions, the diode current is described by I = I_S(e^(V_D/(nV_T)) - 1), where I_S is the reverse saturation current, V_D is the diode voltage, n is the ideality factor, and V_T is the thermal voltage.",
+    "keywords": [
+      "Forward Bias of a PN Junction and the Ideal Diode Current Equation"
+    ],
+    "concepts": [
+      "Forward Bias of a PN Junction and the Ideal Diode Current Equation"
+    ],
+    "duration_seconds": 20.3,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_5b2ae43b34194b09baf90de2de873c98.mp4",
+    "title": "Reverse Bias and Breakdown of a PN Junction",
+    "course": "generated",
+    "src": "/videos/notespark_5b2ae43b34194b09baf90de2de873c98.mp4",
+    "description": "A PN junction is reverse biased when the p-type side is connected to a lower electrical potential than the n-type side. Reverse bias increases the potential barrier and generally widens the depletion region. Under ordinary reverse-bias conditions the current remains relatively small because it is primarily associated with minority carriers. At sufficiently high reverse voltage, breakdown may occur; depending on junction characteristics and operating conditions, breakdown can involve Zener or avalanche mechanisms.",
+    "keywords": [
+      "Reverse Bias of a PN Junction and Breakdown"
+    ],
+    "concepts": [
+      "Reverse Bias of a PN Junction and Breakdown"
+    ],
+    "duration_seconds": 25.333333333333336,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_lesson_a99422c223d4434a8fb34e7e1302fd33.mp4",
+    "title": "Lesson: new test.docx",
+    "course": "generated",
+    "src": "/videos/notespark_lesson_a99422c223d4434a8fb34e7e1302fd33.mp4",
+    "description": "5 chapters • 2 newly generated • 3 reused from library",
+    "keywords": [
+      "Lesson: new test.docx"
+    ],
+    "concepts": [
+      "Lesson: new test.docx"
+    ],
+    "duration_seconds": 0,
+    "scene_count": 4,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_be0bca031b154cbc9861b64b1789a198.mp4",
+    "title": "Fundamental Digital Filter Building Blocks",
+    "course": "generated",
+    "src": "/videos/notespark_be0bca031b154cbc9861b64b1789a198.mp4",
+    "description": "Digital filters are implemented using three fundamental building blocks. The adder has two inputs and one output and adds the two inputs together, z(n) = x(n) + y(n). The multiplier is a gain element that multiplies the input signal by a constant, ax(n). The delay element delays the incoming signal by one sample, producing x(n-1) (represented as z^-1). Digital filters can be represented using either a block diagram or a signal flow graph, and the document presents these three elements in both forms (Figures 1 and 2). The document states that these three elements are needed to completely describe digital filters.",
+    "keywords": [
+      "Fundamental Digital Filter Building Blocks: Adder, Multiplier, and Delay Element"
+    ],
+    "concepts": [
+      "Fundamental Digital Filter Building Blocks: Adder, Multiplier, and Delay Element"
+    ],
+    "duration_seconds": 38.86666666666667,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_b861889531474fbdad0a2fe6fca46667.mp4",
+    "title": "MATLAB Filter Design: Function Calls vs. Sptool",
+    "course": "generated",
+    "src": "/videos/notespark_b861889531474fbdad0a2fe6fca46667.mp4",
+    "description": "Matlab offers two options for digital filter design: writing code that calls built-in filter design functions, or designing filters in Sptool, a graphical user interface. The document reports that Sptool is a quicker and simpler option than making function calls. Sptool is more user-friendly because the filter spectrum is displayed immediately, and the user can zoom into areas of interest such as the passband. Its main shortcoming is that it displays only the magnitude response, not the phase response. The function-call approach requires writing code but provides the full set of algorithm outputs, including phase response.",
+    "keywords": [
+      "Matlab Filter Design Approaches: Function-Call Code Versus Sptool GUI"
+    ],
+    "concepts": [
+      "Matlab Filter Design Approaches: Function-Call Code Versus Sptool GUI"
+    ],
+    "duration_seconds": 32.733333333333334,
+    "scene_count": 3,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_c9cd8fca61904a069d62f633f88ba1a0.mp4",
+    "title": "IIR Filters and the Bilinear Transformation",
+    "course": "generated",
+    "src": "/videos/notespark_c9cd8fca61904a069d62f633f88ba1a0.mp4",
+    "description": "Infinite Impulse Response (IIR) filters are defined by the form of their response to a unit pulse input and are commonly implemented with a feedback (recursive) structure. A commonly used IIR design approach is the bilinear transformation, which begins with the transfer function of an analog filter and maps it from the s-domain to the z-domain using the mapping s = (2/T)(z-1)/(z+1), derived via differential equations (citing Proakis). This mapping yields a general IIR form with an arbitrary number of poles and zeros, H(z) = B(z)/A(z), with the corresponding difference equation y(n) = sum_{m=0}^{M} b_m x(n-m) - sum_{m=1}^{N} a_m y(n-m) (citing Ingle). The system is realized with a signal flow graph using feedforward coefficients b0 through b4, feedback coefficients -a1 through -a4, and z^-1 delay elements (Figure 3).",
+    "keywords": [
+      "IIR Filter Structure and Bilinear Transformation Design"
+    ],
+    "concepts": [
+      "IIR Filter Structure and Bilinear Transformation Design"
+    ],
+    "duration_seconds": 24.166666666666664,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_1f29aeef6e8f40cd99aed412f64a93be.mp4",
+    "title": "FIR Filter Structure and Non-Recursive Realization",
+    "course": "generated",
+    "src": "/videos/notespark_1f29aeef6e8f40cd99aed412f64a93be.mp4",
+    "description": "Finite Impulse Response (FIR) filters are defined by the form of their response to a unit pulse input and usually require no feedback (non-recursive). An FIR filter has the difference equation y(n) = sum_{k=0}^{M} b_k x(n-k) (citing Proakis). Taking the z-transform gives the system response H(z) = b0 + b1 z^-1 + ... + bM z^-M, which is a polynomial in z^-1 (citing Ingle). Its signal flow graph is straightforward: the input x(n) passes through a chain of z^-1 delay elements, each tap is weighted by a coefficient b0 through b4, and the weighted terms are summed to form y(n) (Figure 4).",
+    "keywords": [
+      "FIR Filter Structure and Non-Recursive Realization"
+    ],
+    "concepts": [
+      "FIR Filter Structure and Non-Recursive Realization"
+    ],
+    "duration_seconds": 20.666666666666664,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_be0559715a3942fe8ecb8d9f498d11ee.mp4",
+    "title": "MATLAB Digital Filter Design Algorithm Families",
+    "course": "generated",
+    "src": "/videos/notespark_be0559715a3942fe8ecb8d9f498d11ee.mp4",
+    "description": "Matlab provides several design algorithms for creating and analyzing both IIR and FIR digital filters. The IIR algorithms available are Butterworth, Chebyshev type 1 and type 2, and elliptic. The FIR algorithms are equiripple, least squares, and Kaiser window. The Matlab code for these IIR filters involves bilinear transformations and function calls to analog prototype filters.",
+    "keywords": [
+      "Matlab Digital Filter Design Algorithm Families for IIR and FIR Filters"
+    ],
+    "concepts": [
+      "Matlab Digital Filter Design Algorithm Families for IIR and FIR Filters"
+    ],
+    "duration_seconds": 25.8,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_lesson_b2ab5c1d784c4d319345118ed8fb843c.mp4",
+    "title": "Lesson: paper_v0.pdf",
+    "course": "generated",
+    "src": "/videos/notespark_lesson_b2ab5c1d784c4d319345118ed8fb843c.mp4",
+    "description": "5 chapters • 2 newly generated • 3 reused from library",
+    "keywords": [
+      "Lesson: paper_v0.pdf"
+    ],
+    "concepts": [
+      "Lesson: paper_v0.pdf"
+    ],
+    "duration_seconds": 0,
+    "scene_count": 4,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_ce2358995c4b44a7aec3b3698ed7dea2.mp4",
+    "title": "Historical Use of Waveguides in High-Power Radar",
+    "course": "generated",
+    "src": "/videos/notespark_ce2358995c4b44a7aec3b3698ed7dea2.mp4",
+    "description": "The first practical use of waveguides occurred with the development of radar during World War II. The high powers and high frequencies involved in radar systems are carried much more efficiently by waveguides than by transmission lines.",
+    "keywords": [
+      "Historical Use of Waveguides in High-Power Radar"
+    ],
+    "concepts": [
+      "Historical Use of Waveguides in High-Power Radar"
+    ],
+    "duration_seconds": 23.53333333333333,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_cd2efdcba2474d7f89f4c0f56ccc8658.mp4",
+    "title": "Radar Ranging by Pulse Echo Time-of-Flight",
+    "course": "generated",
+    "src": "/videos/notespark_cd2efdcba2474d7f89f4c0f56ccc8658.mp4",
+    "description": "Radar (Radio Detection and Ranging) is an electromagnetic system for detecting and locating objects. It determines distance to an object by measuring the time required for a radio signal to travel from a transmitter to the object and return. The transmitter sends pulses of radio waves through an antenna or radar dish. When a pulse strikes a target, it bounces off as an echo signal, and the receiving antenna detects and amplifies this reflected pulse. The echo gives information about the object's location and speed. Locating an object generally requires measuring three coordinates: range, angle of azimuth (horizontal direction), and angle of elevation. Radar can detect range, altitude, direction, or speed using reflection of radio waves.",
+    "keywords": [
+      "Radar Ranging by Pulse Echo Time-of-Flight"
+    ],
+    "concepts": [
+      "Radar Ranging by Pulse Echo Time-of-Flight"
+    ],
+    "duration_seconds": 18.299999999999997,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_87d0f2d670bd4804b760844ceb1ea602.mp4",
+    "title": "Functional Blocks of a Pulse Radar System",
+    "course": "generated",
+    "src": "/videos/notespark_87d0f2d670bd4804b760844ceb1ea602.mp4",
+    "description": "A radar set consists fundamentally of a transmitter and a receiver, and the operation of a typical pulse radar is described by a basic block diagram. The transmitter creates the radio wave to be sent, modulates it to form the pulse train, and amplifies the signal to a high power level to provide adequate range. The receiver intercepts the returned radio signal and amplifies it. It must be sensitive to the range of frequencies being transmitted, and to provide the greatest range it must be very sensitive without introducing excessive noise. The power supply provides electrical power for all components. The transmitter is the largest power consumer and may require several kW of average power. The power supply only needs to supply the average power consumed, not the high power level during the actual pulse transmission.",
+    "keywords": [
+      "Functional Blocks of a Pulse Radar System: Transmitter, Receiver, and Power Supply"
+    ],
+    "concepts": [
+      "Functional Blocks of a Pulse Radar System: Transmitter, Receiver, and Power Supply"
+    ],
+    "duration_seconds": 25.6,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_b1e4863fc4214f57b6987494e8b3269d.mp4",
+    "title": "Synchronizer Timing for Pulse Repetition and Range",
+    "course": "generated",
+    "src": "/videos/notespark_b1e4863fc4214f57b6987494e8b3269d.mp4",
+    "description": "The synchronizer coordinates the timing for range determination. It regulates the rate at which pulses are sent, which sets the pulse repetition frequency (PRF), and it resets the timing clock for range determination for each pulse. Signals from the synchronizer are sent simultaneously to the transmitter, which sends a new pulse, and to the display, which resets the return sweep.",
+    "keywords": [
+      "Synchronizer Timing Control of Pulse Repetition and Range Measurement"
+    ],
+    "concepts": [
+      "Synchronizer Timing Control of Pulse Repetition and Range Measurement"
+    ],
+    "duration_seconds": 23.8,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_97fa90e8df394571ac4e9d5b1af1dba1.mp4",
+    "title": "Duplexer Transmit/Receive Switching",
+    "course": "generated",
+    "src": "/videos/notespark_97fa90e8df394571ac4e9d5b1af1dba1.mp4",
+    "description": "The duplexer is a switch that alternately connects the transmitter or the receiver to the antenna. During transmission of an outgoing pulse, the duplexer is aligned to the transmitter for the duration of the pulse, denoted PW. After the pulse has been sent, the duplexer aligns the antenna to the receiver to receive the echo. When the next pulse is sent, the duplexer shifts back to the transmitter. The cycle thus allows one antenna to serve both transmission and reception in sequence.",
+    "keywords": [
+      "Duplexer Transmit/Receive Switching with a Shared Antenna"
+    ],
+    "concepts": [
+      "Duplexer Transmit/Receive Switching with a Shared Antenna"
+    ],
+    "duration_seconds": 22.866666666666667,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_lesson_b090137e727d4be998b9a0f1f64be111.mp4",
+    "title": "Lesson: ECE 540.pdf",
+    "course": "generated",
+    "src": "/videos/notespark_lesson_b090137e727d4be998b9a0f1f64be111.mp4",
+    "description": "5 chapters • 4 newly generated • 1 reused from library",
+    "keywords": [
+      "Lesson: ECE 540.pdf"
+    ],
+    "concepts": [
+      "Lesson: ECE 540.pdf"
+    ],
+    "duration_seconds": 0,
+    "scene_count": 8,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_15299f95f9ea453ca7616d70e452da32.mp4",
+    "title": "Four-Point Probe Measurement of Sheet Resistance",
+    "course": "generated",
+    "src": "/videos/notespark_15299f95f9ea453ca7616d70e452da32.mp4",
+    "description": "The document describes measuring resistivity with a four-point probe. Current is passed through the outer probes and voltage is measured across the inner probes. The sheet resistance is given by Rs = CF·(V/I), where CF is the correction factor that accounts for sample geometry. Unit 2 continues the correction-factor discussion, with a stated condition that the sample dimensions are large relative to the probe spacing (written as 'A>>s', so the correction factor applies under that assumption). The OCR text is partially illegible, so the exact CF expression and temperature conditions are not fully recoverable.",
+    "keywords": [
+      "Four-Point Probe Measurement of Sheet Resistance with Correction Factor"
+    ],
+    "concepts": [
+      "Four-Point Probe Measurement of Sheet Resistance with Correction Factor"
+    ],
+    "duration_seconds": 22.666666666666664,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_f49f9197c8384ff1934f2454a3f1b305.mp4",
+    "title": "Hall Effect and Carrier Concentration Measurement",
+    "course": "generated",
+    "src": "/videos/notespark_f49f9197c8384ff1934f2454a3f1b305.mp4",
+    "description": "A magnetic field is applied along the z-axis while a current flows through the sample along the x-axis. The magnetic field exerts a Lorentz force on the moving charge carriers, which deflects them and builds up a transverse (Hall) electric field along the y-direction. In the steady state, the Hall electric field balances the Lorentz force. The Hall field is expressed as Ey = RH·Jx·Bz, where RH is the Hall coefficient. The Hall coefficient is used to determine the carrier type and carrier concentration of the semiconductor.",
+    "keywords": [
+      "Hall Effect and Carrier Concentration Measurement"
+    ],
+    "concepts": [
+      "Hall Effect and Carrier Concentration Measurement"
+    ],
+    "duration_seconds": 22.2,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_07e49138f1954d8ca149b5fc8f4c7554.mp4",
+    "title": "Reflection Coefficient and Optical Constants of Semiconductors",
+    "course": "generated",
+    "src": "/videos/notespark_07e49138f1954d8ca149b5fc8f4c7554.mp4",
+    "description": "The document introduces the transmission coefficient T and the reflection coefficient R as optical properties of semiconductors. It defines the refractive index n and extinction coefficient k as optical constants that determine how light interacts with the material, and it defines the reflection coefficient in terms of these constants. The OCR text does not clearly preserve the full reflection equation, so only the defined quantities and their roles are described here.",
+    "keywords": [
+      "Optical Properties: Reflection Coefficient and Refractive Index of Semiconductors"
+    ],
+    "concepts": [
+      "Optical Properties: Reflection Coefficient and Refractive Index of Semiconductors"
+    ],
+    "duration_seconds": 23.2,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_d6d2f53e51864cf99bc8c1c3412a5765.mp4",
+    "title": "Thermoelectric (Seebeck) Power in n-Type and p-Type Semiconductors",
+    "course": "generated",
+    "src": "/videos/notespark_d6d2f53e51864cf99bc8c1c3412a5765.mp4",
+    "description": "The document discusses the differential thermoelectric power of semiconductors, a quantity that describes the voltage generated by a temperature difference across a semiconductor. It applies to both n-type and p-type materials, and the Fermi energy (Ep) is referenced in the discussion. The source notes that the effect depends on the doping type, and it refers to the thermoelectric power as a differential quantity. Because the OCR text is largely illegible, the exact mathematical relationship is not reproduced.",
+    "keywords": [
+      "Thermoelectric (Seebeck) Power of n-Type and p-Type Semiconductors"
+    ],
+    "concepts": [
+      "Thermoelectric (Seebeck) Power of n-Type and p-Type Semiconductors"
+    ],
+    "duration_seconds": 27.96666666666667,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_2a92eb6fffee47769b10fd29555beb7f.mp4",
+    "title": "Temperature Dependence of Carrier Mobility",
+    "course": "generated",
+    "src": "/videos/notespark_2a92eb6fffee47769b10fd29555beb7f.mp4",
+    "description": "Unit 8 states that a key quantity in thermal effects behaves differently at low and high temperatures, and a figure is referenced to show this behavior. The text indicates that the quantity changes its dependence on temperature across the low-temperature and high-temperature regions. The figure label is partly illegible, so the exact quantity and its numerical trend cannot be fully confirmed from the OCR text.",
+    "keywords": [
+      "Temperature Dependence of Carrier Mobility"
+    ],
+    "concepts": [
+      "Temperature Dependence of Carrier Mobility"
+    ],
+    "duration_seconds": 25.53333333333333,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_lesson_13cd49decd0a41ce8a7e39cb33eeb257.mp4",
+    "title": "Lesson: ECE 524.... Prof O... 2.pdf",
+    "course": "generated",
+    "src": "/videos/notespark_lesson_13cd49decd0a41ce8a7e39cb33eeb257.mp4",
+    "description": "5 chapters • 3 newly generated • 2 reused from library",
+    "keywords": [
+      "Lesson: ECE 524.... Prof O... 2.pdf"
+    ],
+    "concepts": [
+      "Lesson: ECE 524.... Prof O... 2.pdf"
+    ],
+    "duration_seconds": 0,
+    "scene_count": 6,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_6a7f4beda7664a8f9d6e5e1ebf42204c.mp4",
+    "title": "Even and Odd Discrete-Time Signals",
+    "course": "generated",
+    "src": "/videos/notespark_6a7f4beda7664a8f9d6e5e1ebf42204c.mp4",
+    "description": "A discrete-time signal x(n) is even if x(n) = x(-n) for all n, meaning it is symmetrical about the origin. A discrete-time signal is odd if x(n) = -x(-n) for all n, meaning it is anti-symmetrical, so its amplitude inverts under reflection about the origin. Any sequence can be expressed as the sum of its even part and its odd part. The document presents this decomposition, identifying the even component and the odd component of the sequence, but the explicit decomposition formulas are not fully legible in the supplied text.",
+    "keywords": [
+      "Even and Odd Discrete-Time Signals"
+    ],
+    "concepts": [
+      "Even and Odd Discrete-Time Signals"
+    ],
+    "duration_seconds": 24.9,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_aecc4e183f3c41d883b3148fb4351596.mp4",
+    "title": "Energy Signals: Finite Energy and Zero Average Power",
+    "course": "generated",
+    "src": "/videos/notespark_aecc4e183f3c41d883b3148fb4351596.mp4",
+    "description": "Within the classification of signals by energy and power, a signal is an energy signal if and only if its energy E is finite, i.e. 0 < E < ∞. An energy signal has zero average power. The document illustrates this with the example x(n) = (the sequence is given in the source, not fully legible). Its energy is evaluated using the sum of an infinite geometric progression, which converges for |r| < 1, yielding E = 16/15. The average power is then P = 0. Since the average power is zero and the energy is finite, the example is classified as an energy signal. The section is introduced by a circuit analogy and then extended to discrete-time signals.",
+    "keywords": [
+      "Energy Signals: Finite Total Energy and Zero Average Power"
+    ],
+    "concepts": [
+      "Energy Signals: Finite Total Energy and Zero Average Power"
+    ],
+    "duration_seconds": 24.433333333333334,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_4e6077daf67a439e8dab5eccf525f8d8.mp4",
+    "title": "Power Signals: Finite Average Power and Infinite Energy",
+    "course": "generated",
+    "src": "/videos/notespark_4e6077daf67a439e8dab5eccf525f8d8.mp4",
+    "description": "A signal is a power signal if and only if its average power P is finite, i.e. 0 < P < ∞. A power signal has infinite energy. The document states the key classification rule: a signal cannot be both a power signal and an energy signal, although some signals are neither energy nor power signals. The worked example is x(n) = 4 for n > 0, a causal signal. Its energy is infinite and its power is given in the document as 16 (finite), so it is classified as a power signal.",
+    "keywords": [
+      "Power Signals: Finite Average Power and Infinite Energy"
+    ],
+    "concepts": [
+      "Power Signals: Finite Average Power and Infinite Energy"
+    ],
+    "duration_seconds": 22.266666666666666,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_baf740a5a9b2441d8552fa36a48c73cf.mp4",
+    "title": "Periodic and Aperiodic Discrete-Time Signals",
+    "course": "generated",
+    "src": "/videos/notespark_baf740a5a9b2441d8552fa36a48c73cf.mp4",
+    "description": "A signal is periodic if it has a definite pattern that repeats at regular intervals, which is expressed mathematically as x(n) = x(n + N) for all n. The fundamental period N_f of a periodic signal is the smallest positive N for which this equation holds, that is, the smallest value for which the sequence repeats itself. A signal is aperiodic if the equation x(n) = x(n + N) is not satisfied for any value of n. If the equation fails for even one value of n, the signal is aperiodic. The document gives an example of an aperiodic signal, but the example is not legible in the supplied text.",
+    "keywords": [
+      "Periodic and Aperiodic Discrete-Time Signals"
+    ],
+    "concepts": [
+      "Periodic and Aperiodic Discrete-Time Signals"
+    ],
+    "duration_seconds": 21.266666666666666,
+    "scene_count": 2,
+    "source": "generated"
+  },
+  {
+    "id": "generated-notespark_b6205c4bb0a84316b4698e7c0afe9931.mp4",
+    "title": "Deterministic and Random Signals",
+    "course": "generated",
+    "src": "/videos/notespark_b6205c4bb0a84316b4698e7c0afe9931.mp4",
+    "description": "A deterministic signal can be completely represented by a mathematical equation, so its nature and amplitude can be predicted at any point. It has no uncertainty in its magnitude or phase at any given point; the document's example is x(n) = n. A random signal exhibits uncertainty in its occurrence. It is also called a non-deterministic signal, cannot be represented mathematically, and has probabilistic behavior. Random signals are usually analyzed stochastically, and the document gives thermal noise as an example.",
+    "keywords": [
+      "Deterministic and Random Signals"
+    ],
+    "concepts": [
+      "Deterministic and Random Signals"
+    ],
+    "duration_seconds": 26.1,
+    "scene_count": 2,
+    "source": "generated"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Semiconductor Doping: Modifying Conductivity with Controlled Impurities",
+      "explanation": "Doping is the process of modifying the conductivity of a semiconductor by introducing controlled amounts of impurities into it. The source defines doping in these terms and does not provide further detail on the specific impurity types, resulting carrier behavior, or doping profiles.",
+      "start_unit": 5,
+      "end_unit": 6,
+      "visualization_hint": "general"
+    }
+  ]
+}

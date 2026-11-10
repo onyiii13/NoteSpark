@@ -1,0 +1,88 @@
+{
+  "concepts": [
+    {
+      "title": "States of Matter and Their Physical Properties",
+      "explanation": "The document classifies matter into three states. Mass is described as a measure of matter. Solids have a definite volume and a definite shape. Liquids have a definite volume but no definite shape; they take the shape of their container. Gases have neither a definite volume nor a definite shape. The source text is partly garbled by OCR, so only these core definitions are stated with confidence.",
+      "start_unit": 1,
+      "end_unit": 1,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Electrostatic Force as the Basis of Chemical Bonding",
+      "explanation": "The document states that in all types of chemical bonding, an electrostatic (Coulombic) force acts between atoms. Bonding is linked to the valence electrons of atoms. Chemical bonds are classified into types such as ionic, covalent, metallic, and van der Waals bonding. The classification and the electrostatic-force statement are the foundation for the individual bonding types that follow.",
+      "start_unit": 2,
+      "end_unit": 3,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Periodic Table Groups, Valence Electrons, and Noble Gas Stability",
+      "explanation": "The document uses the periodic table to relate element groups to bonding behavior. Group 1A (alkali metals) and Group 7A (halogens, e.g., F) are referenced as the elements that combine to form ionic solids such as NaCl and KCl. Noble gases (He, Ne, Ar) belong to the group whose valence shells are complete, which is why they have little tendency to form compounds. The valence electron count determines how an element bonds.",
+      "start_unit": 3,
+      "end_unit": 3,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Ionic Bonding and the NaCl Example",
+      "explanation": "Ionic bonding is the bonding type formed between electropositive Group 1A metals and electronegative Group 7A elements, producing ionic solids such as NaCl and KCl. NaCl is used in the document as the typical example of an ionic bond. The electrostatic attraction between the resulting oppositely charged ions holds the solid together. The document contrasts ionic bonding with covalent bonding.",
+      "start_unit": 3,
+      "end_unit": 5,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Covalent Bonding by Shared Valence Electrons",
+      "explanation": "In covalent bonding, atoms form bonds by sharing outer (valence) electrons rather than transferring them. The document cites Group 4A elements such as silicon and germanium, and compound semiconductors such as GaAs (Groups 3-5), as covalently bonded materials. A covalent bond is described as the process in which electron sharing holds the atoms together. The document provides a comparison of covalent and ionic bonding.",
+      "start_unit": 4,
+      "end_unit": 5,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Van der Waals Bonding",
+      "explanation": "The document lists van der Waals bonding as one of the chemical bond types, alongside ionic, covalent, and metallic bonding. A van der Waals bonding section is titled in the material, but the supporting text is largely illegible due to OCR errors. The explanation is limited to its classification and its presence as a distinct bonding category.",
+      "start_unit": 2,
+      "end_unit": 6,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Crystalline Solids and Long-Range Atomic Order",
+      "explanation": "Crystalline solids are described as having a periodic arrangement of atoms that repeats over long distances in three dimensions. This long-range order is contrasted with the lack of periodicity in other solids. The document describes the crystal structure as a repeating unit that defines the atomic arrangement across the solid's volume.",
+      "start_unit": 6,
+      "end_unit": 7,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Polycrystalline Materials and Grain Boundaries",
+      "explanation": "A polycrystalline material is made up of many small crystals, called grains, each with a regular atomic arrangement. The grains are oriented differently from one another. The boundary between adjacent grains is called a grain boundary, which is a region of disrupted atomic arrangement. The document also describes single crystals as regular throughout their volume without grain boundaries.",
+      "start_unit": 7,
+      "end_unit": 7,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Amorphous Solids and Short-Range Order",
+      "explanation": "Amorphous (non-crystalline) solids are described as lacking long-range order. They retain only short-range order, meaning a regular arrangement of atoms over a few neighboring atoms. The document links this structure to covalent bonding networks, and contrasts it with the long-range periodic order of crystalline solids.",
+      "start_unit": 8,
+      "end_unit": 8,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Carrier Transport Phenomena",
+      "explanation": "The document has a section titled Carrier Transport Phenomena that concerns the movement of charge carriers in solids. Its supporting text, including mobility and related quantities, is heavily degraded by OCR, so the detailed mechanisms and equations cannot be reliably extracted from this unit.",
+      "start_unit": 9,
+      "end_unit": 9,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Resistivity and Conductivity of Materials",
+      "explanation": "Resistivity is introduced in the document as a material property that describes how strongly a material opposes current flow. Conductivity is defined as the reciprocal of resistivity, so that a material with low resistivity has high conductivity. The document associates these properties with the electron and hole concentrations of the material. Several symbols and relationships are partially illegible due to OCR errors.",
+      "start_unit": 10,
+      "end_unit": 10,
+      "visualization_hint": "equation"
+    },
+    {
+      "title": "Hall Effect and Carrier Type Identification",
+      "explanation": "The Hall effect is listed in the document as a method for characterizing carriers in a material. The document refers to distinguishing whether carriers are electrons or holes, and to the difference between n-type and p-type materials. The mathematical relationships and the procedure are largely illegible due to OCR errors, so only the topic and its purpose are stated.",
+      "start_unit": 10,
+      "end_unit": 10,
+      "visualization_hint": "general"
+    }
+  ]
+}

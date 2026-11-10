@@ -1,0 +1,2 @@
+frontend/videos/**/*.mp4
+backend/generated_videos/*.mp4

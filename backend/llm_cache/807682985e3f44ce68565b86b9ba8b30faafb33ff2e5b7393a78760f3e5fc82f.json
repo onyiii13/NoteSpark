@@ -1,0 +1,53 @@
+{
+  "concepts": [
+    {
+      "title": "Intrinsic Semiconductor Conduction via Electrons and Holes",
+      "explanation": "Semiconductors are materials whose electrical conductivity lies between that of conductors and insulators; silicon and germanium are common examples. Their electrical properties depend on temperature, impurities, and the availability of mobile charge carriers. In an intrinsic semiconductor, conduction occurs through electrons and holes generated within the material. Electrons conduct in the conduction band, while holes are vacancies in the valence band that behave as positive charge carriers.",
+      "start_unit": 3,
+      "end_unit": 4,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Doping of Silicon into n-Type and p-Type Semiconductors",
+      "explanation": "The conductivity of a semiconductor can be modified by introducing controlled amounts of impurities, a process called doping. A pentavalent impurity added to silicon provides additional electrons for conduction, producing an n-type semiconductor in which electrons are the majority carriers and holes are the minority carriers. A trivalent impurity makes holes the majority carriers, producing a p-type semiconductor. Although the majority-carrier concentrations differ, both doped types remain approximately electrically neutral overall.",
+      "start_unit": 6,
+      "end_unit": 9,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "PN Junction Formation, Depletion Region, and Built-in Potential Barrier",
+      "explanation": "A PN junction is formed when p-type and n-type regions meet within a continuous semiconductor crystal. Because carrier concentrations differ across the junction, electrons diffuse from the n-type region toward the p-type region, while holes diffuse in the opposite direction. As electrons and holes recombine near the junction, a depletion region depleted of mobile charge carriers develops. The uncovered ionized donor and acceptor atoms create an electric field and an internal potential barrier, and this field produces a drift tendency that opposes further majority-carrier diffusion. At thermal equilibrium, the net current across the junction is zero because the diffusion and drift contributions balance.",
+      "start_unit": 11,
+      "end_unit": 15,
+      "visualization_hint": "process_flow"
+    },
+    {
+      "title": "Forward Bias Operation of a PN Junction",
+      "explanation": "A PN junction is forward biased when the p-type side is connected to a higher electrical potential than the n-type side. Forward bias reduces the junction's potential barrier and generally narrows the depletion region, allowing greater injection of majority carriers across the junction. As a result, the diode current increases rapidly as the applied forward voltage increases.",
+      "start_unit": 17,
+      "end_unit": 19,
+      "visualization_hint": "block_diagram"
+    },
+    {
+      "title": "Ideal Diode Current Equation (Shockley Model)",
+      "explanation": "Under ideal assumptions, the diode current is described by I = I_S(e^(V_D/(n V_T)) - 1), where I_S is the reverse saturation current, V_D is the diode voltage, n is the ideality factor, and V_T is the thermal voltage. The equation models how the diode current depends exponentially on the applied diode voltage.",
+      "start_unit": 20,
+      "end_unit": 22,
+      "visualization_hint": "equation"
+    },
+    {
+      "title": "Reverse Bias Operation and Breakdown in a PN Junction",
+      "explanation": "A PN junction is reverse biased when the p-type side is connected to a lower electrical potential than the n-type side. Reverse bias increases the potential barrier and generally widens the depletion region. Under ordinary reverse-bias conditions the current remains relatively small because it is primarily associated with minority carriers. At sufficiently high reverse voltage, breakdown may occur, and depending on junction characteristics and operating conditions it can involve Zener or avalanche mechanisms.",
+      "start_unit": 24,
+      "end_unit": 27,
+      "visualization_hint": "block_diagram"
+    },
+    {
+      "title": "Nonlinear Current-Voltage Characteristic of a PN Junction Diode",
+      "explanation": "The current-voltage characteristic of a PN junction diode is nonlinear. In forward bias, current rises rapidly with increasing voltage. In reverse bias, a comparatively small current flows until the breakdown region is reached. The characteristic therefore illustrates the different electrical behavior of the junction under forward and reverse bias.",
+      "start_unit": 29,
+      "end_unit": 31,
+      "visualization_hint": "graph"
+    }
+  ]
+}

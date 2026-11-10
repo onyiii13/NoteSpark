@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Exponential Current-Voltage Relationship of an Ideal Diode Under Forward Bias",
+      "explanation": "The supplied material states that the resulting diode current increases rapidly as the applied forward voltage increases. Under ideal assumptions, the diode current is described by the relation I = I_S(e^{V_D/(nV_T)} - 1), where I is the diode current and V_D is the diode voltage. The excerpt presents this relation as the ideal-case description of the diode current, and the rapid growth with forward voltage follows from the exponential dependence on V_D. The excerpt does not define the parameters I_S, n, and V_T, so their meanings are not explained beyond the equation itself.",
+      "start_unit": 19,
+      "end_unit": 21,
+      "visualization_hint": "graph"
+    }
+  ]
+}

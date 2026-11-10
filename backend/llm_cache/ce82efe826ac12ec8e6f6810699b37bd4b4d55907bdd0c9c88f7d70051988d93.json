@@ -1,0 +1,32 @@
+{
+  "concepts": [
+    {
+      "title": "Elliptic IIR Bandpass Digital Filter Design in Matlab",
+      "explanation": "Bandpass digital filters use the same design functions as lowpass filters, but the passband and stopband edge frequencies (wp and ws) are two-element vectors because there are two passband edges and two stopband edges. The document's example designs an elliptic bandpass filter with ws = [0.3*pi 0.75*pi] (stopband edges), wp = [0.4*pi 0.6*pi] (passband edges), a passband ripple Rp = 0.5 dB, and a stopband attenuation As = 20 dB. The design is performed in two steps: [N,wn] = ellipord(wp/pi, ws/pi, Rp, As) determines the filter order N and the natural frequency wn from the normalized edge frequencies, and [b,a] = ellip(N, Rp, As, wn) computes the filter coefficients. The response is evaluated with freqz_m(b,a), which returns the magnitude in dB (db), the magnitude (mag), phase (pha), group delay (grd), and frequency vector (w). The magnitude response is plotted against frequency in Hz using w*8000/2/pi, which corresponds to an 8000 Hz sampling rate in the example, with axis limits of 500 to 3500 Hz and -22 to 1 dB. The resulting plot shows the passband and stopband behavior of the designed bandpass filter.",
+      "start_unit": 12,
+      "end_unit": 12,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "Sptool Graphical Filter Design and Analysis",
+      "explanation": "Sptool (Signal Processing Tool) is a Matlab graphical user interface for analyzing and manipulating signals, filters, and spectra. For filter design, the user selects a design algorithm and a filter type. The available FIR algorithms are equiripple, least squares, and Kaiser window. The available IIR algorithms are Butterworth, Chebyshev type 1 and 2, and elliptic. The available filter types are lowpass, bandpass, highpass, and bandstop. After designing the filter, Sptool displays its magnitude response and filter order, and zoom options allow different parts of the spectrum to be examined. The document's screenshots show a lowpass filter designed with the Chebyshev Type 1 algorithm using the specifications given earlier, including a zoomed view of the passband. Sptool is faster than calling the filter algorithm functions directly when designing and comparing filters. Its limitations are that it displays only the magnitude response, not the phase response, which may be more important in some applications, and it does not directly output filter coefficients, whereas the Matlab code provides the coefficients.",
+      "start_unit": 13,
+      "end_unit": 16,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Implementing Digital Filters on DSPs from Designed Coefficients",
+      "explanation": "Results obtained from Matlab filter design can be used directly to implement digital filters on real DSPs. The design results provide the information needed to draw a complete signal flow graph consisting of adders, multipliers, and delay elements. The filter coefficients serve as the gain factors of the multipliers, and shift registers serve as the delay elements, with one delay element for each z^-n factor.",
+      "start_unit": 16,
+      "end_unit": 16,
+      "visualization_hint": "block_diagram"
+    },
+    {
+      "title": "Chebyshev Type 1 Analog Lowpass Prototype Order Estimation and Pole-Zero Construction",
+      "explanation": "The appendix gives Matlab functions for designing an analog lowpass Chebyshev Type 1 filter. The function chb1 takes passband edge Wp and stopband edge Ws in rad/s, passband ripple Rp in dB, and stopband attenuation As in dB, and checks that Wp > 0, Ws > Wp, and Rp > 0 with As >= 0. It computes the ripple factor ep = sqrt(10^(Rp/10) - 1), the linear stopband attenuation factor A = 10^(As/20), the cutoff frequency OmegaC = Wp, and the normalized stopband frequency OmegaR = Ws/Wp. It then computes g = sqrt(A*A - 1)/ep and the filter order N = ceil( log10(g + sqrt(g*g - 1)) / log10(OmegaR + sqrt(OmegaR*OmegaR - 1)) ), which is printed as the Chebyshev-1 filter order. The function ap_chb1(N, Rp, OmegaC) constructs the prototype: it obtains the zeros z, poles p, and gain k from cheb1ap(N, Rp), computes the denominator a = real(poly(p)), scales the poles by the cutoff frequency (p = p*OmegaC), and recomputes the denominator. The gain is adjusted as k = k*aNu/aNn, where aNu and aNn are the leading denominator coefficients after and before frequency scaling. The numerator is b = k*real(poly(z)), and the outputs b and a are the numerator and denominator polynomial coefficients of the analog filter Ha(s).",
+      "start_unit": 17,
+      "end_unit": 17,
+      "visualization_hint": "equation"
+    }
+  ]
+}

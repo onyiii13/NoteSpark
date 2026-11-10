@@ -1,0 +1,14 @@
+{
+  "concept_id": "concept_001",
+  "subject": "digital_electronics",
+  "title": "XOR Logic Gate",
+  "template": "logic_gates",
+  "parameters": {
+    "gate_type": "XOR",
+    "input_values": [
+      1,
+      0
+    ]
+  },
+  "narration": "An XOR gate outputs 1 when its inputs are different, as shown here with inputs 1 and 0."
+}

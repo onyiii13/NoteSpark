@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html class="dark overflow-x-hidden" lang="en"><head>
+<meta charset="utf-8"/>
+<link rel="icon" type="image/svg+xml" href="spark-favicon.svg"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>if(localStorage.getItem("notespark-theme")==="light"){document.documentElement.classList.add("light");document.documentElement.classList.remove("dark")}</script>
+<link href="theme.css" rel="stylesheet"/>
+<title>Watch | NoteSpark</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-background": "#dee5ff",
+        "surface-container-highest": "#192540",
+        "on-tertiary-fixed-variant": "#00695e",
+        "inverse-primary": "#6e3bd7",
+        "on-secondary-fixed-variant": "#7f3f00",
+        "primary-fixed": "#ae8dff",
+        "inverse-surface": "#faf8ff",
+        "surface-container": "#0f1930",
+        "secondary": "#fd933d",
+        "tertiary-container": "#65fde6",
+        "on-surface": "#dee5ff",
+        "secondary-fixed": "#ffc69f",
+        "on-primary-fixed": "#000000",
+        "on-error": "#490013",
+        "outline": "#6d758c",
+        "background": "#060e20",
+        "tertiary": "#c6fff3",
+        "on-tertiary-fixed": "#004a41",
+        "surface-bright": "#1f2b49",
+        "on-secondary-container": "#fff6f2",
+        "error-dim": "#d73357",
+        "error-container": "#a70138",
+        "surface-container-high": "#141f38",
+        "primary": "#ba9eff",
+        "inverse-on-surface": "#4d556b",
+        "outline-variant": "#40485d",
+        "on-secondary": "#4c2300",
+        "tertiary-fixed": "#65fde6",
+        "surface-container-lowest": "#000000",
+        "primary-fixed-dim": "#a27cff",
+        "primary-dim": "#8455ef",
+        "on-primary-fixed-variant": "#370086",
+        "surface": "#060e20",
+        "surface-dim": "#060e20",
+        "surface-tint": "#ba9eff",
+        "secondary-dim": "#ec8731",
+        "tertiary-dim": "#48e5d0",
+        "secondary-container": "#944a00",
+        "surface-container-low": "#091328",
+        "tertiary-fixed-dim": "#54eed8",
+        "primary-container": "#ae8dff",
+        "on-tertiary-container": "#005e54",
+        "on-tertiary": "#00685c",
+        "on-primary": "#39008c",
+        "error": "#ff6e84",
+        "on-secondary-fixed": "#552800",
+        "on-primary-container": "#2b006e",
+        "on-surface-variant": "#a3aac4",
+        "secondary-fixed-dim": "#ffb37c",
+        "surface-variant": "#192540"
+      },
+      borderRadius: {
+        DEFAULT: "0.25rem",
+        lg: "0.5rem",
+        xl: "0.75rem",
+        full: "9999px"
+      },
+      fontFamily: {
+        headline: ["Space Grotesk"],
+        body: ["Manrope"],
+        label: ["Manrope"]
+      }
+    }
+  }
+};
+</script>
+<style>
+body { font-family: 'Manrope', sans-serif; background-color: #060e20; color: #dee5ff; }
+h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.plasma-gradient { background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%); }
+
+/* Add to library controls (readable in both themes) */
+.lib-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 1.25rem; border-radius: .75rem; font-weight: 700; font-size: .875rem; cursor: pointer; transition: all .2s; border: 1px solid transparent; }
+.lib-btn.is-add { background: linear-gradient(135deg, #ba9eff 0%, #8455ef 100%); color: #2b006e; }
+.lib-btn.is-add:hover { box-shadow: 0 0 20px rgba(186,158,255,.4); }
+.lib-btn.is-saved { background: transparent; border-color: #34d399; color: #34d399; cursor: default; }
+.lib-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .875rem; font-weight: 600; color: #ba9eff; }
+.lib-link:hover { text-decoration: underline; }
+.lib-remove { font-size: .8rem; font-weight: 600; color: #a3aac4; background: none; border: none; cursor: pointer; text-decoration: underline; }
+.lib-remove:hover { color: #ff6e84; }
+html.light .lib-btn.is-add { color: #fff; background: linear-gradient(135deg, #7c4be6 0%, #5b2fc0 100%); }
+html.light .lib-btn.is-saved { border-color: #15803d; color: #15803d; }
+html.light .lib-link { color: #5b2fc0; }
+html.light .lib-remove { color: #475569; }
+html.light .lib-remove:hover { color: #b91c1c; }
+</style>
+</head>
+<body class="bg-background text-on-background">
+<div id="app-content" class="hidden">
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900/80 backdrop-blur-lg flex flex-col h-full p-4 space-y-6 z-40 hidden md:flex border-r border-outline-variant/15">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg plasma-gradient flex items-center justify-center shadow-[0_0_20px_rgba(186,158,255,0.3)]"><span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span></div>
+<h2 class="font-space-grotesk font-bold text-orange-400 leading-none">SPARK</h2>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="dashboard.html"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="library.html"><span class="material-symbols-outlined">menu_book</span><span>Library</span></a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="history.html"><span class="material-symbols-outlined">history</span><span>History</span></a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="practice.html"><span class="material-symbols-outlined">quiz</span><span>Practice</span></a>
+</nav>
+<div class="pt-4 border-t border-outline-variant/10 space-y-2">
+<button data-help-trigger type="button" class="w-full flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all rounded-lg text-left"><span class="material-symbols-outlined" aria-hidden="true">help</span><span class="text-sm font-medium">Get Help</span></button>
+</div>
+</aside>
+
+<header class="fixed top-0 right-0 left-0 md:left-64 z-40 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-6 md:px-8 py-4">
+<a href="landing.html"><h1 class="text-2xl font-bold bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent tracking-tight">NOTESPARK</h1></a>
+<div class="flex items-center gap-4">
+<div class="relative">
+<button id="notification-button" type="button" class="text-slate-400 hover:text-violet-300 transition-colors relative"><span class="material-symbols-outlined">notifications</span><span id="notification-dot" class="hidden absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span></button>
+<div id="notification-dropdown" class="hidden absolute right-0 mt-3 w-80 max-w-[90vw] bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-50"></div>
+</div>
+<div class="relative">
+<button id="profile-button" type="button" class="w-8 h-8 rounded-full overflow-hidden border border-primary/20 hover:border-primary transition-all"><span class="material-symbols-outlined text-primary text-lg">person</span></button>
+<div id="profile-dropdown" class="hidden absolute right-0 mt-3 w-40 bg-surface-container-highest border border-outline-variant/30 rounded-xl shadow-xl overflow-hidden z-50"><a id="sign-out-item" href="#" class="block px-4 py-3 text-sm text-on-surface hover:bg-surface-container-high transition-colors">Sign Out</a></div>
+</div>
+</div>
+</header>
+
+<main class="md:ml-64 min-h-screen pt-24 px-6 md:px-10 pb-28 md:pb-12">
+<div class="max-w-5xl mx-auto">
+<section id="player-view" class="hidden">
+<h2 id="video-title" class="text-3xl sm:text-4xl font-bold tracking-tight mb-6 break-words"></h2>
+<video id="video-player" class="w-full rounded-2xl border border-outline-variant/20 bg-black shadow-2xl" controls></video>
+<p id="video-playback-error" class="hidden mt-3 text-sm text-error" role="alert"></p>
+<!-- Add to library -->
+<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+<button id="library-btn" type="button" class="lib-btn is-add" aria-pressed="false">
+<span id="library-btn-icon" class="material-symbols-outlined text-lg">bookmark_add</span>
+<span id="library-btn-label">Add to library</span>
+</button>
+<a id="library-link" href="lessons.html" class="lib-link hidden">
+<span>Go to My Lessons</span><span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+<button id="library-remove" type="button" class="lib-remove hidden">Remove from library</button>
+<span id="library-msg" class="sr-only" aria-live="polite"></span>
+</div>
+</section>
+<section id="not-found" class="hidden bg-surface-container rounded-2xl border border-outline-variant/15 p-10 text-center">
+<h2 class="text-3xl font-bold mb-4">Video not found</h2>
+<p id="video-load-message" class="mb-6 text-sm text-on-surface-variant" role="status">This video is not available in your saved videos.</p>
+<a href="library.html" class="plasma-gradient inline-flex px-6 py-3 rounded-lg font-bold text-on-primary text-sm">Browse the Library</a>
+</section>
+</div>
+</main>
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/80 backdrop-blur-xl border-t border-white/5 flex justify-around items-center py-3 z-50">
+<a class="flex flex-col items-center text-slate-400" href="dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="text-[10px] font-bold mt-1">HOME</span></a>
+<a class="flex flex-col items-center text-slate-400" href="library.html"><span class="material-symbols-outlined">menu_book</span><span class="text-[10px] font-bold mt-1">LIBRARY</span></a>
+<a class="flex flex-col items-center text-slate-400" href="history.html"><span class="material-symbols-outlined">history</span><span class="text-[10px] font-bold mt-1">VIDS</span></a>
+<a class="flex flex-col items-center text-slate-400" href="practice.html"><span class="material-symbols-outlined">quiz</span><span class="text-[10px] font-bold mt-1">PRACTICE</span></a>
+</nav>
+</div>
+<script src="api-config.js"></script>
+<script src="videos.js"></script>
+<script type="module" src="backend-catalog.js"></script>
+<script src="watch-history.js"></script>
+<script src="notifications.js"></script>
+<script src="library-store.js"></script>
+<script type="module">
+import { getApp, getApps, initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBL53l6q8iLenPMR1I52GEfLgODOVYXS80",
+    authDomain: "notespark-968cc.firebaseapp.com",
+    projectId: "notespark-968cc",
+    storageBucket: "notespark-968cc.firebasestorage.app",
+    messagingSenderId: "956755787523",
+    appId: "1:956755787523:web:8ca8aee0e6a69630b87336",
+    measurementId: "G-R9TNEXXQ78"
+};
+
+const app = getApps().some(existingApp => existingApp.name === "[DEFAULT]")
+    ? getApp()
+    : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const profileButton = document.getElementById("profile-button");
+const profileDropdown = document.getElementById("profile-dropdown");
+const signOutItem = document.getElementById("sign-out-item");
+const notificationDropdown = document.getElementById("notification-dropdown");
+const player = document.getElementById("video-player");
+const libraryBtn = document.getElementById("library-btn");
+const libraryBtnIcon = document.getElementById("library-btn-icon");
+const libraryBtnLabel = document.getElementById("library-btn-label");
+const libraryLink = document.getElementById("library-link");
+const libraryRemove = document.getElementById("library-remove");
+const libraryMsg = document.getElementById("library-msg");
+const API_BASE_URL = window.NOTESPARK_API_BASE_URL.replace(/\/+$/, "");
+let activeUser = null;
+let video = null;
+let recorded = false;
+let lastProgressUpdate = 0;
+
+async function loadGeneratedVideo(videoId) {
+    const response = await window.NSBackendRequest("/generated-videos");
+    if (!response.ok) {
+        throw new Error(`Generated-video catalogue request failed (${response.status}).`);
+    }
+
+    const result = await response.json();
+    if (result.status !== "success" || !Array.isArray(result.videos)) {
+        throw new Error("Generated-video catalogue returned an invalid response.");
+    }
+
+    const item = result.videos.find(candidate =>
+        candidate.id === videoId &&
+        candidate.source === "generated" &&
+        typeof candidate.video_url === "string"
+    );
+    if (!item) return null;
+
+    return {
+        ...item,
+        src: `/video-playback/${encodeURIComponent(item.id)}`,
+        desc: item.description || ""
+    };
+}
+
+profileButton.addEventListener("click", event => {
+    event.stopPropagation();
+    notificationDropdown.classList.add("hidden");
+    profileDropdown.classList.toggle("hidden");
+});
+document.addEventListener("click", () => profileDropdown.classList.add("hidden"));
+signOutItem.addEventListener("click", async event => {
+    event.preventDefault();
+    try {
+        await signOut(auth);
+        window.location.href = "index-login.html";
+    } catch (error) {
+        console.error("Sign out failed:", error);
+    }
+});
+
+/* ---- Add to library ---- */
+function renderLibraryState() {
+    const saved = !!(activeUser && video && window.NSLibrary.has(activeUser.uid, video.id));
+    libraryBtn.classList.toggle("is-saved", saved);
+    libraryBtn.classList.toggle("is-add", !saved);
+    libraryBtn.setAttribute("aria-pressed", String(saved));
+    libraryBtn.disabled = saved;
+    libraryBtnIcon.textContent = saved ? "check_circle" : "bookmark_add";
+    libraryBtnLabel.textContent = saved ? "Added to library" : "Add to library";
+    libraryLink.classList.toggle("hidden", !saved);
+    libraryRemove.classList.toggle("hidden", !saved);
+}
+libraryBtn.addEventListener("click", () => {
+    if (!activeUser || !video) return;
+    const ok = window.NSLibrary.add(activeUser.uid, { id: video.id, title: video.title });
+    libraryMsg.textContent = ok ? video.title + " added to your library." : "Could not save to your library. Check that browser storage is allowed.";
+    renderLibraryState();
+    if (ok && window.addNotification) window.addNotification(activeUser.uid, { title: "Added to library", message: video.title });
+});
+libraryRemove.addEventListener("click", () => {
+    if (!activeUser || !video) return;
+    window.NSLibrary.remove(activeUser.uid, video.id);
+    libraryMsg.textContent = video.title + " removed from your library.";
+    renderLibraryState();
+});
+
+onAuthStateChanged(auth, async user => {
+    if (!user) {
+        window.location.href = "index-login.html";
+        return;
+    }
+    activeUser = user;
+    document.getElementById("app-content").classList.remove("hidden");
+    window.initNotifications(user.uid);
+    const videoId = new URLSearchParams(window.location.search).get("id");
+    video = window.VIDEOS.find(item => item.id === videoId);
+    if (videoId && videoId.startsWith("generated-")) {
+        try {
+            const savedVideo = await loadGeneratedVideo(videoId);
+            if (savedVideo) video = savedVideo;
+        } catch (error) {
+            console.error("Could not load generated video from the backend catalogue:", error);
+            if (!video) {
+                document.getElementById("video-load-message").textContent =
+                    "This saved video could not be loaded from the backend. Check that NoteSpark is running, then refresh the page.";
+            }
+        }
+    }
+    if (activeUser?.uid !== user.uid) return;
+    if (!video) {
+        document.getElementById("not-found").classList.remove("hidden");
+        return;
+    }
+    document.getElementById("player-view").classList.remove("hidden");
+    document.getElementById("video-title").textContent = video.title;
+    try {
+        const response = await window.NSBackendRequest(
+            `/video-playback/${encodeURIComponent(video.id)}`
+        );
+        if (!response.ok) {
+            throw new Error(`Video playback request failed (${response.status}).`);
+        }
+        const result = await response.json();
+        if (typeof result.video_url !== "string") {
+            throw new Error("The video playback response did not include a URL.");
+        }
+        player.src = new URL(result.video_url, `${API_BASE_URL}/`).href;
+    } catch (error) {
+        console.error("Could not load video playback:", error);
+        document.getElementById("video-load-message").textContent =
+            "This video could not be loaded. Check your connection and try again.";
+        document.getElementById("video-playback-error").classList.remove("hidden");
+    }
+    renderLibraryState();
+});
+
+player.addEventListener("error", () => {
+    const message = document.getElementById("video-playback-error");
+    const errorCode = player.error?.code;
+    const detail = errorCode ? ` (media error ${errorCode})` : "";
+    message.textContent = `The video could not be played${detail}. Try refreshing the page.`;
+    message.classList.remove("hidden");
+});
+
+function saveProgress(pct) {
+    if (activeUser && video) window.NSLibrary.setProgress(activeUser.uid, video.id, pct);
+}
+
+player.addEventListener("play", () => {
+    if (!recorded && activeUser && video) {
+        window.recordWatch(activeUser.uid, video);
+        recorded = true;
+    }
+});
+player.addEventListener("timeupdate", () => {
+    if (!activeUser || !video || !Number.isFinite(player.duration) || player.duration <= 0) return;
+    const now = Date.now();
+    if (now - lastProgressUpdate < 5000) return;
+    lastProgressUpdate = now;
+    const pct = player.currentTime / player.duration * 100;
+    window.updateProgress(activeUser.uid, video.id, pct);
+    saveProgress(pct);
+});
+player.addEventListener("pause", () => {
+    if (!Number.isFinite(player.duration) || player.duration <= 0 || player.ended) return;
+    saveProgress(player.currentTime / player.duration * 100);
+});
+window.addEventListener("pagehide", () => {
+    if (Number.isFinite(player.duration) && player.duration > 0) saveProgress(player.currentTime / player.duration * 100);
+});
+player.addEventListener("ended", () => {
+    if (!activeUser || !video) return;
+    window.updateProgress(activeUser.uid, video.id, 100);
+    saveProgress(100);
+    window.addNotification(activeUser.uid, { title: "Lesson finished", message: video.title });
+});
+</script>
+<script src="page-transition.js"></script>
+<script src="theme.js"></script>
+<script src="help.js"></script>
+</body></html>

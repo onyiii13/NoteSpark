@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Diode Junction Behavior Under Forward and Reverse Bias",
+      "explanation": "The diode characteristic illustrates that a diode junction electrically behaves differently under forward bias and under reverse bias. The supplied document states this comparison but does not give the specific current-voltage values, bias polarity conditions, or governing equations, so the explanation is limited to this distinction.",
+      "start_unit": 31,
+      "end_unit": 31,
+      "visualization_hint": "graph"
+    }
+  ]
+}

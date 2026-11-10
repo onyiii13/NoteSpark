@@ -1,0 +1,18 @@
+{
+  "concepts": [
+    {
+      "title": "RC Charging Transient: Exponential Rise of Capacitor Voltage",
+      "explanation": "A capacitor connected to a DC voltage source through a resistor charges gradually. During charging, the capacitor voltage increases exponentially according to Vc(t) = Vs(1 - exp(-t/RC)), where Vs is the DC source voltage. The time constant is defined as tau = RC.",
+      "start_unit": 1,
+      "end_unit": 2,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "RC Discharging Transient: Exponential Decay of Capacitor Voltage",
+      "explanation": "When a charged capacitor discharges through a resistor, its voltage decreases exponentially. The discharge voltage follows Vc(t) = V0 exp(-t/RC), where V0 is the initial capacitor voltage as used in the document. The time constant RC determines how quickly the voltage decreases.",
+      "start_unit": 3,
+      "end_unit": 4,
+      "visualization_hint": "graph"
+    }
+  ]
+}

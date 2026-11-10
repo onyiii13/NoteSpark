@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "n-Type Semiconductor Formation by Pentavalent Impurity Doping",
+      "explanation": "When a pentavalent impurity is introduced into silicon, additional electrons become available for conduction. This produces an n-type semiconductor. In this material, electrons are the majority carriers and holes are the minority carriers.",
+      "start_unit": 7,
+      "end_unit": 7,
+      "visualization_hint": "general"
+    }
+  ]
+}

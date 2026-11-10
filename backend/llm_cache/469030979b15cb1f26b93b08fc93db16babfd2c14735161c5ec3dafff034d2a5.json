@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Semiconductor Definition: Intermediate Electrical Conductivity and Its Dependence on Temperature, Impurities, and Charge Carriers",
+      "explanation": "Semiconductors are materials whose electrical conductivity lies between that of conductors and insulators. Silicon and germanium are given as common examples. Their electrical properties depend on temperature, impurities, and the availability of mobile charge carriers.",
+      "start_unit": 3,
+      "end_unit": 3,
+      "visualization_hint": "general"
+    }
+  ]
+}

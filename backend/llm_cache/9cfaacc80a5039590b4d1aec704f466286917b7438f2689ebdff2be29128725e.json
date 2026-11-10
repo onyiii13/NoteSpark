@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "p-Type Semiconductor Formation by Trivalent Impurity Doping and Overall Charge Neutrality",
+      "explanation": "When a trivalent impurity is introduced into a semiconductor, holes become the majority carriers, and the resulting material is called a p-type semiconductor. Although the majority-carrier concentrations differ between the two types of doped semiconductor, both n-type and p-type doped materials remain approximately electrically neutral overall.",
+      "start_unit": 8,
+      "end_unit": 9,
+      "visualization_hint": "general"
+    }
+  ]
+}

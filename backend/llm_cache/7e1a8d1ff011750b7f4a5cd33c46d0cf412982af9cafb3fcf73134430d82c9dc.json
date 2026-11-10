@@ -1,0 +1,60 @@
+{
+  "concepts": [
+    {
+      "title": "Four-Point Probe Measurement of Sheet Resistance and Resistivity",
+      "explanation": "Resistivity is measured with a four-point probe. Current is passed through the outer probes and the voltage is measured across the inner probes. The sheet resistance is computed as Rs = CF·(V/I), where CF is the correction factor. The source text is partly illegible, so the exact form of CF and its dependence on sample geometry cannot be confirmed from the document. The related unit discussion on when CF applies (for a sample dimension much larger than the probe spacing, A>>s) is also only partly readable.",
+      "start_unit": 1,
+      "end_unit": 2,
+      "visualization_hint": "circuit"
+    },
+    {
+      "title": "Hall Effect for Carrier Concentration and Carrier Type Measurement",
+      "explanation": "An electric field is applied along the x-axis and a magnetic field Bz is applied along the z-axis. The magnetic field exerts a Lorentz force on the moving charge carriers, which deflects them and builds up a transverse electric field Ey. In steady state, this Hall electric field balances the Lorentz force. The Hall field is expressed as Ey proportional to the Hall coefficient RH, the current density, and Bz. The Hall coefficient is then used to determine the carrier type and carrier concentration of the semiconductor. The equations are partly illegible in the source, so the exact sign convention and expression should be checked against the original.",
+      "start_unit": 3,
+      "end_unit": 4,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Optical Constants: Refractive Index and Extinction Coefficient of Semiconductors",
+      "explanation": "The document introduces the refractive index n and the extinction coefficient k as optical constants of a semiconductor. Unit 6 is largely illegible, but it indicates that these constants describe how light interacts with the material and relates them to the absorption behavior of the material. The unit also mentions a dispersion-related constant and a relationship between the material's properties and photon energy. Full equations cannot be reliably reconstructed from the scanned text.",
+      "start_unit": 6,
+      "end_unit": 6,
+      "visualization_hint": "equation"
+    },
+    {
+      "title": "Thermoelectric (Seebeck) Power of n-Type and p-Type Semiconductors",
+      "explanation": "When a temperature gradient is applied to a semiconductor, a thermoelectric voltage develops. The document refers to a differential thermoelectric power for n-type and p-type semiconductors, and discusses how this voltage adds to an applied electric field. The exact expression and the definition of the thermoelectric coefficient are not fully legible in the source.",
+      "start_unit": 7,
+      "end_unit": 7,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Temperature Dependence of Thermal Conductivity in Semiconductors",
+      "explanation": "The document states that thermal conductivity behaves differently at low and high temperatures, and includes a figure showing this behavior. The text refers to phonon-related processes and lattice vibrations as the basis for thermal transport. The discussion is only partly legible, so the mechanisms and specific equations cannot be confirmed.",
+      "start_unit": 5,
+      "end_unit": 8,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "Carrier Drift Velocity Saturation at High Electric Fields",
+      "explanation": "At low electric fields, the drift velocity of carriers in a semiconductor increases with the applied field. At high electric fields, the drift velocity deviates from this linear trend and approaches a saturation value. A plot of drift velocity versus electric field (V/cm, spanning roughly 10^3 to 10^5 range in the figure) illustrates this behavior. The text is partly illegible, so the exact saturation value and the fitting relationship are not fully confirmed.",
+      "start_unit": 9,
+      "end_unit": 9,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "Low-Level Injection Condition in Semiconductors",
+      "explanation": "Low-level injection occurs when the excess carrier concentration injected into a semiconductor is much smaller than the majority carrier concentration. In this regime, the majority carrier concentration remains essentially unchanged by the injection, while the minority carrier concentration changes significantly. The document gives the condition as Δp = Δn < N (the doping concentration of the majority carriers), and states that the conductivity is therefore largely unaffected by the injected carriers. Parts of the equilibrium and injection discussion in unit 10 are illegible in the source.",
+      "start_unit": 10,
+      "end_unit": 11,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "High-Level Injection Condition in Semiconductors",
+      "explanation": "High-level injection occurs when the excess carrier concentration injected into a semiconductor becomes comparable to or exceeds the majority carrier doping concentration. In this regime, the injected carriers significantly change the majority carrier concentration, and the conductivity of the material changes accordingly. This contrasts with low-level injection, where the majority carrier concentration is essentially unchanged. The document discusses this distinction in unit 11, though parts of the text are illegible.",
+      "start_unit": 11,
+      "end_unit": 11,
+      "visualization_hint": "general"
+    }
+  ]
+}

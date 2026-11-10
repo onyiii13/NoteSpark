@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Reverse-Bias Effect on Potential Barrier, Depletion Region, and Small Reverse Current",
+      "explanation": "Under reverse bias, the potential barrier increases and the depletion region generally widens. Under ordinary reverse-bias conditions, the current remains relatively small because it is primarily associated with minority carriers.",
+      "start_unit": 25,
+      "end_unit": 26,
+      "visualization_hint": "general"
+    }
+  ]
+}

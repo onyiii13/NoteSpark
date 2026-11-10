@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Forward-Biased PN Junction: Barrier Reduction, Depletion Narrowing, and Rapid Diode Current Increase",
+      "explanation": "When a PN junction diode is forward biased, the applied voltage reduces the junction's potential barrier and generally narrows the depletion region. This narrowing allows greater injection of majority carriers across the junction. As a result, the diode current increases rapidly as the applied forward voltage increases.",
+      "start_unit": 18,
+      "end_unit": 19,
+      "visualization_hint": "graph"
+    }
+  ]
+}

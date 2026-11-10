@@ -1,0 +1,7 @@
+{
+  "name": "notespark-frontend",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

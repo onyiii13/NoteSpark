@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "RC Charging Transient: Exponential Capacitor Voltage Rise with Time Constant τ = RC",
+      "explanation": "A capacitor connected to a DC voltage source through a resistor charges gradually rather than instantly. During charging, the capacitor voltage increases exponentially according to Vc(t) = Vs(1 - exp(-t/RC)), where Vs is the DC source voltage, R is the series resistance, C is the capacitance, and t is time. The time constant is defined as τ = RC, which governs the speed of the charging process.",
+      "start_unit": 1,
+      "end_unit": 2,
+      "visualization_hint": "graph"
+    }
+  ]
+}

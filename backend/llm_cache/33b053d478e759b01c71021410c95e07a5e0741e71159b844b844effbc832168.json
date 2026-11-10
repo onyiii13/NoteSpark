@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Formation of a PN Junction from Doped Semiconductor Regions",
+      "explanation": "The excerpt introduces the formation of a PN junction, beginning with the state of the doped semiconductor regions that will form it. It states that although the majority-carrier concentrations of the two doped types differ, both remain approximately electrically neutral overall. The supplied material does not describe the junction-forming mechanism, carrier diffusion, depletion region, or built-in potential, so this concept's explanation is limited to the statements present in these units.",
+      "start_unit": 9,
+      "end_unit": 10,
+      "visualization_hint": "general"
+    }
+  ]
+}
