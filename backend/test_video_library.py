@@ -9,6 +9,15 @@ from video_retrieval import search_videos
 
 
 class VideoLibraryTests(unittest.TestCase):
+    def test_missing_local_library_uses_predefined_catalog(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            library_file = Path(temp_dir) / "video_library.json"
+            with patch.object(video_library, "LIBRARY_FILE", library_file):
+                self.assertEqual(
+                    video_library.load_library(),
+                    video_library.import_predefined_videos(),
+                )
+
     def test_generated_video_is_persisted_and_searchable(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             temp_path = Path(temp_dir)

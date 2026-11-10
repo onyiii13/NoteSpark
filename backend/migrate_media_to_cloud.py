@@ -6,6 +6,10 @@ import re
 import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent / ".env")
+
 from cloud_services import (
     catalog_enabled,
     r2_bucket_name,

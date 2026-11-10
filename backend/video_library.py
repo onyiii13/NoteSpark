@@ -92,7 +92,7 @@ def load_library():
         return load_cloud_catalog()
 
     if not LIBRARY_FILE.exists():
-        return []
+        return import_predefined_videos()
 
     with LIBRARY_FILE.open("r", encoding="utf-8") as file:
         return json.load(file)

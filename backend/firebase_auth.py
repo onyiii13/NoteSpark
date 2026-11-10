@@ -1,8 +1,12 @@
 """Firebase Authentication dependency for protected backend routes."""
 
+import logging
+
 from fastapi import Header, HTTPException, status
 
 from cloud_services import CloudConfigurationError, verify_firebase_id_token
+
+logger = logging.getLogger(__name__)
 
 
 def require_firebase_user(
@@ -39,6 +43,7 @@ def require_firebase_user(
                 detail="Firebase ID token is invalid or expired.",
                 headers={"WWW-Authenticate": "Bearer"},
             ) from exc
+        logger.exception("Firebase ID token verification failed.")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Firebase Authentication verification is unavailable.",

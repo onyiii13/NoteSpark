@@ -3,21 +3,215 @@
 ## Architecture
 
 - **Vercel** serves the static frontend from `frontend/`.
-- **Oracle Cloud Always Free Ampere A1** runs the FastAPI, Manim, Remotion, FFmpeg, Tesseract, and Kokoro backend from the root `Dockerfile`.
+- **DigitalOcean Basic Droplet** runs the FastAPI, Manim, Remotion, FFmpeg, Tesseract, and Kokoro backend from the root `Dockerfile`.
 - **Cloudflare R2** stores private course and generated MP4 files. The API issues short-lived download URLs only after checking generated-video ownership.
 - **Supabase Postgres** stores catalog metadata. The browser does not connect to Supabase.
 - **Firebase Authentication** remains the user identity provider. Frontend API requests include a Firebase ID token.
 
-This path does not use Google Cloud Run, Firestore, or Firebase Storage. No account is created, upgraded, or billed by these deployment instructions.
+This path does not use Google Cloud Run, Firestore, or Firebase Storage. These instructions prepare the deployment but do not create or bill any cloud resources.
 
-## Free-tier limitations to understand first
+## Cost and workload expectations
 
-- Oracle currently lists up to **2 OCPUs and 12 GB RAM** for Always Free Ampere A1, but capacity is not guaranteed. Oracle may reclaim an Always Free VM it considers idle under its documented 7-day utilization thresholds. Signup generally requires phone and credit/debit-card verification; a temporary authorization hold may occur. Do not upgrade the tenancy to a paid account for this plan.
+- The selected DigitalOcean Basic Droplet is listed at **$24/month** for **2 vCPUs, 4 GiB RAM, 80 GiB SSD, and 4,000 GiB transfer**. Taxes or later price changes may apply. DigitalOcean bills a Droplet while it exists, even when powered off; destroy it in the Control Panel to stop compute billing. Check the final price and accepted payment methods in your account before creating it.
+- **4 GiB RAM is a testable starting point, not a confirmed minimum.** This image runs CPU PyTorch/Kokoro, Chrome/Remotion, and FFmpeg. Build and run the container, then generate a representative video and check memory use before relying on it in production. If it runs out of memory, stop and resize or move to a larger plan rather than migrating the full library.
 - Cloudflare R2 currently includes **10 GB-month** of Standard storage with no egress fees. The existing video inventory is about 1.57 GB, within that storage allowance. Operation counts and future usage still need monitoring.
 - Supabase Free currently includes a **500 MB database** and can pause projects after a week of inactivity. The catalog contains metadata only, not MP4s.
-- Free tiers and provider policies can change. This is a low-cost hobby deployment, not an uptime-guaranteed production service. Complete a Linux ARM64 image build and a real video-generation smoke test before migrating all media.
+- The `/generate-document-video` endpoint currently does all processing within a single HTTP request. It can take several minutes; generation has not yet been converted to a background job with status polling. Test this end-to-end before inviting users, and plan the background-job change if long requests prove unreliable.
 
-Provider details: [Oracle Always Free resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm), [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/), and [Supabase pricing](https://supabase.com/pricing).
+Provider details: [DigitalOcean Droplet pricing](https://www.digitalocean.com/pricing/droplets), [Droplet billing](https://docs.digitalocean.com/products/droplets/details/pricing/), [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/), and [Supabase pricing](https://supabase.com/pricing).
+
+## First deployment: step by step
+
+This walkthrough assumes you have already tested generation and playback on your PC. It uses:
+
+- **Your Windows PC** to upload the Firebase service-account file, run the media migration, and configure Vercel.
+- **The DigitalOcean Droplet** to build and run the backend and terminate HTTPS.
+- **The provider dashboards** to create Firebase, R2, Supabase, and AI credentials.
+
+Use your real domain and server IP in place of examples. Never paste secret values into chat, frontend code, Git, or a command that you plan to save in shell history.
+
+### A. Create the required provider resources
+
+1. **Firebase:** use the existing project. In Firebase Authentication settings, add your final frontend hostname (for example, `notespark.example.com`) to authorized domains. Under Project settings → Service accounts, create a new private-key JSON file. Keep it outside the repository. The backend needs both its project ID and this server-side key to verify sign-in tokens.
+2. **Cloudflare R2:** create a private bucket. Create an R2 API token restricted to read/write access for that bucket. Record the account ID, bucket name, access key, and secret key.
+3. **Supabase:** create a project, open its SQL editor, and run [`backend/supabase_schema.sql`](./backend/supabase_schema.sql). Record the project URL and the backend service-role key. Never use that service-role key in the browser.
+4. **AI provider:** create a server-side Anthropic API key and choose a model ID available to that key. Gemini is optional; it can be used as a fallback. Do not copy these keys into frontend settings.
+
+### B. Create and secure the Droplet
+
+1. In DigitalOcean, create an Ubuntu 24.04 x86-64 Droplet. The 2-vCPU/4-GiB plan mentioned above is a starting point, not a proven capacity for generation. Add an SSH key during creation.
+2. In DigitalOcean Networking → Firewalls, allow SSH (TCP 22) only from your current public IP, and HTTP/HTTPS (TCP 80/443) from anywhere. Do **not** allow public access to TCP 8080.
+3. Create an API DNS `A` record, such as `api.example.com`, pointing to the Droplet IPv4 address. If using Cloudflare DNS, keep this record **DNS-only**, not proxied.
+4. From Windows PowerShell, connect using the Droplet IP:
+
+   ```powershell
+   ssh root@YOUR_DROPLET_IP
+   ```
+
+   Accept the host fingerprint on first connection. If root SSH is unavailable, use the username provided by your Droplet setup and prefix the later server commands with `sudo`.
+5. In the SSH session on the Droplet, install Docker and Git:
+
+   ```bash
+   apt update
+   apt install -y docker.io git
+   systemctl enable --now docker
+   docker --version
+   ```
+
+6. Clone this repository on the Droplet. Replace the placeholder with the repository's HTTPS or SSH clone URL. For a private repository, use a read-only deploy key; do not put a password or token in the URL.
+
+   ```bash
+   cd /opt
+   git clone YOUR_REPOSITORY_CLONE_URL notespark
+   cd /opt/notespark
+   ```
+
+### C. Put backend credentials on the Droplet
+
+1. In the SSH session, create private locations for configuration and the Firebase key:
+
+   ```bash
+   mkdir -p /opt/notespark/secrets
+   chmod 700 /opt/notespark/secrets
+   install -m 600 /dev/null /opt/notespark/backend.env
+   nano /opt/notespark/backend.env
+   ```
+
+2. Add the following lines to `backend.env`, replacing every example with the real value from the correct provider. Do not add quotes around values unless the value itself contains spaces.
+
+   ```dotenv
+   NOTESPARK_ENV=production
+   FIREBASE_PROJECT_ID=your-firebase-project-id
+   FRONTEND_ORIGINS=https://your-frontend-domain.example
+   R2_ACCOUNT_ID=your-cloudflare-account-id
+   R2_BUCKET=your-private-bucket-name
+   R2_ACCESS_KEY_ID=your-r2-access-key
+   R2_SECRET_ACCESS_KEY=your-r2-secret-key
+   SUPABASE_URL=https://your-project.supabase.co
+   SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+   ANTHROPIC_API_KEY=your-anthropic-key
+   CLAUDE_MODEL=your-enabled-anthropic-model-id
+   GEMINI_API_KEY=your-gemini-key
+   GEMINI_MODEL=your-enabled-gemini-model-id
+   ```
+
+   Anthropic is needed for the current scene-planning path. Gemini is optional. `FRONTEND_ORIGINS` must exactly match the browser's site origin: scheme and hostname, with no path or trailing slash.
+   If you are not using Gemini, omit both `GEMINI_API_KEY` and `GEMINI_MODEL` lines rather than leaving the example placeholders.
+3. Save in nano with **Ctrl+O**, **Enter**, then exit with **Ctrl+X**. Confirm permissions without printing secrets:
+
+   ```bash
+   chmod 600 /opt/notespark/backend.env
+   ```
+
+4. From a **second Windows PowerShell window on your PC**, copy the Firebase JSON key to the Droplet. Replace the local path and IP with your real ones:
+
+   ```powershell
+   scp "C:\PATH\TO\firebase-admin.json" root@YOUR_DROPLET_IP:/tmp/firebase-admin.json
+   ```
+
+   Back in the Droplet SSH session, install it at the private path and make it readable only by the container's app user (UID 10001):
+
+   ```bash
+   mv /tmp/firebase-admin.json /opt/notespark/secrets/firebase-admin.json
+   chown 10001:10001 /opt/notespark/secrets/firebase-admin.json
+   chmod 400 /opt/notespark/secrets/firebase-admin.json
+   ```
+
+   Never commit this JSON file. If Docker reports that its container-side key path is a directory, the Windows source path was wrong or did not point to an existing file.
+
+### D. Build and start the backend
+
+In the Droplet SSH session:
+
+```bash
+cd /opt/notespark
+docker build -t notespark-api .
+```
+
+The first build downloads large dependencies and the Remotion browser; it can take a while. Wait for a successful build before continuing. Then start the container:
+
+```bash
+docker run -d --name notespark-api --restart unless-stopped \
+  --env-file /opt/notespark/backend.env \
+  -e GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/firebase-admin.json \
+  -p 127.0.0.1:8080:8080 \
+  --mount type=bind,src=/opt/notespark/secrets/firebase-admin.json,dst=/run/secrets/firebase-admin.json,readonly \
+  notespark-api
+```
+
+Port 8080 is bound to the Droplet's loopback interface; it is not exposed publicly. Check startup and test locally on the Droplet:
+
+```bash
+docker ps
+docker logs --tail 50 notespark-api
+curl http://127.0.0.1:8080/
+```
+
+The root endpoint should return `{"message":"NoteSpark backend is running"}`. To diagnose a failed request, use `docker logs --tail 200 notespark-api`; redact secrets before sharing logs.
+
+### E. Enable HTTPS with Caddy
+
+Install Caddy using its [official Ubuntu instructions](https://caddyserver.com/docs/install#debian-ubuntu-raspbian). Verify DNS for the API hostname already points to the Droplet and firewall ports 80/443 are open. Then:
+
+```bash
+nano /etc/caddy/Caddyfile
+```
+
+Replace the file contents with this block, using your actual API hostname:
+
+```caddyfile
+api.example.com {
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+Apply and check the configuration:
+
+```bash
+caddy validate --config /etc/caddy/Caddyfile
+systemctl reload caddy
+systemctl status caddy --no-pager
+curl https://api.example.com/
+```
+
+HTTPS should return the same backend-running message. Do not open port 8080 in the DigitalOcean firewall.
+
+### F. Deploy the frontend
+
+1. In the Vercel dashboard, import the same Git repository. Set **Root Directory** to `./`, **Build Command** to `npm run build`, and **Output Directory** to `dist`.
+2. In Project Settings → Environment Variables, create `NOTESPARK_API_BASE_URL` with the value `https://api.example.com`. Select Production; select Preview only if you also add each preview origin to the backend's `FRONTEND_ORIGINS`.
+3. Deploy or redeploy. Open the Vercel site, sign in, and check that Browse Lessons loads. The backend's `FRONTEND_ORIGINS` must exactly equal the frontend origin, such as `https://notespark.example.com`, or the browser will block API calls.
+
+### G. Migrate and test before launch
+
+1. On your PC, keep the original videos and use the same local `backend/.env` for R2/Supabase migration credentials. The migration script loads this file. From the repository root, install the Python requirements if needed, then preview without uploading:
+
+   ```powershell
+   python -m pip install -r backend/requirements.txt
+   python backend/migrate_media_to_cloud.py --dry-run
+   ```
+
+2. Upload only two videos first:
+
+   ```powershell
+   python backend/migrate_media_to_cloud.py --limit 2
+   ```
+
+   Confirm those lessons appear and play on the hosted site. Only then run the full migration:
+
+   ```powershell
+   python backend/migrate_media_to_cloud.py
+   ```
+
+   Do not delete the originals until the hosted videos have been checked.
+3. Upload one small test document through the hosted frontend. Confirm generation completes and the resulting video plays. Then restart the backend and play it again:
+
+   ```bash
+   docker restart notespark-api
+   ```
+
+   The generated video should remain available from R2 after restart. Check server memory and disk while testing with `docker stats --no-stream notespark-api`, `free -h`, and `df -h`.
+4. Keep the service in staging if generation times out, is killed for memory, or playback fails after restart. Generation currently runs as one long HTTP request, so do not invite users until a representative document completes reliably.
 
 ## 1. Configure Firebase Authentication
 
@@ -40,28 +234,59 @@ Provider details: [Oracle Always Free resources](https://docs.oracle.com/en-us/i
 
 ## 4. Build and verify the backend image
 
-Oracle's Always Free Ampere VMs use ARM64. Before provisioning or migrating media, build and run the image for that architecture:
+After creating the Droplet and putting its environment file and Firebase key in place, build the image from the repository root:
 
-```powershell
-docker buildx build --platform linux/arm64 --load -t notespark-api .
+```bash
+docker build -t notespark-api .
 ```
 
-Then run the image with the environment variables from [`backend/.env.example`](./backend/.env.example), a valid Firebase project ID, and `NOTESPARK_ENV=production`. Confirm that the API starts and that one representative video can be generated and played back. The current development environment does not have Docker available, so this ARM64 check has not yet been performed.
+The image includes Remotion's Chrome browser and Kokoro's English language model. The image build and Remotion bundling have been verified locally, but hosted generation on the Droplet still needs to pass the end-to-end checks below.
 
-The Docker image contains local rendering dependencies and is expected to use the VM's local disk only for temporary files and active renders. Persistent videos and catalog records are stored in R2 and Supabase.
+Run the API on the Droplet bound to localhost. Use the Firebase key mount created in the beginner walkthrough:
 
-## 5. Provision the Oracle VM
+```bash
+docker run --rm --name notespark-api-test \
+  --env-file /opt/notespark/backend.env \
+  -e GOOGLE_APPLICATION_CREDENTIALS=/run/secrets/firebase-admin.json \
+  -p 127.0.0.1:8080:8080 \
+  --mount type=bind,src=/opt/notespark/secrets/firebase-admin.json,dst=/run/secrets/firebase-admin.json,readonly \
+  notespark-api
+```
 
-1. Select the home region carefully; Always Free compute is provisioned in the tenancy's home region.
-2. Create an Ampere A1 VM within the Always Free allowance (up to 2 OCPUs and 12 GB RAM in total). Capacity may be unavailable in the selected region.
-3. Restrict SSH ingress to your own IP. Expose only the web ports required by your HTTPS reverse proxy; do not expose the FastAPI port directly.
-4. Install Docker, copy the application and a private environment file to the VM, then build and run the container. Do not commit the environment file.
-5. Configure a reverse proxy such as Caddy for HTTPS and point your API domain to the VM. If using Cloudflare DNS, make the API record DNS-only rather than proxying it; video generation can exceed reverse-proxy response time limits. Set that domain in `FRONTEND_ORIGINS`.
-6. Monitor Oracle's free-tier usage and idle-instance policy. Keep the account on the Free Tier and do not provision resources outside Always Free limits.
+In another SSH session, check `curl http://127.0.0.1:8080/`. Stop the test with Ctrl+C before starting the permanent `--restart unless-stopped` container. Confirm the API starts, check memory use, and generate and play back one representative video before migrating existing media.
+
+Generated files on the Droplet are temporary working files. The production configuration requires R2 and Supabase, where persistent videos and catalog records are stored. Do not rely on the container filesystem as the video library.
+
+## 5. Create and secure the DigitalOcean Droplet
+
+1. In DigitalOcean, create a **Basic Droplet** with **2 vCPUs and 4 GiB RAM** (listed at $24/month), using Ubuntu 24.04 LTS. Select a region close to you and your users; Singapore is one available region for users in Nigeria. Review the final estimate and payment requirements before clicking **Create Droplet**.
+2. Add an SSH key during creation. Create a DigitalOcean Cloud Firewall and allow inbound SSH (port 22) only from your current IP, plus HTTP (80) and HTTPS (443). Do not expose port 8080 publicly.
+3. Connect over SSH, install [Docker Engine](https://docs.docker.com/engine/install/ubuntu/) and Git, then clone the repository. Use a GitHub deploy key or another read-only repository credential for a private repository; do not put credentials in the clone URL or source files.
+4. Create the backend environment file on the Droplet as in the beginner walkthrough above, then build the image from the repository root. Never commit or share the environment file or Firebase key.
+5. Run the container bound only to localhost and restart it after reboot:
+
+   ```bash
+   docker run -d --name notespark-api --restart unless-stopped \
+     --env-file backend/.env \
+     -p 127.0.0.1:8080:8080 \
+     notespark-api
+   ```
+
+6. Point an API DNS `A` record to the Droplet's public IP. Install [Caddy](https://caddyserver.com/docs/install#debian-ubuntu-raspbian) and configure its `/etc/caddy/Caddyfile`, replacing the example hostname:
+
+   ```caddyfile
+   api.example.com {
+       reverse_proxy 127.0.0.1:8080
+   }
+   ```
+
+   Reload Caddy and confirm it obtains an HTTPS certificate. If using Cloudflare DNS, leave the API record **DNS-only**; proxying can impose response time limits on the current long-running generation request.
+7. Set `FRONTEND_ORIGINS` to the exact Vercel production origin and set `NOTESPARK_API_BASE_URL` in Vercel to the HTTPS API domain. Check `https://<api-domain>/` and confirm it returns the backend-running message.
+8. Track Droplet resource and billing usage. Stopping or powering off the Droplet does not stop billing; destroy it if you need to stop compute charges.
 
 ## 6. Migrate local media
 
-Run the migration from a machine that has the source files and the R2/Supabase credentials. Install backend dependencies with `python -m pip install -r backend/requirements.txt`.
+Run the migration from a machine that has the source files and the R2/Supabase credentials. The migration script reads `backend/.env`. Install backend dependencies with `python -m pip install -r backend/requirements.txt`.
 
 First review the plan without uploading:
 
@@ -87,7 +312,7 @@ Do not delete or untrack source MP4s until migration completes and the cloud cop
 
 ## 7. Deploy the frontend to Vercel
 
-Import the repository into Vercel with the repository root as the project root. Set `NOTESPARK_API_BASE_URL` to the HTTPS API domain for every Vercel environment. Vercel runs `npm run build`; the static output is `dist/`.
+Import the repository into Vercel with the repository root as the project root. Set `NOTESPARK_API_BASE_URL` to the HTTPS API domain for Production. Configure Preview deployments only if you also permit each preview origin in backend `FRONTEND_ORIGINS`. Vercel runs `npm run build`; the static output is `dist/`.
 
 The build fails if `NOTESPARK_API_BASE_URL` is unset and excludes MP4 and other video files from the static deployment output. `frontend/serve.py` is only a local development server and is not deployed.
 

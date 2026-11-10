@@ -67,10 +67,14 @@ RUN npm ci --omit=dev
 COPY notespark-renderer/ ./
 
 RUN useradd --uid 10001 --create-home app \
-    && mkdir -p /app/backend/generated_videos /app/frontend \
+    && mkdir -p /app/backend/generated_videos /app/frontend/videos \
     && chown -R app:app /app /home/app
 USER app
 RUN npx remotion browser ensure
+USER root
+RUN /opt/venv/bin/python -m spacy download en_core_web_sm \
+    && /opt/venv/bin/python -c "import spacy; spacy.load('en_core_web_sm')"
+USER app
 
 WORKDIR /app
 COPY --chown=app:app backend/ /app/backend/

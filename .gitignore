@@ -1,4 +1,6 @@
 .env
+/backend/.env
+/notespark-local.env
 .venv/
 __pycache__/
 *.py[cod]
