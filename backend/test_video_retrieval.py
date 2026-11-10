@@ -10,6 +10,51 @@ from video_retrieval import (
 
 
 class VideoRetrievalTests(unittest.TestCase):
+    def test_user_search_excludes_other_users_and_unassigned_generated_videos(self):
+        catalog = [
+            {
+                "id": "generated-own.mp4",
+                "title": "Quartz oscillator",
+                "description": "A quartz oscillator creates a stable clock signal.",
+                "source": "generated",
+                "owner_uid": "user-1",
+                "keywords": [],
+                "concepts": [],
+            },
+            {
+                "id": "generated-other.mp4",
+                "title": "Quartz oscillator",
+                "description": "A quartz oscillator creates a stable clock signal.",
+                "source": "generated",
+                "owner_uid": "user-2",
+                "keywords": [],
+                "concepts": [],
+            },
+            {
+                "id": "generated-legacy.mp4",
+                "title": "Quartz oscillator",
+                "description": "A quartz oscillator creates a stable clock signal.",
+                "source": "generated",
+                "keywords": [],
+                "concepts": [],
+            },
+        ]
+        with (
+            patch("video_retrieval.load_library", return_value=catalog),
+            patch(
+                "video_retrieval.VIDEO_SEARCH_ALIASES",
+                {"generated-own.mp4": "quartz oscillator"},
+            ),
+        ):
+            results = search_videos(
+                "quartz oscillator stable clock signal",
+                top_k=5,
+                min_score=0,
+                user_uid="user-1",
+            )
+
+        self.assertEqual([item["id"] for item in results], ["generated-own.mp4"])
+
     def setUp(self):
         self.catalog_patch = patch(
             "video_retrieval.load_library",

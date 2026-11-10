@@ -1,11 +1,13 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException, Request
+from fastapi import Depends, FastAPI, UploadFile, File, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 import pymupdf as fitz
 from docx import Document
 from PIL import Image
 from urllib.parse import unquote
+import hashlib
 import io
+import os
 import re
 from urllib.parse import urlsplit
 
@@ -13,6 +15,7 @@ import pytesseract
 import subprocess
 
 from pathlib import Path
+import tempfile
 import uuid
 
 from pathlib import Path
@@ -32,11 +35,23 @@ from anthropic import AnthropicError
 from remotion_video_renderer import render_remotion_video
 from video_retrieval import search_videos
 from video_library import (
+    find_video,
     get_public_video_url,
+    get_signed_video_url,
     load_library,
     remove_generated_video,
     register_generated_video,
     register_saved_generated_video,
+)
+from firebase_auth import require_firebase_user
+from cloud_services import (
+    catalog_enabled,
+    catalog_configured,
+    cloud_media_enabled,
+    download_media_file,
+    r2_configured,
+    r2_bucket_name,
+    r2_enabled,
 )
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -110,31 +125,46 @@ VIDEO_DIR = Path(__file__).resolve().parent / "generated_videos"
 VIDEO_DIR.mkdir(parents=True, exist_ok=True)
 FRONTEND_VIDEO_DIR = BASE_DIR.parent / "frontend" / "videos"
 
-app.mount(
-    "/videos",
-    StaticFiles(directory=str(VIDEO_DIR)),
-    name="videos"
-)
-app.mount(
-    "/library-videos",
-    StaticFiles(directory=str(FRONTEND_VIDEO_DIR)),
-    name="library-videos"
-)
+if (
+    r2_configured() != r2_enabled()
+    or catalog_configured() != catalog_enabled()
+    or r2_enabled() != catalog_enabled()
+):
+    raise RuntimeError(
+        "Configure both Cloudflare R2 and Supabase, or leave both unconfigured for local development."
+    )
 
-# --------------------------------------------------
-# Allow the NoteSpark frontend to communicate
-# with the backend
-# --------------------------------------------------
+if os.getenv("NOTESPARK_ENV") == "production" and not cloud_media_enabled():
+    raise RuntimeError(
+        "Production requires Cloudflare R2 and Supabase configuration."
+    )
+
+if not cloud_media_enabled():
+    app.mount(
+        "/videos",
+        StaticFiles(directory=str(VIDEO_DIR)),
+        name="videos"
+    )
+    app.mount(
+        "/library-videos",
+        StaticFiles(directory=str(FRONTEND_VIDEO_DIR)),
+        name="library-videos"
+    )
+
+FRONTEND_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "FRONTEND_ORIGINS",
+        "http://127.0.0.1:8765,http://localhost:8765",
+    ).split(",")
+    if origin.strip()
+]
 
 app.add_middleware(
     CORSMiddleware,
-
-    allow_origins=["*"],
-
+    allow_origins=FRONTEND_ORIGINS,
     allow_credentials=True,
-
     allow_methods=["*"],
-
     allow_headers=["*"],
 )
 
@@ -164,9 +194,13 @@ def home():
 
 @app.post("/process-document")
 async def process_document(
-    file: UploadFile = File(...)
+    file: UploadFile = File(...),
+    current_user: dict = Depends(require_firebase_user),
 ):
+    return await _process_document(file)
 
+
+async def _process_document(file: UploadFile):
     # ----------------------------------------------
     # Read the uploaded file
     # ----------------------------------------------
@@ -405,7 +439,10 @@ from fastapi import Body
 
 
 @app.post("/segment-concepts")
-async def segment_document(document_data: dict = Body(...)):
+async def segment_document(
+    document_data: dict = Body(...),
+    current_user: dict = Depends(require_firebase_user),
+):
     try:
         return extract_concepts_with_gemini(document_data)
 
@@ -422,7 +459,10 @@ async def segment_document(document_data: dict = Body(...)):
             detail="Gemini concept extraction failed."
         )
 @app.post("/plan-animations")
-async def plan_animations(segmentation_data: dict = Body(...)):
+async def plan_animations(
+    segmentation_data: dict = Body(...),
+    current_user: dict = Depends(require_firebase_user),
+):
     try:
         return create_animation_plans(segmentation_data)
 
@@ -432,7 +472,10 @@ async def plan_animations(segmentation_data: dict = Body(...)):
             detail=f"Animation planning failed: {str(error)}"
         )
 @app.post("/render-animation")
-def render_animation_endpoint(plan: dict = Body(...)):
+def render_animation_endpoint(
+    plan: dict = Body(...),
+    current_user: dict = Depends(require_firebase_user),
+):
     try:
         return render_animation(plan)
 
@@ -450,7 +493,10 @@ def render_animation_endpoint(plan: dict = Body(...)):
         )
 
 @app.post("/ai-plan-animation")
-def ai_plan_animation(concept: dict = Body(...)):
+def ai_plan_animation(
+    concept: dict = Body(...),
+    current_user: dict = Depends(require_firebase_user),
+):
     try:
         plan = create_gemini_animation_plan(concept)
 
@@ -472,7 +518,10 @@ def ai_plan_animation(concept: dict = Body(...)):
         )
 
 @app.post("/generate-concept-video")
-def generate_concept_video(concept: dict = Body(...)):
+def generate_concept_video(
+    concept: dict = Body(...),
+    current_user: dict = Depends(require_firebase_user),
+):
     """
     Convert an extracted engineering concept directly
     into a narrated animation video.
@@ -519,7 +568,10 @@ def generate_concept_video(concept: dict = Body(...)):
 # Claude -> Remotion scene planning (does not render)
 # --------------------------------------------------
 @app.post("/generate-animation-scenes")
-def generate_animation_scenes_endpoint(concept: dict = Body(...)):
+def generate_animation_scenes_endpoint(
+    concept: dict = Body(...),
+    current_user: dict = Depends(require_firebase_user),
+):
     try:
         plan = generate_animation_scenes(concept)
         return {"status": "success", "scene_data": plan}
@@ -537,7 +589,10 @@ def generate_animation_scenes_endpoint(concept: dict = Body(...)):
 # Claude -> validated scene plan -> Remotion MP4
 # --------------------------------------------------
 @app.post("/generate-remotion-video")
-def generate_remotion_video_endpoint(concept: dict = Body(...)):
+def generate_remotion_video_endpoint(
+    concept: dict = Body(...),
+    current_user: dict = Depends(require_firebase_user),
+):
     try:
         plan = generate_animation_scenes(concept)
         result = render_remotion_video(plan)
@@ -564,13 +619,18 @@ def generate_remotion_video_endpoint(concept: dict = Body(...)):
 # --------------------------------------------------
 
 @app.get("/generated-videos")
-def list_generated_videos(request: Request):
+def list_generated_videos(
+    current_user: dict = Depends(require_firebase_user),
+):
     """List generated videos that are present in the shared library."""
     try:
         videos = []
 
         for item in load_library():
-            if item.get("source") != "generated":
+            if (
+                item.get("source") != "generated"
+                or item.get("owner_uid") != current_user.get("uid")
+            ):
                 continue
 
             video_url = get_public_video_url(item)
@@ -579,8 +639,12 @@ def list_generated_videos(request: Request):
                 continue
 
             videos.append({
-                **item,
-                "video_url": video_url,
+                **{
+                    key: value
+                    for key, value in item.items()
+                    if key not in {"src", "storage_path", "owner_uid"}
+                },
+                "video_url": f"/video-playback/{item['id']}",
             })
 
         return {
@@ -598,24 +662,72 @@ def list_generated_videos(request: Request):
         ) from exc
 
 
+@app.get("/video-catalog")
+def list_video_catalog(
+    current_user: dict = Depends(require_firebase_user),
+):
+    """Return the shared course-video metadata catalog."""
+    try:
+        videos = []
+        for item in load_library():
+            if item.get("source") != "predefined":
+                continue
+            video_url = get_public_video_url(item)
+            if not video_url:
+                continue
+            thumbnail = item.get("thumbnail")
+            thumbnail_url = thumbnail if isinstance(thumbnail, str) and thumbnail else None
+            videos.append({
+                **{
+                    key: value
+                    for key, value in item.items()
+                    if key not in {"src", "storage_path", "owner_uid"}
+                },
+                "video_url": f"/video-playback/{item['id']}",
+                "thumbnail_url": thumbnail_url,
+            })
+        return {"status": "success", "videos": videos}
+    except Exception as exc:
+        print("Failed to load video catalog:", repr(exc), flush=True)
+        raise HTTPException(
+            status_code=500,
+            detail="Could not retrieve the video catalog.",
+        ) from exc
+
+
+@app.get("/video-playback/{video_id}")
+def get_video_playback(
+    video_id: str,
+    current_user: dict = Depends(require_firebase_user),
+):
+    video = find_video(video_id)
+    if not video:
+        raise HTTPException(status_code=404, detail="Video was not found.")
+
+    video_url = get_signed_video_url(video, current_user.get("uid"))
+    if not video_url:
+        raise HTTPException(status_code=404, detail="Video was not found.")
+    return {"status": "success", "video_url": video_url}
+
+
 
 @app.delete("/generated-videos/{video_id}")
-def delete_generated_video(video_id: str, request: Request):
+def delete_generated_video(
+    video_id: str,
+    request: Request,
+    current_user: dict = Depends(require_firebase_user),
+):
     """Remove a generated video from the catalogue, retaining its MP4 file."""
     origin = request.headers.get("origin")
     if origin and origin != "null":
-        try:
-            origin_host = urlsplit(origin).hostname
-        except ValueError:
-            origin_host = None
-        if origin_host not in {"localhost", "127.0.0.1", "::1"}:
+        if origin not in FRONTEND_ORIGINS:
             raise HTTPException(
                 status_code=403,
-                detail="Generated videos can only be deleted from the local NoteSpark app.",
+                detail="Generated videos can only be deleted from an approved NoteSpark frontend.",
             )
 
     try:
-        if not remove_generated_video(video_id):
+        if not remove_generated_video(video_id, current_user.get("uid")):
             raise HTTPException(
                 status_code=404,
                 detail="Generated video was not found.",
@@ -630,11 +742,14 @@ def delete_generated_video(video_id: str, request: Request):
 
 
 @app.post("/register-generated-videos")
-async def register_saved_generated_videos(videos: list[dict] = Body(...)):
+async def register_saved_generated_videos(
+    videos: list[dict] = Body(...),
+    current_user: dict = Depends(require_firebase_user),
+):
     """Import browser-saved generated videos into the shared search library."""
     for item in videos:
         try:
-            register_saved_generated_video(item)
+            register_saved_generated_video(item, current_user.get("uid"))
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         except OSError as exc:
@@ -778,6 +893,25 @@ def resolve_video_path(video_url):
     if not isinstance(video_url, str):
         raise ValueError("Invalid video URL.")
 
+    if video_url.startswith("r2://"):
+        bucket_and_object = video_url[5:].split("/", 1)
+        if (
+            len(bucket_and_object) != 2
+            or bucket_and_object[0] != r2_bucket_name()
+            or not bucket_and_object[1]
+        ):
+            raise ValueError("Invalid R2 video path.")
+        object_name = bucket_and_object[1]
+        cache_key = hashlib.sha256(object_name.encode("utf-8")).hexdigest()
+        cached_path = (
+            Path(tempfile.gettempdir())
+            / "notespark-video-cache"
+            / f"{cache_key}.mp4"
+        )
+        if not cached_path.is_file():
+            return download_media_file(object_name, cached_path)
+        return cached_path
+
     if video_url.startswith("/library-videos/"):
         root = FRONTEND_VIDEO_DIR.resolve()
         relative = unquote(
@@ -809,6 +943,7 @@ def resolve_video_path(video_url):
 async def generate_document_video(
     file: UploadFile = File(...),
     max_concepts: int = 20,
+    current_user: dict = Depends(require_firebase_user),
 ):
     """Upload a document and render one narrated MP4 per selected concept.
 
@@ -818,7 +953,7 @@ async def generate_document_video(
         raise HTTPException(status_code=422, detail="max_concepts must be between 1 and 20.")
 
     # Reuse the tested upload/extraction implementation and response schema.
-    document_data = await process_document(file)
+    document_data = await _process_document(file)
     if not document_data.get("content", {}).get("text", "").strip():
         raise HTTPException(status_code=422, detail="No readable text was found in the document.")
 
@@ -849,7 +984,11 @@ async def generate_document_video(
         )
 
         # Search for a relevant, previously generated lesson.
-        matches = search_videos(query, top_k=3)
+        matches = search_videos(
+            query,
+            top_k=3,
+            user_uid=current_user.get("uid"),
+        )
 
         selected_match = None
         minimum_similarity = 0.35  # Initial threshold; tune after testing.
@@ -920,7 +1059,12 @@ async def generate_document_video(
             raise HTTPException(status_code=500, detail="Video rendering failed.") from exc
 
         try:
-            register_generated_video(video, concept, scene_plan["title"])
+            register_generated_video(
+                video,
+                concept,
+                scene_plan["title"],
+                owner_uid=current_user.get("uid"),
+            )
         except (OSError, ValueError) as exc:
             print("Generated video library update failed:", repr(exc), flush=True)
             raise HTTPException(
@@ -976,8 +1120,39 @@ async def generate_document_video(
 
     final_video = {
         "filename": final_path.name,
-        "video_url": f"/videos/{final_path.name}",
+        "video_url": f"/video-playback/generated-{final_path.name}",
     }
+    try:
+        final_entry = register_generated_video(
+            {
+                **final_video,
+                "duration_seconds": sum(
+                    float(chapter["video"].get("duration_seconds", 0))
+                    for chapter in videos
+                ),
+                "scene_count": sum(
+                    int(chapter["video"].get("scene_count", 0))
+                    for chapter in videos
+                ),
+            },
+            {
+                "title": document_data.get("document", {}).get(
+                    "filename", "Generated lesson"
+                ),
+                "explanation": "Combined lesson generated from uploaded material.",
+            },
+            document_data.get("document", {}).get(
+                "filename", "Generated lesson"
+            ),
+            owner_uid=current_user.get("uid"),
+        )
+        final_video["video_url"] = f"/video-playback/{final_entry['id']}"
+    except (OSError, ValueError) as exc:
+        print("Final generated video registration failed:", repr(exc), flush=True)
+        raise HTTPException(
+            status_code=500,
+            detail="The lesson was rendered but could not be saved to video storage.",
+        ) from exc
 
     return {
         "status": "success",
@@ -994,7 +1169,10 @@ async def generate_document_video(
         "chapters": videos,
     }
 @app.post("/render-scene-plan")
-async def render_scene_plan(payload: dict):
+async def render_scene_plan(
+    payload: dict,
+    current_user: dict = Depends(require_firebase_user),
+):
     """
     Render an existing animation scene plan into a video.
 
@@ -1041,7 +1219,9 @@ async def render_scene_plan(payload: dict):
         "video": video
     }
 @app.post("/test-animations")
-def test_animations():
+def test_animations(
+    current_user: dict = Depends(require_firebase_user),
+):
     scene_plan = {
         "title": "NoteSpark Animation Test",
         "fps": 30,

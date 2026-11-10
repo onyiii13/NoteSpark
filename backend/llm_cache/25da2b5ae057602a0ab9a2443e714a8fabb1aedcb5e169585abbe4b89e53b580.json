@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Depletion Region Formation by Electron-Hole Recombination at a Junction",
+      "explanation": "As electrons and holes recombine near the junction, a region depleted of mobile charge carriers develops. This region is called the depletion region. The source describes the depletion region only as forming from recombination activity near the junction, and it defines the region by the absence of mobile charge carriers.",
+      "start_unit": 13,
+      "end_unit": 13,
+      "visualization_hint": "general"
+    }
+  ]
+}

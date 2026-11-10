@@ -168,12 +168,14 @@ html.light .lib-remove:hover { color: #b91c1c; }
 <a class="flex flex-col items-center text-slate-400" href="practice.html"><span class="material-symbols-outlined">quiz</span><span class="text-[10px] font-bold mt-1">PRACTICE</span></a>
 </nav>
 </div>
+<script src="api-config.js"></script>
 <script src="videos.js"></script>
+<script type="module" src="backend-catalog.js"></script>
 <script src="watch-history.js"></script>
 <script src="notifications.js"></script>
 <script src="library-store.js"></script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+import { getApp, getApps, initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -186,7 +188,9 @@ const firebaseConfig = {
     measurementId: "G-R9TNEXXQ78"
 };
 
-const app = initializeApp(firebaseConfig);
+const app = getApps().some(existingApp => existingApp.name === "[DEFAULT]")
+    ? getApp()
+    : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const profileButton = document.getElementById("profile-button");
 const profileDropdown = document.getElementById("profile-dropdown");
@@ -199,14 +203,14 @@ const libraryBtnLabel = document.getElementById("library-btn-label");
 const libraryLink = document.getElementById("library-link");
 const libraryRemove = document.getElementById("library-remove");
 const libraryMsg = document.getElementById("library-msg");
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = window.NOTESPARK_API_BASE_URL.replace(/\/+$/, "");
 let activeUser = null;
 let video = null;
 let recorded = false;
 let lastProgressUpdate = 0;
 
 async function loadGeneratedVideo(videoId) {
-    const response = await fetch(`${API_BASE_URL}/generated-videos`);
+    const response = await window.NSBackendRequest("/generated-videos");
     if (!response.ok) {
         throw new Error(`Generated-video catalogue request failed (${response.status}).`);
     }
@@ -225,7 +229,7 @@ async function loadGeneratedVideo(videoId) {
 
     return {
         ...item,
-        src: new URL(item.video_url, API_BASE_URL).href,
+        src: `/video-playback/${encodeURIComponent(item.id)}`,
         desc: item.description || ""
     };
 }
@@ -301,7 +305,24 @@ onAuthStateChanged(auth, async user => {
     }
     document.getElementById("player-view").classList.remove("hidden");
     document.getElementById("video-title").textContent = video.title;
-    player.src = video.src;
+    try {
+        const response = await window.NSBackendRequest(
+            `/video-playback/${encodeURIComponent(video.id)}`
+        );
+        if (!response.ok) {
+            throw new Error(`Video playback request failed (${response.status}).`);
+        }
+        const result = await response.json();
+        if (typeof result.video_url !== "string") {
+            throw new Error("The video playback response did not include a URL.");
+        }
+        player.src = new URL(result.video_url, `${API_BASE_URL}/`).href;
+    } catch (error) {
+        console.error("Could not load video playback:", error);
+        document.getElementById("video-load-message").textContent =
+            "This video could not be loaded. Check your connection and try again.";
+        document.getElementById("video-playback-error").classList.remove("hidden");
+    }
     renderLibraryState();
 });
 

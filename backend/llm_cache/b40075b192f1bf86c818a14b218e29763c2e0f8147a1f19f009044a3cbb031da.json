@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Formation of a PN Junction",
+      "explanation": "A PN junction is formed when p-type and n-type semiconductor regions meet within a continuous semiconductor crystal. The source introduces this as the formation process, defining the junction by the contact between the two doped regions in one continuous crystal. The supplied excerpt does not provide further properties, equations, or operating behavior of the junction.",
+      "start_unit": 10,
+      "end_unit": 11,
+      "visualization_hint": "general"
+    }
+  ]
+}

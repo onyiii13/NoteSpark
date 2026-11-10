@@ -1,0 +1,6 @@
+{
+  "merge": true,
+  "title": "Formation of a PN Junction",
+  "explanation": "A PN junction is formed when p-type and n-type semiconductor regions meet within a continuous semiconductor crystal. Before junction formation, the two doped regions have different majority-carrier concentrations, but each remains approximately electrically neutral overall. The supplied excerpt introduces the formation process only and does not describe the junction-forming mechanism, carrier diffusion, depletion region, built-in potential, or operating behavior, and it provides no further equations or properties for the junction.",
+  "visualization_hint": "general"
+}

@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Nonlinear Current–Voltage Characteristic of a PN Junction Diode",
+      "explanation": "The current–voltage characteristic of a PN junction diode is nonlinear, so current does not scale proportionally with applied voltage. In forward bias, current rises rapidly as voltage increases. In reverse bias, only a comparatively small current flows until the breakdown region is reached.",
+      "start_unit": 28,
+      "end_unit": 30,
+      "visualization_hint": "graph"
+    }
+  ]
+}

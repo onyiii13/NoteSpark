@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Built-in Electric Field and Internal Potential Barrier from Uncovered Ionized Dopant Atoms",
+      "explanation": "The uncovered ionized donor and acceptor atoms create an electric field and an internal potential barrier. The resulting electric field produces a drift tendency that opposes further majority-carrier diffusion.",
+      "start_unit": 14,
+      "end_unit": 14,
+      "visualization_hint": "general"
+    }
+  ]
+}

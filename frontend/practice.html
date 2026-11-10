@@ -187,6 +187,7 @@ tailwind.config = {
 </div>
 
 <script src="notifications.js"></script>
+<script src="api-config.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
@@ -239,7 +240,7 @@ onAuthStateChanged(auth, (user) => {
 // ---------- Quiz data ----------
 // Same shape the FastAPI /quiz/{course_id} endpoint should return.
 // Each question belongs to a concept so results can point to the right video.
-const BACKEND_URL = "http://localhost:8000"; // change when FastAPI is running
+const BACKEND_URL = window.NOTESPARK_API_BASE_URL.replace(/\/+$/, "");
 const COURSES = [
   { id:"circuit-theory", title:"Circuit Theory", desc:"Ohm's law, Thevenin and circuit analysis.", icon:"electric_bolt", color:"tertiary-dim" },
   { id:"physical-electronics", title:"Physical Electronics", desc:"Semiconductors, diodes and how chips work.", icon:"memory", color:"secondary" },

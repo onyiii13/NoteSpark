@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 import uuid
 from pathlib import Path
 from typing import Any
@@ -96,30 +97,50 @@ def render_remotion_video(scene_data: dict[str, Any]) -> dict[str, Any]:
                 f"--props={props_path}",
                 # "--log=error",
             ]
+            render_started = time.perf_counter()
             try:
-               result = subprocess.run(
-                command,
-                cwd=str(RENDERER_DIR),
-                timeout=RENDER_TIMEOUT_SECONDS,
-                check=False,
-                shell=False,
-            )
-               
+                result = subprocess.run(
+                    command,
+                    cwd=str(RENDERER_DIR),
+                    timeout=RENDER_TIMEOUT_SECONDS,
+                    check=False,
+                    shell=False,
+                )
             except subprocess.TimeoutExpired as exc:
-                raise RuntimeError("Remotion rendering exceeded the 5-minute limit.") from exc
+                print(
+                    "REMOTION ELAPSED BEFORE TIMEOUT:",
+                    f"{time.perf_counter() - render_started:.2f}s",
+                    flush=True,
+                )
+                raise RuntimeError(
+                    "Remotion rendering exceeded the 5-minute limit."
+                ) from exc
             except OSError as exc:
                 raise RuntimeError(f"Could not start Remotion: {exc}") from exc
-        print("REMOTION RETURN CODE:", result.returncode, flush=True)
-        if result.returncode != 0 or not output_path.is_file() or output_path.stat().st_size == 0:
-            print("Remotion render failed. Check the terminal output.", flush=True)
-            raise RuntimeError("Remotion failed to render the scene plan. Check backend logs.")
+            print(
+                "REMOTION RENDER ELAPSED:",
+                f"{time.perf_counter() - render_started:.2f}s",
+                flush=True,
+            )
+            print("REMOTION RETURN CODE:", result.returncode, flush=True)
+            if (
+                result.returncode != 0
+                or not output_path.is_file()
+                or output_path.stat().st_size == 0
+            ):
+                print("Remotion render failed. Check the terminal output.", flush=True)
+                raise RuntimeError(
+                    "Remotion failed to render the scene plan. Check backend logs."
+                )
 
-        return {
-            "filename": filename,
-            "video_url": f"/videos/{filename}",
-            "duration_seconds": sum(scene["duration"] for scene in validated["scenes"]),
-            "scene_count": len(validated["scenes"]),
-        }
+            return {
+                "filename": filename,
+                "video_url": f"/videos/{filename}",
+                "duration_seconds": sum(
+                    scene["duration"] for scene in validated["scenes"]
+                ),
+                "scene_count": len(validated["scenes"]),
+            }
     except Exception:
         output_path.unlink(missing_ok=True)
         raise

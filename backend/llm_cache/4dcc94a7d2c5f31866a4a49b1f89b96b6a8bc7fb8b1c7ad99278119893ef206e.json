@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Carrier Diffusion Across a p-n Junction Due to Concentration Differences",
+      "explanation": "Across the p-n junction, the carrier concentrations differ on the two sides. Because of this concentration difference, electrons diffuse from the n-type region toward the p-type region, while holes diffuse in the opposite direction, from the p-type region toward the n-type region.",
+      "start_unit": 12,
+      "end_unit": 12,
+      "visualization_hint": "general"
+    }
+  ]
+}

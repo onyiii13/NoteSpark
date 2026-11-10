@@ -1,0 +1,18 @@
+{
+  "concepts": [
+    {
+      "title": "Nonweighted Binary Codes",
+      "explanation": "Nonweighted codes are codes that are not positionally weighted. Each bit position of the binary number is not assigned a fixed numerical value, unlike weighted codes. The document names Excess-3 code and Gray code as examples of nonweighted codes. Only the Excess-3 code is described in detail in this unit; the Gray code is named but not explained here.",
+      "start_unit": 1,
+      "end_unit": 1,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Excess-3 Code Construction and Self-Complementary Property",
+      "explanation": "Excess-3 is a nonweighted decimal code used in some older computers. Each decimal digit is encoded by taking the 4-bit binary value of the digit after adding 3 to it. Because the maximum decimal digit is 9, the largest value needed is 9 + 3 = 12, which is 1100 in 4-bit binary, so the maximum code value is 1100. Conversion proceeds digit by digit: add 3 to each decimal digit, then write each sum as its 4-bit binary equivalent. Example 2.3 converts (367)10: adding 3 to 3, 6, and 7 gives 6, 9, and 10, which become 0110, 1001, and 1010, so the Excess-3 code is 0110 1001 1010. Example 2.4 converts (58.43)10: adding 3 to 5, 8, 4, and 3 gives 8, 11, 7, and 6, which become 1000, 1011, 0111, and 0110, so the code is 1000 1011.0111 0110 (the fractional digits follow the decimal point). Excess-3 is described as a self-complementary code: the 9's complement of a decimal number is obtained by changing 1s to 0s and 0s to 1s in its code. The document states that this property helps considerably in performing subtraction in digital systems.",
+      "start_unit": 1,
+      "end_unit": 1,
+      "visualization_hint": "process_flow"
+    }
+  ]
+}

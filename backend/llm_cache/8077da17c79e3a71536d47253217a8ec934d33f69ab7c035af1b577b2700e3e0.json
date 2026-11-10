@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Reverse Breakdown in Diodes: Zener and Avalanche Mechanisms",
+      "explanation": "When a diode is reverse biased at a sufficiently high reverse voltage, breakdown may occur. The mechanism that produces breakdown depends on the junction characteristics and operating conditions, and breakdown can involve either a Zener mechanism or an avalanche mechanism. The supplied material identifies these two breakdown mechanisms but does not describe their physical operation or give equations for them.",
+      "start_unit": 27,
+      "end_unit": 27,
+      "visualization_hint": "general"
+    }
+  ]
+}

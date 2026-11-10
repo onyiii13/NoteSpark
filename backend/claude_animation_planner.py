@@ -73,19 +73,23 @@ equation, graph. SUPPORTED ANIMATIONS: none, fade_in, slide_up,
 slide_left, zoom_in, draw, pulse, highlight, flow.
 
 SCENE STRUCTURE:
-- Generate 2-3 scenes, usually 5-8 seconds each, 2-7 elements per scene.
+- Generate 1-2 scenes, usually 5-8 seconds each, with no more than 4 elements
+  per scene.
 - Scene 1 introduces the idea; later scenes demonstrate it with a meaningful
   diagram, graph, or equation when the source concept supports one.
 - Prioritize clarity and correct engineering representations over decoration.
 - Avoid repetitive titles or text that simply restates the same sentence.
 - Prefer one primary visual per scene; use labels only where needed.
 OUTPUT EFFICIENCY:
-- Generate 2-3 scenes with concise JSON.
-- Use 3-6 elements per scene where possible.
+- HARD OUTPUT BUDGET: use 1-2 scenes and at most 4 elements per scene.
+- Limit each scene's narration to 35 words.
+- Keep each text element to 12 words or fewer; keep SVG labels to 4 or fewer.
+- Use at most 8 total SVG drawing primitives per diagram.
+- Use only 2-4 flowPoints when a flow animation is required.
+- Omit optional properties when their defaults are suitable.
 - Prefer simple, accurate SVG diagrams over unnecessarily detailed drawings.
 - Use only the SVG primitives required to explain the concept.
 - Avoid repeating similar shapes or decorative elements.
-- For flow animations, use 2-5 meaningful flowPoints.
 - Keep narration concise and synchronized with the visuals.
 - Do not generate long arrays of coordinates unless technically necessary.
 - Prioritize a complete, valid JSON response over visual complexity.
@@ -113,6 +117,28 @@ LAYOUT GUIDANCE (adapt based on content; these are not rigid templates):
 - Use short phrases, high-contrast colors, and meaningful whitespace.
 - Text and equation content should be concise; prefer 1-2 lines per box.
 - Text fontSize is in pixels; width and height are percentages.
+
+VISUAL GROUPING AND ALIGNMENT:
+- Treat each scene as a set of related visual groups, not independent objects.
+- Before assigning coordinates, identify the main visual and its supporting
+  explanation, equation, and labels.
+- Place related elements close enough to make their relationship obvious.
+- Use consistent alignment edges for related text and equation boxes.
+- Reserve separate regions for independent diagrams and explanations.
+- Do not overlap unrelated element bounding boxes.
+- When a diagram and explanation share a scene, prefer a balanced
+  side-by-side arrangement or clearly separated stacked arrangement.
+- Calculate each element's occupied region using x, y, width, and height.
+- Leave approximately 3-5 percentage points between independent regions.
+- Keep SVG labels inside the same SVG as the objects they describe.
+- Avoid large empty gaps between a diagram and its explanation.
+- For SVG diagrams, distribute drawing primitives across the useful
+  viewBox area instead of clustering them in one small corner.
+- Leave enough internal SVG padding for arrowheads and labels.
+- Preserve the relative positions of connected engineering components.
+- If a scene is too crowded, simplify secondary content rather than
+  reducing the main diagram to an unreadable size.
+
 
 TECHNICAL DIAGRAMS:
 - Do not represent a circuit or logic gate using arbitrary disconnected
@@ -933,25 +959,40 @@ def _extract_json(response) -> dict:
         ) from error
 
 
-def _concept_requires_flow(concept: dict) -> bool:
-    """Detect explicit spatial-process descriptions, not subject-specific lessons.
 
-    Conservative heuristic: it cannot infer all motion from natural language.
-    It exists to catch cases where Claude omits a demonstrable spatial process.
-    """
+def _concept_requires_flow(concept: dict) -> bool:
+    """Detect concepts that explicitly describe physical or spatial movement."""
+
     text = " ".join(
         str(concept.get(key, ""))
-        for key in ("title", "explanation", "description", "source_text", "text", "visualization_hint")
+        for key in (
+            "title",
+            "explanation",
+            "description",
+            "source_text",
+            "text"
+        )
     ).lower()
-    return bool(re.search(
-        r"\b(?:diffus(?:e|es|ed|ing|ion)|propagat(?:e|es|ed|ing|ion)|"
-        r"drift(?:ing)?|carrier(?:s)?\s+(?:move|moving|movement|transport)|"
-        r"(?:electrons?|holes?|charges?|signals?|current)\s+(?:flow|flows|flowing|"
-        r"move|moves|moving|travel|travels|propagate|propagates)|"
-        r"(?:flow|movement|transport)\s+of\s+(?:electrons?|holes?|charges?|"
-        r"carriers?|signals?|current))\b",
-        text
-    ))
+
+    patterns = [
+        # Movement of physical charge carriers
+        r"\b(?:electrons?|holes?|charges?|carriers?)\s+"
+        r"(?:drift|move|moves|moving|flow|flows|flowing|travel|travels)\b",
+
+        # Explicit carrier transport
+        r"\b(?:drift|diffusion|transport|movement|flow)\s+of\s+"
+        r"(?:electrons?|holes?|charges?|carriers?)\b",
+
+        # Signal propagation through a physical medium
+        r"\bsignals?\s+(?:propagate|propagates|travel|travels)\s+"
+        r"(?:through|along|across)\b",
+
+        # Current flowing through a circuit component or path
+        r"\bcurrent\s+(?:flows?|flowing)\s+"
+        r"(?:through|along|across|from)\b",
+    ]
+
+    return any(re.search(pattern, text) for pattern in patterns)
 
 
 def _validate_motion_requirement(plan: dict, concept: dict) -> None:
@@ -976,32 +1017,92 @@ def _validate_motion_requirement(plan: dict, concept: dict) -> None:
     )
 
 
+
 def normalize_scene_layout(plan: dict) -> dict:
-    """Shift modestly overflowing elements inside the canvas safe margins."""
-    defaults_w = {"text": 85, "equation": 75, "rectangle": 25,
-                  "circle": 10, "line": 20, "arrow": 20, "svg": 50, "graph": 60, "image":40}
-    defaults_h = {"rectangle": 15, "circle": 10, "svg": 40, "graph": 45,"image":40}
-    if not isinstance(plan, dict) or not isinstance(plan.get("scenes"), list):
+    """Keep dimensioned scene elements within safe canvas boundaries."""
+
+    defaults_w = {
+        "text": 85,
+        "equation": 75,
+        "rectangle": 25,
+        "circle": 10,
+        "line": 20,
+        "arrow": 20,
+        "svg": 50,
+        "graph": 60,
+        "image": 40,
+    }
+
+    defaults_h = {
+        "rectangle": 15,
+        "circle": 10,
+        "svg": 40,
+        "graph": 45,
+        "image": 40,
+    }
+
+    if not isinstance(plan, dict):
         return plan
-    for scene in plan["scenes"]:
-        if not isinstance(scene, dict) or not isinstance(scene.get("elements"), list):
+
+    scenes = plan.get("scenes")
+
+    if not isinstance(scenes, list):
+        return plan
+
+    for scene in scenes:
+        if not isinstance(scene, dict):
             continue
-        for element in scene["elements"]:
+
+        elements = scene.get("elements")
+
+        if not isinstance(elements, list):
+            continue
+
+        for element in elements:
             if not isinstance(element, dict):
                 continue
+
             kind = element.get("type")
-            for pos, dim, defaults, boundary in (
-                ("x", "width", defaults_w, 94),
-                ("y", "height", defaults_h, 92),
+
+            for position, dimension, defaults, lower, upper in (
+                ("x", "width", defaults_w, 6, 94),
+                ("y", "height", defaults_h, 6, 92),
             ):
-                coord = element.get(pos)
-                size = element.get(dim, defaults.get(kind))
-                if (isinstance(coord, (int, float)) and not isinstance(coord, bool)
-                        and isinstance(size, (int, float)) and not isinstance(size, bool)
-                        and math.isfinite(coord) and math.isfinite(size)
-                        and 0 <= coord <= 100 and 0 < size <= boundary
-                        and boundary < coord + size <= 100):
-                    element[pos] = boundary - size
+                coordinate = element.get(position)
+                size = element.get(
+                    dimension,
+                    defaults.get(kind)
+                )
+
+                if (
+                    isinstance(coordinate, bool)
+                    or not isinstance(coordinate, (int, float))
+                    or not math.isfinite(coordinate)
+                ):
+                    continue
+
+                if (
+                    isinstance(size, bool)
+                    or not isinstance(size, (int, float))
+                    or not math.isfinite(size)
+                    or size <= 0
+                ):
+                    continue
+
+                available_space = upper - lower
+
+                if size > available_space:
+                    # Avoid silently resizing technical diagrams.
+                    # Leave oversized elements for validation.
+                    continue
+
+                corrected = max(
+                    lower,
+                    min(coordinate, upper - size)
+                )
+
+                element[position] = corrected
+
     return plan
 
 
@@ -1108,12 +1209,17 @@ If no suitable image exists, use SVG diagrams or other supported elements.
                         "role": "user",
                         "content": (
                             "Your previous response was too long. "
-                            "Generate a shorter complete JSON scene plan. "
-                            "Use at most 2 scenes and 5 elements per scene. "
-                            "Keep SVG primitives minimal. "
+                            "Regenerate a complete, compact JSON scene plan "
+                            "from the original concept. Use 1-2 scenes, at "
+                            "most 4 elements per scene, no more than 35 words "
+                            "of narration per scene, at most 12 words per text "
+                            "element, at most 4 SVG labels, and at most 8 total "
+                            "SVG drawing primitives per diagram. Use only "
+                            "2-4 flowPoints when flow is required. Omit optional "
+                            "properties when their defaults are suitable. "
                             "Preserve technically accurate flow animation "
-                            "where movement is essential. "
-                            "Return only complete JSON."
+                            "and scientific direction where movement is "
+                            "essential. Return only complete JSON."
                         )
                     })
                     continue

@@ -1,0 +1,46 @@
+{
+  "concepts": [
+    {
+      "title": "Four-Point Probe Sheet Resistance Measurement with Correction Factor",
+      "explanation": "The document presents resistivity measurement using a four-point probe method. The sheet resistance Rs is determined from the measured voltage and current, scaled by a correction factor CF (the source labels it the 'correction factor'), so that Rs = CF·(V/I) in the form given in the source. Unit 2 contains a fragmentary condition on when the correction factor applies (referring to a ratio 'a >> s', where s is the probe spacing). The source text is partially illegible, so the exact form of the correction-factor expression and its conditions should be confirmed against the original slides.",
+      "start_unit": 1,
+      "end_unit": 2,
+      "visualization_hint": "circuit"
+    },
+    {
+      "title": "Hall Effect and Lorentz Force Balance for Carrier Concentration Measurement",
+      "explanation": "A magnetic field is applied along the z-axis while a current flows along the x-axis. The magnetic field exerts a Lorentz force on the moving charge carriers, which deflects them and builds up charge across the sample. In the steady state, the resulting Hall electric field balances the Lorentz force. The Hall field is expressed by an equation involving the Hall coefficient, which is used to determine the carrier concentration and the carrier type (electrons or holes). The source is partially illegible in the equation details, so the exact expressions should be verified against the original material.",
+      "start_unit": 3,
+      "end_unit": 4,
+      "visualization_hint": "circuit"
+    },
+    {
+      "title": "Lattice Scattering and Temperature Dependence of Carrier Mobility",
+      "explanation": "The document discusses semiconductor electronic properties, including band structure and the bond model, and introduces the study of lattice vibrations (phonons). Scattering of carriers by lattice vibrations limits carrier mobility, and mobility is given as a function of temperature, with the source referencing a mobility expression and the temperature dependence of the scattering mechanism. Many equations and labels in these units are illegible in the source, so only the qualitative relationship between lattice scattering, temperature, and mobility is supported here.",
+      "start_unit": 5,
+      "end_unit": 6,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "Thermoelectric Power (Seebeck Effect) in n-Type and p-Type Semiconductors",
+      "explanation": "The document introduces the differential thermoelectric power, the voltage generated per unit temperature difference (the Seebeck effect), and states that it is studied for both n-type and p-type semiconductors. Unit 8 indicates that a thermal quantity behaves differently at low and high temperatures, with a related figure included. The source is largely illegible, so the exact equations and the temperature regimes should be verified against the original material.",
+      "start_unit": 7,
+      "end_unit": 8,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "High-Field Drift Velocity Saturation in Semiconductors",
+      "explanation": "The document covers the high-field region of semiconductors, in which the drift velocity of carriers is studied as a function of applied electric field. Under low electric fields, the drift velocity is proportional to the field, while at high fields the velocity no longer increases linearly and approaches saturation. A velocity versus electric field plot is referenced in the source. The axis labels and exact values are partially illegible.",
+      "start_unit": 9,
+      "end_unit": 9,
+      "visualization_hint": "graph"
+    },
+    {
+      "title": "Low-Level and High-Level Carrier Injection Conditions",
+      "explanation": "The document distinguishes between low-level injection and high-level injection, which describe the condition of excess carriers injected into a semiconductor relative to its equilibrium (doping) concentration. In low-level injection, the excess carrier concentration is much smaller than the majority carrier concentration (the source gives the condition as Δn << N, rendered as 'AP = An < Np'), so the majority carrier concentration is essentially unchanged and the conductivity is controlled by the doping. In high-level injection, the injected carrier concentration is comparable to or exceeds the doping level, so the majority carrier concentration changes and the conductivity changes accordingly. The source is partially illegible, so the exact inequalities should be confirmed against the original slides.",
+      "start_unit": 10,
+      "end_unit": 11,
+      "visualization_hint": "general"
+    }
+  ]
+}

@@ -55,7 +55,11 @@ window.VIDEOS = [
         }
     }
 
-    const generatedVideos = readGeneratedVideos();
+    const apiHost = window.NOTESPARK_API_BASE_URL
+        ? new URL(window.NOTESPARK_API_BASE_URL).hostname
+        : "localhost";
+    const isHosted = !["localhost", "127.0.0.1", "::1"].includes(apiHost);
+    const generatedVideos = isHosted ? [] : readGeneratedVideos();
     window.VIDEOS.push(...generatedVideos);
 
     window.NSGeneratedVideos = {

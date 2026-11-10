@@ -1,0 +1,6 @@
+{
+  "merge": true,
+  "title": "Ideal Diode Current-Voltage Relationship (Shockley Diode Equation)",
+  "explanation": "Under ideal assumptions, the diode current is described by I = I_S(e^{V_D/(nV_T)} − 1), where I is the diode current and V_D is the diode voltage. In this relation, I_S is the reverse saturation current, n is the ideality factor, and V_T is the thermal voltage. The material states that the diode current increases rapidly as the forward voltage increases. This rapid growth follows from the exponential dependence of I on V_D, scaled by I_S and moderated by n and V_T.",
+  "visualization_hint": "graph"
+}

@@ -82,7 +82,9 @@
             },
         }
     </script>
+    <script src="api-config.js"></script>
     <script src="videos.js"></script>
+    <script type="module" src="backend-catalog.js"></script>
     <style>
         body { font-family: 'Manrope', sans-serif; background-color: #060e20; color: #dee5ff; }
         .font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
@@ -693,8 +695,8 @@
     removeFileBtn.addEventListener("click", () => {
         resetModal();
     });
-// Generated MP4 files live on the backend; their catalog entries persist in localStorage.
-const API_BASE_URL = "http://127.0.0.1:8000";
+// Generated MP4 files live in cloud storage; browser storage only caches metadata.
+const API_BASE_URL = window.NOTESPARK_API_BASE_URL.replace(/\/+$/, "");
 const generatedLessonsSection = document.getElementById("generated-lessons-section");
 const generatedLessonsList = document.getElementById("generated-lessons-list");
 const generatedLessonsSummary = document.getElementById("generated-lessons-summary");
@@ -799,7 +801,10 @@ function showGeneratedVideos(videos, scrollIntoView = true, summaryText = "") {
 }
 
 function renderRecentGeneratedVideos() {
-    const videos = window.NSGeneratedVideos.list().slice(-4).reverse();
+    const videos = window.VIDEOS
+        .filter(video => video.source === "generated")
+        .slice(-4)
+        .reverse();
     recentGeneratedVideos.replaceChildren();
 
     if (videos.length === 0) {
@@ -847,23 +852,27 @@ function renderRecentGeneratedVideos() {
     }
 }
 
-renderRecentGeneratedVideos();
-
-async function syncGeneratedVideosToLibrary() {
-    const videos = window.NSGeneratedVideos.list();
-    if (videos.length === 0) return;
-
-    const response = await fetch(`${API_BASE_URL}/register-generated-videos`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(videos)
-    });
-    const result = await response.json();
-    if (!response.ok || result.status !== "success") {
-        const detail = result.detail;
-        throw new Error(typeof detail === "string" ? detail : "Saved videos could not be added to the library.");
+async function removeUnavailableGeneratedVideos() {
+    if (window.NSBackendCatalogReady) {
+        await window.NSBackendCatalogReady;
+    } else {
+        await new Promise(resolve => {
+            window.addEventListener("notespark:catalog-ready", resolve, { once: true });
+        });
     }
 }
+
+recentGeneratedVideos.textContent = "Checking saved videos...";
+const generatedVideosReady = removeUnavailableGeneratedVideos()
+    .then(() => {
+        renderRecentGeneratedVideos();
+        return true;
+    })
+    .catch(error => {
+        console.error("Could not verify saved generated videos:", error);
+        recentGeneratedVideos.textContent = "Saved videos could not be checked. Try refreshing the page.";
+        return false;
+    });
 
 useFileBtn.addEventListener("click", async () => {
     if (!selectedMaterial || generationInProgress) return;
@@ -879,7 +888,10 @@ useFileBtn.addEventListener("click", async () => {
     inputStatus.classList.remove("hidden");
 
     try {
-        await syncGeneratedVideosToLibrary();
+        if (!await generatedVideosReady) {
+            throw new Error("Saved videos could not be verified. Refresh the page and try again.");
+        }
+        await window.NSBackendCatalogReady;
         failureStage = "Generation";
         const progressMessage = "Analyzing your material and preparing lessons for up to five concepts. This may take a few minutes; keep this page open.";
         updateGenerationStatus(progressMessage);
@@ -889,7 +901,7 @@ useFileBtn.addEventListener("click", async () => {
         const formData = new FormData();
         formData.append("file", file);
 
-        const response = await fetch(`${API_BASE_URL}/generate-document-video?max_concepts=5`, {
+        const response = await window.NSBackendRequest("/generate-document-video?max_concepts=5", {
             method: "POST",
             body: formData
         });
@@ -939,7 +951,6 @@ const video = {
 };
 
 const generatedVideos = [video];
-const libraryVideosToSave = [];
 const displayedVideos = [video];
 
 const summaryText =
@@ -947,25 +958,12 @@ const summaryText =
     `${generatedCount} generated • ` +
     `${reusedCount} reused from library`;
 
-        const persistenceErrors = [];
-        for (const video of [...generatedVideos, ...libraryVideosToSave]) {
-            try {
-                window.NSGeneratedVideos.add(video);
-            } catch (error) {
-                persistenceErrors.push(error);
-                video.inlineFallback = true;
-                video.openInPlayer = false;
-            }
-        }
+        window.VIDEOS = window.VIDEOS.filter(item => item.id !== video.id);
+        window.VIDEOS.push(...generatedVideos);
         showGeneratedVideos(displayedVideos, true, summaryText);
         closeModal();
         renderRecentGeneratedVideos();
         updateGenerationStatus(`${displayedVideos.length} lesson(s) are ready below. Select Watch lesson to play one.`);
-        if (persistenceErrors.length > 0) {
-            persistenceErrors.forEach(error => console.error("Could not save generated video in this browser:", error));
-            generatedLessonsSummary.textContent =
-                `${summaryText} • Watch-page links could not be saved, so these videos can be played here instead.`;
-        }
     } catch (error) {
         console.error("NoteSpark video generation error:", error);
         const errorMessage = `${failureStage} failed: ${error.message || "An unexpected error occurred."}`;

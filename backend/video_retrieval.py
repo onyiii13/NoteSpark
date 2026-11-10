@@ -285,7 +285,13 @@ def _query_chunks(query):
     ))
 
 
-def search_videos(query, top_k=5, course=None, min_score=MIN_MATCH_SCORE):
+def search_videos(
+    query,
+    top_k=5,
+    course=None,
+    min_score=MIN_MATCH_SCORE,
+    user_uid=None,
+):
     """Return only catalog videos whose best TF-IDF chunk score meets the threshold."""
     if not isinstance(query, str) or not query.strip():
         return []
@@ -295,6 +301,12 @@ def search_videos(query, top_k=5, course=None, min_score=MIN_MATCH_SCORE):
         raise ValueError("min_score must be between 0 and 1.")
 
     videos = load_library()
+    if user_uid is not None:
+        videos = [
+            video for video in videos
+            if video.get("source") != "generated"
+            or video.get("owner_uid") == user_uid
+        ]
     if course:
         videos = [video for video in videos if video.get("course") == course]
 

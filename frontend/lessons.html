@@ -376,14 +376,11 @@
 </a>
 </nav>
 
+<script src="api-config.js"></script>
 <script src="videos.js"></script>
+<script type="module" src="backend-catalog.js"></script>
 <script src="lesson-catalog.js"></script>
 <script src="library-store.js"></script>
-<script>
-if (window.NSLibrary && !window.NSLibrary.removeAllGeneratedFromAllUsers()) {
-  console.error('Some generated videos could not be removed from My Lessons browser storage.');
-}
-</script>
 <script src="notifications.js"></script>
 <script type="module" src="account-menu.js"></script>
 <script type="module">

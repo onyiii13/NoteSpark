@@ -103,10 +103,12 @@
         .cat-circuit  { --c: #34d399; --c-ink: #032b1c; }
         .cat-physical { --c: #fd933d; --c-ink: #3a1a00; }
         .cat-digital  { --c: #ba9eff; --c-ink: #1e0057; }
+        .cat-generated { --c: #67e8f9; --c-ink: #083344; }
         .cat-all      { --c: #dee5ff; --c-ink: #060e20; }
         html.light .cat-circuit  { --c: #15803d; --c-ink: #ffffff; }
         html.light .cat-physical { --c: #c2570c; --c-ink: #ffffff; }
         html.light .cat-digital  { --c: #6d3fd0; --c-ink: #ffffff; }
+        html.light .cat-generated { --c: #0e7490; --c-ink: #ffffff; }
         html.light .cat-all      { --c: #1e293b; --c-ink: #ffffff; }
 
         /* ---------- Filter chips ----------
@@ -257,6 +259,9 @@
 <button type="button" class="chip cat-digital" data-filter="digital" aria-pressed="false">
 <span class="chip-dot"></span><span>Digital Electronics</span>
 </button>
+<button type="button" class="chip cat-generated" data-filter="generated" aria-pressed="false">
+<span class="chip-dot"></span><span>Generated</span>
+</button>
 </div>
 </section>
 <!-- Video Grid -->
@@ -291,7 +296,9 @@
 </a>
 </nav>
 
+<script src="api-config.js"></script>
 <script src="videos.js"></script>
+<script type="module" src="backend-catalog.js"></script>
 <script src="library-store.js"></script>
 <script>
 (function () {
@@ -302,14 +309,12 @@
   var videosById = {};
   var videoLessons = [];
   var LESSONS = [];
-  if (window.NSLibrary && !window.NSLibrary.removeAllGeneratedFromAllUsers()) {
-    console.error('Some generated videos could not be removed from My Lessons browser storage.');
-  }
 
   var CATS = {
     circuit:  { label: 'Circuits',  cls: 'cat-circuit'  },
     physical: { label: 'Physical', cls: 'cat-physical' },
-    digital:  { label: 'Digital',   cls: 'cat-digital'  }
+    digital:  { label: 'Digital',   cls: 'cat-digital'  },
+    generated: { label: 'Generated', cls: 'cat-generated' }
   };
 
   /* Course-specific illustrations (inline SVG, so nothing to download) */
@@ -383,12 +388,15 @@
       .filter(function (video) {
         return video.course === 'digital-electronics'
           || video.course === 'physical-electronics'
-          || video.course === 'circuit-theory';
+          || video.course === 'circuit-theory'
+          || video.course === 'generated';
       })
       .map(function (video) {
         var minutes = Math.floor((Number(video.duration) || 0) / 60);
         var seconds = ('0' + ((Number(video.duration) || 0) % 60)).slice(-2);
-        var category = video.course === 'digital-electronics'
+        var category = video.course === 'generated'
+          ? 'generated'
+          : video.course === 'digital-electronics'
           ? 'digital'
           : video.course === 'physical-electronics' ? 'physical' : 'circuit';
         return {
@@ -432,7 +440,8 @@
     var art = ART[l.cat];
     var thumbnailContent = thumbnail
       ? '<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="' + escapeHTML(thumbnail) + '" alt="" aria-hidden="true" loading="lazy">'
-      : art[l.art] || art[0];
+      : art ? art[l.art] || art[0]
+        : '<div class="h-full w-full flex items-center justify-center bg-surface-container"><span class="material-symbols-outlined text-primary" style="font-size:64px">' + escapeHTML(l.icon) + '</span></div>';
     return '' +
       '<article class="relative">' +
         '<a class="lesson-card group relative block bg-surface-container rounded-xl overflow-hidden hover:bg-surface-container-highest transition-all duration-500 ' + c.cls + '" href="watch.html?id=' + encodeURIComponent(l.id) + '" aria-label="Watch ' + safeTitle + '" data-category="' + l.cat + '" data-video-id="' + escapeHTML(l.id) + '">' +
@@ -502,6 +511,10 @@
   }
 
   syncVideoLessons();
+  window.addEventListener('notespark:catalog-updated', function () {
+    syncVideoLessons();
+    render();
+  });
 
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {

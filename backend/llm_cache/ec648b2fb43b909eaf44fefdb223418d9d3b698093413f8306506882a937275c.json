@@ -1,0 +1,11 @@
+{
+  "concepts": [
+    {
+      "title": "Charge Carriers in Intrinsic Semiconductors: Electrons and Holes",
+      "explanation": "In an intrinsic semiconductor, electrical conduction occurs through two types of carriers generated within the material: electrons and holes. Electrons contribute to conduction in the conduction band. Holes are vacancies in the valence band that behave as positive charge carriers.",
+      "start_unit": 4,
+      "end_unit": 4,
+      "visualization_hint": "general"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "concepts": [
+    {
+      "title": "Zero Net Current at Thermal Equilibrium in a PN Junction",
+      "explanation": "At thermal equilibrium, the net current across the PN junction is zero. This occurs because the diffusion current and the drift current contributions balance each other. The source material does not provide further detail on the magnitudes or mechanisms of either component.",
+      "start_unit": 15,
+      "end_unit": 15,
+      "visualization_hint": "general"
+    },
+    {
+      "title": "Forward Bias Condition of a PN Junction",
+      "explanation": "A PN junction is forward biased when the p-type side is connected to a higher electrical potential than the n-type side. The forward bias condition is defined by this polarity relationship between the two sides of the junction. The source material introduces this as a named topic, with the definition given in the following unit.",
+      "start_unit": 16,
+      "end_unit": 17,
+      "visualization_hint": "circuit"
+    }
+  ]
+}

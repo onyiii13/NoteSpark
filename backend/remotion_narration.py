@@ -14,7 +14,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from narration_engine import generate_narration
+from narration_engine import generate_narrations
 
 BASE_DIR = Path(__file__).resolve().parent
 AUDIO_DIR = BASE_DIR / "generated_audio"
@@ -96,6 +96,7 @@ def prepare_scene_narration(
     created_paths: list[Path] = []
 
     try:
+        pending_audio: list[tuple[int, str, Path, float]] = []
         for index, scene in enumerate(updated_plan["scenes"]):
             if not isinstance(scene, dict):
                 raise ValueError(f"Scene {index + 1} must be an object.")
@@ -126,7 +127,21 @@ def prepare_scene_narration(
 
             audio_path = target_dir / f"scene_{index + 1}_{uuid.uuid4().hex}.wav"
             created_paths.append(audio_path)
-            generate_narration(narration, audio_path)
+            pending_audio.append((
+                index,
+                narration,
+                audio_path,
+                float(original_duration),
+            ))
+
+        if pending_audio:
+            generate_narrations([
+                (narration, audio_path)
+                for _, narration, audio_path, _ in pending_audio
+            ])
+
+        for index, narration, audio_path, original_duration in pending_audio:
+            scene = updated_plan["scenes"][index]
             duration = get_audio_duration(audio_path)
             adjusted_duration = max(
                 float(original_duration),
