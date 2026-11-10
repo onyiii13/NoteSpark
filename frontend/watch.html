@@ -106,13 +106,14 @@ html.light .lib-remove:hover { color: #b91c1c; }
 <body class="bg-background text-on-background">
 <div id="app-content" class="hidden">
 <aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900/80 backdrop-blur-lg flex flex-col h-full p-4 space-y-6 z-40 hidden md:flex border-r border-outline-variant/15">
-<div class="flex items-center gap-3 mb-6">
+<a class="flex items-center gap-3 mb-6" href="landing.html">
 <div class="w-10 h-10 rounded-lg plasma-gradient flex items-center justify-center shadow-[0_0_20px_rgba(186,158,255,0.3)]"><span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">bolt</span></div>
-<h2 class="font-space-grotesk font-bold text-orange-400 leading-none">SPARK</h2>
-</div>
-<nav class="flex-1 space-y-2">
+<span class="bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text font-space-grotesk text-xl font-bold tracking-tight text-transparent">NoteSpark</span>
+</a>
+<nav aria-label="Primary navigation" class="flex-1 space-y-2">
 <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="dashboard.html"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="library.html"><span class="material-symbols-outlined">menu_book</span><span>Library</span></a>
+<a aria-current="page" class="flex items-center gap-3 px-4 py-3 text-violet-300 bg-violet-500/10 rounded-lg font-bold font-manrope medium text-sm" href="library.html"><span class="material-symbols-outlined">menu_book</span><span>Library</span></a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="lessons.html"><span class="material-symbols-outlined">video_library</span><span>Lessons</span></a>
 <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="history.html"><span class="material-symbols-outlined">history</span><span>History</span></a>
 <a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-800 hover:text-white transition-all duration-300 translate-x-0 font-manrope medium text-sm rounded-lg" href="practice.html"><span class="material-symbols-outlined">quiz</span><span>Practice</span></a>
 </nav>
@@ -122,7 +123,7 @@ html.light .lib-remove:hover { color: #b91c1c; }
 </aside>
 
 <header class="fixed top-0 right-0 left-0 md:left-64 z-40 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-6 md:px-8 py-4">
-<a href="landing.html"><h1 class="text-2xl font-bold bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent tracking-tight">NOTESPARK</h1></a>
+<a class="flex items-center gap-2 text-xl sm:text-2xl font-bold bg-gradient-to-r from-violet-400 to-orange-400 bg-clip-text text-transparent tracking-tight" href="landing.html"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg plasma-gradient shadow-[0_0_20px_rgba(186,158,255,0.3)]"><span class="material-symbols-outlined text-on-primary-fixed" aria-hidden="true">bolt</span></span><span>NoteSpark</span></a>
 <div class="flex items-center gap-4">
 <div class="relative">
 <button id="notification-button" type="button" class="text-slate-400 hover:text-violet-300 transition-colors relative"><span class="material-symbols-outlined">notifications</span><span id="notification-dot" class="hidden absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span></button>
@@ -161,11 +162,12 @@ html.light .lib-remove:hover { color: #b91c1c; }
 </section>
 </div>
 </main>
-<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/80 backdrop-blur-xl border-t border-white/5 flex justify-around items-center py-3 z-50">
-<a class="flex flex-col items-center text-slate-400" href="dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="text-[10px] font-bold mt-1">HOME</span></a>
-<a class="flex flex-col items-center text-slate-400" href="library.html"><span class="material-symbols-outlined">menu_book</span><span class="text-[10px] font-bold mt-1">LIBRARY</span></a>
-<a class="flex flex-col items-center text-slate-400" href="history.html"><span class="material-symbols-outlined">history</span><span class="text-[10px] font-bold mt-1">VIDS</span></a>
-<a class="flex flex-col items-center text-slate-400" href="practice.html"><span class="material-symbols-outlined">quiz</span><span class="text-[10px] font-bold mt-1">PRACTICE</span></a>
+<nav aria-label="Primary navigation" class="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/90 backdrop-blur-xl border-t border-white/5 flex justify-around items-center px-1 py-2 z-50" style="padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));">
+<a class="flex min-w-0 flex-1 flex-col items-center justify-center py-1 text-slate-400" href="dashboard.html"><span class="material-symbols-outlined">dashboard</span><span class="mt-1 text-[9px] font-bold sm:text-[10px]">Dashboard</span></a>
+<a aria-current="page" class="flex min-w-0 flex-1 flex-col items-center justify-center py-1 text-violet-400" href="library.html"><span class="material-symbols-outlined">menu_book</span><span class="mt-1 text-[9px] font-bold sm:text-[10px]">Library</span></a>
+<a class="flex min-w-0 flex-1 flex-col items-center justify-center py-1 text-slate-400" href="lessons.html"><span class="material-symbols-outlined">video_library</span><span class="mt-1 text-[9px] font-bold sm:text-[10px]">Lessons</span></a>
+<a class="flex min-w-0 flex-1 flex-col items-center justify-center py-1 text-slate-400" href="history.html"><span class="material-symbols-outlined">history</span><span class="mt-1 text-[9px] font-bold sm:text-[10px]">History</span></a>
+<a class="flex min-w-0 flex-1 flex-col items-center justify-center py-1 text-slate-400" href="practice.html"><span class="material-symbols-outlined">quiz</span><span class="mt-1 text-[9px] font-bold sm:text-[10px]">Practice</span></a>
 </nav>
 </div>
 <script src="api-config.js"></script>
