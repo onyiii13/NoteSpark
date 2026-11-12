@@ -1192,6 +1192,13 @@ If no suitable image exists, use SVG diagrams or other supported elements.
             system=SYSTEM_PROMPT,
             messages=messages
         )
+        print(
+            f"[ANIMATION PLANNER] "
+            f"Attempt {attempt + 1}/2 | "
+            f"Stop reason: {response.stop_reason} | "
+            f"Output tokens: {response.usage.output_tokens}",
+            flush=True
+        )
 
         try:
             parsed = _extract_json(response)

@@ -30,6 +30,19 @@ This walkthrough assumes you have already tested generation and playback on your
 
 Use your real domain and server IP in place of examples. Never paste secret values into chat, frontend code, Git, or a command that you plan to save in shell history.
 
+### Register a domain and configure API DNS
+
+1. Register a domain with a domain registrar. Compare the renewal price and renewal terms before purchasing; the introductory price may differ from the ongoing price.
+2. Choose where to manage its DNS records. You can use the registrar's DNS service or a provider such as Cloudflare. You do not have to transfer the domain or change nameservers to use Cloudflare DNS; only change nameservers if you intend to move DNS management and have copied any existing records first.
+3. Choose an API hostname under the domain, for example `api.yourdomain.com`. In the DNS provider, create an `A` record whose name is `api` and whose value is the Droplet's public IPv4 address. If using Cloudflare DNS, set the record to **DNS only** (not proxied). Do not add an `AAAA` record unless the Droplet has working IPv6 configured.
+4. Allow time for DNS to update. From the Droplet, verify that the hostname resolves to the Droplet's IPv4 address:
+
+   ```bash
+   getent ahostsv4 api.yourdomain.com
+   ```
+
+   Continue to Caddy setup only after the returned address matches the Droplet. The DigitalOcean firewall must allow inbound TCP 80 and 443; keep TCP 8080 closed to public traffic.
+
 ### A. Create the required provider resources
 
 1. **Firebase:** use the existing project. In Firebase Authentication settings, add your final frontend hostname (for example, `notespark.example.com`) to authorized domains. Under Project settings → Service accounts, create a new private-key JSON file. Keep it outside the repository. The backend needs both its project ID and this server-side key to verify sign-in tokens.
@@ -41,7 +54,7 @@ Use your real domain and server IP in place of examples. Never paste secret valu
 
 1. In DigitalOcean, create an Ubuntu 24.04 x86-64 Droplet. The 2-vCPU/4-GiB plan mentioned above is a starting point, not a proven capacity for generation. Add an SSH key during creation.
 2. In DigitalOcean Networking → Firewalls, allow SSH (TCP 22) only from your current public IP, and HTTP/HTTPS (TCP 80/443) from anywhere. Do **not** allow public access to TCP 8080.
-3. Create an API DNS `A` record, such as `api.example.com`, pointing to the Droplet IPv4 address. If using Cloudflare DNS, keep this record **DNS-only**, not proxied.
+3. Complete the domain and API DNS setup above. The API hostname must resolve to this Droplet before enabling HTTPS.
 4. From Windows PowerShell, connect using the Droplet IP:
 
    ```powershell
@@ -72,7 +85,8 @@ Use your real domain and server IP in place of examples. Never paste secret valu
 
    ```bash
    mkdir -p /opt/notespark/secrets
-   chmod 700 /opt/notespark/secrets
+   chown 10001:10001 /opt/notespark/secrets
+   chmod 500 /opt/notespark/secrets
    install -m 600 /dev/null /opt/notespark/backend.env
    nano /opt/notespark/backend.env
    ```
